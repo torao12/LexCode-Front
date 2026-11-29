@@ -48,7 +48,10 @@ const dyslexic = localFont({
 const PREFS_SCRIPT = `try{var p=JSON.parse(localStorage.getItem('lexcode.prefs')||'{}');var d=document.documentElement;if(p.font==='dyslexia')d.dataset.font='dyslexia';if(p.scale)d.style.setProperty('--text-scale',String(p.scale));}catch(e){}`;
 
 export const metadata: Metadata = {
-  title: 'LexCode — Ética, Legislación y Ciberseguridad',
+  title: {
+    default: 'LexCode — Ética, legislación y ciberseguridad',
+    template: '%s · LexCode',
+  },
   description:
     'Plataforma web educativa y gamificada de ética profesional, legislación tecnológica y ciberseguridad para ingeniería.',
 };

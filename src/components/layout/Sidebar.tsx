@@ -17,7 +17,9 @@ import {
   FileText,
   ScrollText,
 } from 'lucide-react';
+import Link from 'next/link';
 import { AdminRoute, StudentRoute, TeacherRoute, UserRole } from '@/types/lexcode';
+import { ADMIN_PATHS, STUDENT_PATHS, TEACHER_PATHS } from '@/lib/routes';
 import { X } from 'lucide-react';
 import { LexCodeLogo } from '@/components/brand/LexCodeLogo';
 
@@ -29,12 +31,8 @@ interface NavItem<T extends string> {
 
 interface SidebarProps {
   role: UserRole;
-  studentRoute: StudentRoute;
-  teacherRoute: TeacherRoute;
-  adminRoute: AdminRoute;
-  onSelectStudentRoute: (route: StudentRoute) => void;
-  onSelectTeacherRoute: (route: TeacherRoute) => void;
-  onSelectAdminRoute: (route: AdminRoute) => void;
+  /** Sección activa (id de la ruta del rol). */
+  active: string;
   userName: string;
   onLogout: () => void;
   mobileOpen?: boolean;
@@ -73,13 +71,13 @@ const adminNav: NavItem<AdminRoute>[] = [
 
 function NavList<T extends string>({
   items,
+  paths,
   active,
-  onSelect,
   onAfterSelect,
 }: {
   items: NavItem<T>[];
-  active: T;
-  onSelect: (id: T) => void;
+  paths: Record<T, string>;
+  active: string;
   onAfterSelect?: () => void;
 }) {
   return (
@@ -87,15 +85,12 @@ function NavList<T extends string>({
       {items.map((item) => {
         const isActive = active === item.id;
         return (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            onClick={() => {
-              onSelect(item.id);
-              onAfterSelect?.();
-            }}
+            href={paths[item.id]}
+            onClick={onAfterSelect}
             aria-current={isActive ? 'page' : undefined}
-            className={`w-full flex items-center gap-3.5 px-6 py-3 text-sm font-medium transition-colors relative cursor-pointer ${
+            className={`w-full flex items-center gap-3.5 px-6 py-3 text-sm font-medium transition-colors relative ${
               isActive ? 'bg-accent-soft text-white' : 'text-ink-muted hover:text-white hover:bg-surface-sunken'
             }`}
           >
@@ -104,7 +99,7 @@ function NavList<T extends string>({
             )}
             <span className={isActive ? 'text-accent' : 'text-ink-muted'}>{item.icon}</span>
             <span>{item.label}</span>
-          </button>
+          </Link>
         );
       })}
     </>
@@ -113,12 +108,7 @@ function NavList<T extends string>({
 
 export const Sidebar: React.FC<SidebarProps> = ({
   role,
-  studentRoute,
-  teacherRoute,
-  adminRoute,
-  onSelectStudentRoute,
-  onSelectTeacherRoute,
-  onSelectAdminRoute,
+  active,
   userName,
   onLogout,
   mobileOpen = false,
@@ -162,9 +152,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
         <nav className="space-y-1.5" aria-label="Navegación principal">
-          {role === 'student' && <NavList items={studentNav} active={studentRoute} onSelect={onSelectStudentRoute} onAfterSelect={onCloseMobile} />}
-          {role === 'teacher' && <NavList items={teacherNav} active={teacherRoute} onSelect={onSelectTeacherRoute} onAfterSelect={onCloseMobile} />}
-          {role === 'admin' && <NavList items={adminNav} active={adminRoute} onSelect={onSelectAdminRoute} onAfterSelect={onCloseMobile} />}
+          {role === 'student' && <NavList items={studentNav} paths={STUDENT_PATHS} active={active} onAfterSelect={onCloseMobile} />}
+          {role === 'teacher' && <NavList items={teacherNav} paths={TEACHER_PATHS} active={active} onAfterSelect={onCloseMobile} />}
+          {role === 'admin' && <NavList items={adminNav} paths={ADMIN_PATHS} active={active} onAfterSelect={onCloseMobile} />}
         </nav>
       </div>
 

@@ -16,7 +16,7 @@ interface AuthViewProps {
 }
 
 const inputClass =
-  'w-full h-11 px-4 rounded-xl bg-[#070707] border border-[#242424] text-sm text-white placeholder-[#555555] focus:outline-none focus:border-[#00FFEF]';
+  'w-full h-11 px-4 rounded-xl bg-[#070707] border border-[#242424] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]';
 
 /** Edad cumplida a partir de AAAA-MM-DD. */
 function ageFrom(birthDate: string): number | null {
@@ -29,7 +29,7 @@ function ageFrom(birthDate: string): number | null {
 }
 
 const FieldError: React.FC<{ message?: string }> = ({ message }) =>
-  message ? <p className="text-[11px] text-[#FF3366] mt-1.5">{message}</p> : null;
+  message ? <p className="text-xs text-[#FF3366] mt-1.5">{message}</p> : null;
 
 export const AuthView: React.FC<AuthViewProps> = ({
   initialMode = 'register',
@@ -153,7 +153,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         {/* Columna izquierda con encabezado y mascota */}
         <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
-            {mode === 'register' ? '¡Crea tu cuenta!' : mode === 'forgot' ? 'Recupera tu acceso' : '¡Bienvenido de nuevo!'}
+            {mode === 'register' ? '¡Crea tu cuenta!' : mode === 'forgot' ? 'Recupera tu acceso' : '¡Hola de nuevo!'}
           </h1>
           <p className="text-sm text-[#A3A3A3] mt-3 max-w-xs leading-relaxed">
             {mode === 'register'
@@ -264,26 +264,26 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-                  className="w-full h-11 pl-11 pr-4 rounded-xl bg-[#070707] border border-[#242424] text-sm text-white placeholder-[#555555] focus:outline-none focus:border-[#00FFEF]"
+                  className="w-full h-11 pl-11 pr-4 rounded-xl bg-[#070707] border border-[#242424] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label="Mostrar u ocultar contraseña"
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#666666] hover:text-white cursor-pointer"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8A8A8A] hover:text-white cursor-pointer"
                 >
                   {showPassword ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                 </button>
               </div>
               <FieldError message={fieldErrors.password} />
               {mode === 'register' && !fieldErrors.password && (
-                <p className="text-[11px] text-[#757575] mt-1.5">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+                <p className="text-xs text-[#8A8A8A] mt-1.5">Mínimo 8 caracteres, con al menos una letra y un número.</p>
               )}
               {mode === 'login' && (
                 <button
                   type="button"
                   onClick={() => switchMode('forgot')}
-                  className="text-[11px] text-[#00FFEF] hover:underline mt-2 cursor-pointer"
+                  className="text-xs text-[#00FFEF] hover:underline mt-2 cursor-pointer"
                 >
                   ¿Olvidaste tu contraseña?
                 </button>
@@ -305,7 +305,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   className={inputClass}
                 />
                 <FieldError message={fieldErrors.guardianEmail} />
-                <p className="text-[11px] text-[#757575] mt-1.5">
+                <p className="text-xs text-[#8A8A8A] mt-1.5">
                   Como eres menor de edad, le pediremos que autorice tu cuenta.
                 </p>
               </div>
@@ -357,7 +357,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               {busy
                 ? 'Un momento…'
                 : mode === 'register'
-                  ? 'Comenzar mi aventura'
+                  ? 'Crear mi cuenta'
                   : mode === 'forgot'
                     ? 'Enviar enlace'
                     : 'Iniciar sesión'}

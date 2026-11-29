@@ -54,7 +54,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
       {step === 'welcome' ? (
         <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6">
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
-            Bienvenido a LexCode
+            Te damos la bienvenida a LexCode
           </h1>
           <p className="text-sm sm:text-base text-[#A3A3A3] mt-3 max-w-md leading-relaxed">
             Selecciona tu modulo inicial y
@@ -132,7 +132,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
                   </p>
 
                   {mod.recommended && (
-                    <span className="mt-4 inline-block bg-[#00FFEF] text-black text-[10px] font-bold px-3 py-1 rounded-full">
+                    <span className="mt-4 inline-block bg-[#00FFEF] text-black text-xs font-bold px-3 py-1 rounded-full">
                       Recomendado
                     </span>
                   )}

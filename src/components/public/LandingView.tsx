@@ -29,7 +29,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       <header className="relative z-10 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-3 sm:pb-4 flex items-center justify-between gap-2 sm:gap-4">
         <LexCodeLogo size="md" />
 
-        <nav className="flex items-center gap-2 sm:gap-6 text-[11px] sm:text-sm shrink-0" aria-label="Navegación pública">
+        <nav className="flex items-center gap-2 sm:gap-6 text-xs sm:text-sm shrink-0" aria-label="Navegación pública">
           <button
             type="button"
             onClick={onViewModules}
@@ -47,7 +47,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <button
             type="button"
             onClick={onStartAdventure}
-            className="bg-[#00FFEF] text-black font-semibold text-[11px] sm:text-xs px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full hover:brightness-105 transition whitespace-nowrap shrink-0 cursor-pointer"
+            className="bg-[#00FFEF] text-black font-semibold text-xs sm:text-xs px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full hover:brightness-105 transition whitespace-nowrap shrink-0 cursor-pointer"
           >
             Regístrate gratis
           </button>
@@ -56,18 +56,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
       <main className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-6 space-y-6">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-[#00FFEF] uppercase">
+          <p className="text-xs font-bold tracking-[0.14em] text-[#00FFEF] uppercase">
             APRENDIZAJE GAMIFICADO PARA INGENIEROS
           </p>
 
           <h1 className="text-5xl sm:text-6xl font-bold leading-[1.06] tracking-tight text-white">
-            Domina la etica y
+            Domina la ética y la
             <br />
-            legislacion en TI.
+            legislación en TI.
           </h1>
 
           <p className="text-sm sm:text-base text-[#A3A3A3] max-w-md leading-relaxed">
-            Aprende ciberseguridad, proteccion de datos y buenas practicas
+            Aprende ciberseguridad, protección de datos y buenas prácticas
             resolviendo dilemas reales de la industria del software.
           </p>
 
@@ -84,7 +84,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               onClick={onViewModules}
               className="bg-[#111111] border border-[#262626] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-lg hover:border-[#757575] transition cursor-pointer"
             >
-              Ver modulos
+              Ver módulos
             </button>
           </div>
 
@@ -94,7 +94,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <div className="text-xs text-[#A3A3A3] leading-snug">
                 Dilemas
                 <br />
-                eticos
+                éticos
               </div>
             </div>
             <div className="h-9 w-[1px] bg-[#242424]" aria-hidden="true" />
@@ -113,7 +113,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="w-full h-[360px] rounded-2xl lexcode-grid-pattern relative flex items-center justify-center">
             <div className="absolute top-2 left-8 bg-[#0B0B0B] border border-[#00FFEF] rounded-xl px-4 py-3 flex items-center gap-3 shadow-lg">
               <span className="w-6 h-6 rounded-full bg-[#00FFEF] shrink-0" />
-              <span className="text-xs font-semibold text-white">Etica Profesional</span>
+              <span className="text-xs font-semibold text-white">Ética profesional</span>
             </div>
 
             <LexisWaving className="w-56 h-auto mt-6" />

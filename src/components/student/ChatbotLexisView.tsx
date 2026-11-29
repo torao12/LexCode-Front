@@ -43,7 +43,7 @@ interface Suggestion {
 
 const BotAvatar: React.FC<{ small?: boolean }> = ({ small }) => (
   <div
-    className={`${small ? 'w-9 h-10 mt-1' : 'w-11 h-12'} rounded-xl bg-[#0D0D0D] border border-[#242424] flex items-center justify-center shrink-0 overflow-hidden`}
+    className={`${small ? 'w-9 h-10 mt-1' : 'w-11 h-12'} rounded-xl bg-surface-sunken border border-line flex items-center justify-center shrink-0 overflow-hidden`}
   >
     <LexisMascot expression="explaining" animated={false} className={small ? 'w-8 h-9' : 'w-10 h-11'} />
   </div>
@@ -63,7 +63,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
     {
       id: 'm-welcome',
       sender: 'bot',
-      text: `¡Hola, ${firstName}! Soy Lexis, tu asistente legal.\n¿Tienes alguna duda sobre ética, legislación de TI o ciberseguridad?`,
+      text: `¡Hola, ${firstName}! Soy Lexis y te ayudo a entender la ley que aplica a tu caso.\n¿Tienes alguna duda sobre ética, legislación de TI o ciberseguridad?`,
     },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
@@ -177,37 +177,37 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
     <div className="max-w-5xl space-y-4">
       <div>
         <h1 className="text-2xl sm:text-3xl font-bold text-white">Lexis</h1>
-        <p className="text-sm text-[#A3A3A3] mt-1">
+        <p className="text-sm text-ink-muted mt-1">
           Te orienta con base en la ley mexicana; no sustituye la asesoría de un abogado.
         </p>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#1E1E1E] rounded-2xl overflow-hidden flex flex-col min-h-[400px] sm:min-h-[540px] justify-between">
+      <div className="bg-surface-sunken border border-line rounded-2xl overflow-hidden flex flex-col min-h-[400px] sm:min-h-[540px] justify-between">
         {/* Cabecera del bot */}
-        <div className="bg-[#121212] border-b border-[#1E1E1E] px-6 py-4 flex items-center gap-3.5">
+        <div className="bg-surface border-b border-line px-6 py-4 flex items-center gap-3.5">
           <BotAvatar />
           <div className="flex-1">
             <div className="text-sm font-bold text-white">Lexis</div>
-            <div className="text-xs text-[#00FFEF] flex items-center gap-1.5 mt-0.5">
-              <span className="w-2 h-2 rounded-full bg-[#00FFEF]" />
+            <div className="text-xs text-accent flex items-center gap-1.5 mt-0.5">
+              <span className="w-2 h-2 rounded-full bg-accent" />
               <span>En línea</span>
             </div>
           </div>
           {messages.length > 1 &&
             (confirmClear ? (
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-[#A3A3A3]">¿Borrar la conversación?</span>
+                <span className="text-ink-muted">¿Borrar la conversación?</span>
                 <button
                   type="button"
                   onClick={() => setConfirmClear(false)}
-                  className="px-3 py-1.5 rounded-lg text-[#A3A3A3] hover:text-white cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg text-ink-muted hover:text-white cursor-pointer"
                 >
                   No
                 </button>
                 <button
                   type="button"
                   onClick={() => void clearHistory()}
-                  className="px-3 py-1.5 rounded-lg bg-[#FF3366] text-black font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-danger text-black font-bold cursor-pointer"
                 >
                   Sí, borrar
                 </button>
@@ -216,7 +216,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmClear(true)}
-                className="flex items-center gap-1.5 text-xs text-[#8A8A8A] hover:text-[#FF3366] cursor-pointer"
+                className="flex items-center gap-1.5 text-xs text-ink-subtle hover:text-danger cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Borrar historial
@@ -230,7 +230,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
             if (msg.sender === 'user') {
               return (
                 <div key={msg.id} className="flex justify-end">
-                  <div className="bg-[#00FFEF] text-black font-bold text-sm px-6 py-4 rounded-2xl max-w-md">
+                  <div className="bg-accent text-black font-bold text-sm px-6 py-4 rounded-2xl max-w-md">
                     {msg.text}
                   </div>
                 </div>
@@ -241,24 +241,24 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
               <div key={msg.id} className="flex items-start gap-3.5">
                 <BotAvatar small />
 
-                <div className="bg-[#141414] border border-[#222222] rounded-2xl px-5 py-4 max-w-md space-y-2.5">
+                <div className="bg-surface border border-line rounded-2xl px-5 py-4 max-w-md space-y-2.5">
                   <p
                     className={`text-xs sm:text-sm whitespace-pre-line leading-relaxed ${
-                      msg.isError ? 'text-[#FF3366]' : 'text-[#D4D4D4]'
+                      msg.isError ? 'text-danger' : 'text-ink-soft'
                     }`}
                   >
                     {msg.text}
                   </p>
 
                   {msg.legalReference && (
-                    <p className="text-xs text-[#8A8A8A]">
+                    <p className="text-xs text-ink-subtle">
                       Fundamento:{' '}
                       {msg.legalReference.url ? (
                         <a
                           href={msg.legalReference.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#A3A3A3] underline hover:text-white"
+                          className="text-ink-muted underline hover:text-white"
                         >
                           {msg.legalReference.law}
                           {msg.legalReference.article ? `, ${msg.legalReference.article}` : ''}
@@ -276,7 +276,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenGlossary(msg.glossarySlug!.replace(/-/g, ' '))}
-                      className="text-xs font-bold text-[#00FFEF] hover:underline block cursor-pointer"
+                      className="text-xs font-bold text-accent hover:underline block cursor-pointer"
                     >
                       Ver definición en Glosario
                     </button>
@@ -289,7 +289,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
                           key={sug}
                           type="button"
                           onClick={() => void ask(sug)}
-                          className="text-xs px-3 py-1.5 rounded-full border border-[#00FFEF] text-[#00FFEF] hover:bg-[#0A1E1D] cursor-pointer"
+                          className="text-xs px-3 py-1.5 rounded-full border border-accent text-accent hover:bg-accent-soft cursor-pointer"
                         >
                           {sug}
                         </button>
@@ -298,14 +298,14 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
                   )}
 
                   {msg.messageId && (
-                    <div className="flex items-center gap-2 pt-1 text-xs text-[#8A8A8A]">
+                    <div className="flex items-center gap-2 pt-1 text-xs text-ink-subtle">
                       <span>¿Te sirvió?</span>
                       <button
                         type="button"
                         aria-label="Sí me sirvió"
                         aria-pressed={msg.feedback === true}
                         onClick={() => void sendFeedback(msg, true)}
-                        className={`p-1 rounded cursor-pointer ${msg.feedback === true ? 'text-[#00FFEF]' : 'hover:text-white'}`}
+                        className={`p-1 rounded cursor-pointer ${msg.feedback === true ? 'text-accent' : 'hover:text-white'}`}
                       >
                         <ThumbsUp className="w-3.5 h-3.5" />
                       </button>
@@ -314,7 +314,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
                         aria-label="No me sirvió"
                         aria-pressed={msg.feedback === false}
                         onClick={() => void sendFeedback(msg, false)}
-                        className={`p-1 rounded cursor-pointer ${msg.feedback === false ? 'text-[#FF3366]' : 'hover:text-white'}`}
+                        className={`p-1 rounded cursor-pointer ${msg.feedback === false ? 'text-danger' : 'hover:text-white'}`}
                       >
                         <ThumbsDown className="w-3.5 h-3.5" />
                       </button>
@@ -326,7 +326,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
           })}
 
           {sending && (
-            <p className="text-xs text-[#8A8A8A] pl-12" role="status">
+            <p className="text-xs text-ink-subtle pl-12" role="status">
               Lexis está escribiendo…
             </p>
           )}
@@ -338,7 +338,7 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
                   key={sug.id}
                   type="button"
                   onClick={() => void ask(sug.suggested_question)}
-                  className="text-xs px-4 py-2 rounded-full border border-[#2A2A2A] text-[#D4D4D4] hover:border-[#00FFEF] hover:text-[#00FFEF] cursor-pointer"
+                  className="text-xs px-4 py-2 rounded-full border border-line text-ink-soft hover:border-accent hover:text-accent cursor-pointer"
                 >
                   {sug.suggested_question}
                 </button>
@@ -349,8 +349,8 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
         </div>
 
         {/* Barra inferior de envío */}
-        <form onSubmit={handleSend} className="p-4 border-t border-[#181818] bg-[#090909]">
-          <div className="flex items-center justify-between gap-2 sm:gap-3 bg-[#050505] border border-[#222222] rounded-full pl-4 sm:pl-5 pr-2 py-2 min-w-0">
+        <form onSubmit={handleSend} className="p-4 border-t border-line bg-surface-sunken">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 bg-surface-sunken border border-line rounded-full pl-4 sm:pl-5 pr-2 py-2 min-w-0">
             <input
               type="text"
               value={inputText}
@@ -358,13 +358,13 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
               placeholder="Escribe tu consulta legal o caso de estudio..."
               aria-label="Escribe tu consulta legal o caso de estudio"
               maxLength={500}
-              className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-[#8A8A8A] focus:outline-none"
+              className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-ink-subtle focus:outline-none"
             />
             <button
               type="submit"
               aria-label="Enviar consulta"
               disabled={sending}
-              className="w-9 h-9 rounded-full bg-[#00FFEF] text-black flex items-center justify-center hover:brightness-105 transition shrink-0 cursor-pointer disabled:opacity-50"
+              className="w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center hover:brightness-105 transition shrink-0 cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
             </button>

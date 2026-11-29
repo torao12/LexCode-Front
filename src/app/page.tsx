@@ -310,7 +310,7 @@ export default function HomePage() {
     role === 'student' ? STUDENT_TITLES[studentRoute] : role === 'admin' ? ADMIN_TITLES[adminRoute] : TEACHER_TITLES[teacherRoute];
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex relative overflow-x-hidden">
+    <div className="min-h-screen bg-canvas text-white flex relative overflow-x-hidden">
 
       <Sidebar
         role={role}

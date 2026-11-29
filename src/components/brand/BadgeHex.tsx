@@ -233,14 +233,14 @@ export const BadgeHex: React.FC<BadgeHexProps> = ({
         className={`${
           isSmall ? 'text-xs mt-1.5' : 'text-sm mt-2.5'
         } font-bold ${
-          isEarned ? 'text-white' : 'text-[#8E8E8E]'
+          isEarned ? 'text-white' : 'text-ink-subtle'
         } max-w-[148px] leading-snug`}
       >
         {badge.title}
       </div>
 
       {badge.meta && (
-        <div className="text-xs text-[#8A8A8A] mt-0.5 max-w-[150px]">
+        <div className="text-xs text-ink-subtle mt-0.5 max-w-[150px]">
           {badge.meta}
         </div>
       )}

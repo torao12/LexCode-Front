@@ -156,7 +156,7 @@ export const AdminUsersView: React.FC = () => {
       {notice && <Notice kind={notice.kind} text={notice.text} />}
 
       {pendingAdmin && (
-        <Card className="p-4 flex flex-wrap items-center justify-between gap-3 border-[#FFB020]">
+        <Card className="p-4 flex flex-wrap items-center justify-between gap-3 border-warning">
           <p className="text-sm text-white">
             <span aria-hidden="true">⚠ </span>¿Dar permisos de administrador a <strong>{pendingAdmin.full_name}</strong>? Podrá cambiar
             roles, suspender cuentas y ver la bitácora.
@@ -183,7 +183,7 @@ export const AdminUsersView: React.FC = () => {
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
-                <tr className="text-left text-xs uppercase tracking-wider text-[#8A8A8A] border-b border-[#222222]">
+                <tr className="text-left text-xs uppercase tracking-wider text-ink-subtle border-b border-line">
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Usuario</th>
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Rol</th>
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Estado</th>
@@ -197,12 +197,12 @@ export const AdminUsersView: React.FC = () => {
                   const isMe = u.id === profile?.id;
                   const [statusLabel, tone] = STATUS[u.status];
                   return (
-                    <tr key={u.id} className="border-b border-[#1A1A1A] last:border-0">
+                    <tr key={u.id} className="border-b border-line last:border-0">
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5">
                         <p className="font-semibold text-white">
-                          {u.full_name} {isMe && <span className="text-xs text-[#00FFEF]">(tú)</span>}
+                          {u.full_name} {isMe && <span className="text-xs text-accent">(tú)</span>}
                         </p>
-                        <p className="text-xs text-[#8A8A8A]">
+                        <p className="text-xs text-ink-subtle">
                           @{u.username} · {u.email}
                         </p>
                       </td>
@@ -222,10 +222,10 @@ export const AdminUsersView: React.FC = () => {
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5">
                         <Badge tone={tone}>{statusLabel}</Badge>
                       </td>
-                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-[#D4D4D4]">
-                        {u.level} <span className="text-xs text-[#8A8A8A]">· {u.xp_total.toLocaleString('es-MX')} XP</span>
+                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-ink-soft">
+                        {u.level} <span className="text-xs text-ink-subtle">· {u.xp_total.toLocaleString('es-MX')} XP</span>
                       </td>
-                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-xs text-[#A3A3A3]">{formatDate(u.created_at)}</td>
+                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-xs text-ink-muted">{formatDate(u.created_at)}</td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-right">
                         {!isMe && u.status !== 'deleted' && (
                           <Button

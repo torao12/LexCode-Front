@@ -63,7 +63,7 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
           Actividades
         </h1>
-        <p className="text-sm text-[#A3A3A3] mt-1">
+        <p className="text-sm text-ink-muted mt-1">
           Elige una dinámica interactiva para practicar y sumar XP.
         </p>
       </div>
@@ -72,15 +72,15 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
         <button
           type="button"
           onClick={() => setMode('memorama')}
-          className="bg-[#111111] border border-[#222222] hover:border-[#00FFEF] rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[190px] transition cursor-pointer"
+          className="bg-surface border border-line hover:border-accent rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[190px] transition cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-block text-xs font-medium text-[#A3A3A3]">
+              <span className="inline-block text-xs font-medium text-ink-muted">
                 Memorama
               </span>
               {hasMemoramaDone && (
-                <span className="text-xs font-semibold text-[#2EE59D]">
+                <span className="text-xs font-semibold text-success">
                   ✔ Completado
                 </span>
               )}
@@ -88,11 +88,11 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
             <h2 className="text-lg font-bold text-white mt-2">
               Conexiones legales
             </h2>
-            <p className="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-2 leading-relaxed">
               Empareja conceptos normativos con su definición legal correspondiente.
             </p>
           </div>
-          <span className="text-xs font-bold text-[#00FFEF] pt-4">
+          <span className="text-xs font-bold text-accent pt-4">
             +50 XP por par
           </span>
         </button>
@@ -100,15 +100,15 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
         <button
           type="button"
           onClick={() => setMode('cloze')}
-          className="bg-[#111111] border border-[#222222] hover:border-[#00FFEF] rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[190px] transition cursor-pointer"
+          className="bg-surface border border-line hover:border-accent rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[190px] transition cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-block text-xs font-medium text-[#A3A3A3]">
+              <span className="inline-block text-xs font-medium text-ink-muted">
                 Espacios en blanco
               </span>
               {hasClozeDone && (
-                <span className="text-xs font-semibold text-[#2EE59D]">
+                <span className="text-xs font-semibold text-success">
                   ✔ Completado
                 </span>
               )}
@@ -116,11 +116,11 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
             <h2 className="text-lg font-bold text-white mt-2">
               Completa la frase
             </h2>
-            <p className="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-2 leading-relaxed">
               Rellena los huecos normativos con el término jurídico o de seguridad adecuado.
             </p>
           </div>
-          <span className="text-xs font-bold text-[#00FFEF] pt-4">
+          <span className="text-xs font-bold text-accent pt-4">
             +100 XP por acierto
           </span>
         </button>
@@ -128,15 +128,15 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
         <button
           type="button"
           onClick={() => setMode('quizzes')}
-          className="bg-[#111111] border border-[#222222] hover:border-[#00FFEF] rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[190px] transition cursor-pointer"
+          className="bg-surface border border-line hover:border-accent rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[190px] transition cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-block text-xs font-medium text-[#A3A3A3]">
+              <span className="inline-block text-xs font-medium text-ink-muted">
                 Evaluación contrarreloj
               </span>
               {hasQuizDone && (
-                <span className="text-xs font-semibold text-[#2EE59D]">
+                <span className="text-xs font-semibold text-success">
                   ✔ Completado
                 </span>
               )}
@@ -144,11 +144,11 @@ export const ActividadesView: React.FC<ActividadesViewProps> = ({
             <h2 className="text-lg font-bold text-white mt-2">
               Quizzes por módulo
             </h2>
-            <p className="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-2 leading-relaxed">
               Responde reactivos sobre ciberseguridad, ética profesional y protección de datos.
             </p>
           </div>
-          <span className="text-xs font-bold text-[#00FFEF] pt-4">
+          <span className="text-xs font-bold text-accent pt-4">
             Hasta +450 XP
           </span>
         </button>

@@ -92,7 +92,7 @@ const ArcoItem: React.FC<{ req: ArcoRequest; onSaved: (r: ArcoRequest) => void }
   };
 
   return (
-    <Card className={`p-3.5 sm:p-5 space-y-3 ${overdue ? 'border-[#FF3366]' : ''}`}>
+    <Card className={`p-3.5 sm:p-5 space-y-3 ${overdue ? 'border-danger' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -101,7 +101,7 @@ const ArcoItem: React.FC<{ req: ArcoRequest; onSaved: (r: ArcoRequest) => void }
             <Badge>{ARCO_RIGHTS[req.right] ?? req.right}</Badge>
             {overdue && <Badge tone="pink">Vencida</Badge>}
           </div>
-          <p className="text-xs text-[#8A8A8A]">
+          <p className="text-xs text-ink-subtle">
             {req.contact_email} · recibida {formatDate(req.received_at)} · vence {formatDate(req.due_date)}
           </p>
         </div>
@@ -110,15 +110,15 @@ const ArcoItem: React.FC<{ req: ArcoRequest; onSaved: (r: ArcoRequest) => void }
         </Button>
       </div>
 
-      <p className="text-sm text-[#D4D4D4] whitespace-pre-line">{req.description}</p>
+      <p className="text-sm text-ink-soft whitespace-pre-line">{req.description}</p>
       {req.response && !open && (
-        <div className="bg-[#0B0B0B] border border-[#1E1E1E] rounded-lg p-3 text-xs text-[#A3A3A3]">
+        <div className="bg-surface-sunken border border-line rounded-lg p-3 text-xs text-ink-muted">
           <span className="font-semibold text-white">Respuesta ({formatDate(req.responded_at)}):</span> {req.response}
         </div>
       )}
 
       {open && (
-        <form onSubmit={save} className="space-y-3 pt-2 border-t border-[#1E1E1E]">
+        <form onSubmit={save} className="space-y-3 pt-2 border-t border-line">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Estado" htmlFor={`arco-status-${req.id}`}>
               <select

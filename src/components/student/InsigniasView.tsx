@@ -77,7 +77,7 @@ export const InsigniasView: React.FC<InsigniasViewProps> = ({
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
           Insignias
         </h1>
-        <span className="text-xs font-semibold text-[#00FFEF]">
+        <span className="text-xs font-semibold text-accent">
           {earnedBadges.length} de {computedBadges.length} obtenidas · {xp} XP
         </span>
       </div>

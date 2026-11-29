@@ -150,13 +150,13 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
   return (
     <div className="max-w-6xl space-y-4">
 
-      <div className="bg-[#0D0D0D] border border-[#1B1B1B] rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-6">
+      <div className="bg-surface-sunken border border-line rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-white">
               Configuración de Módulos
             </h1>
-            <p className="text-xs text-[#8A8A8A] mt-1">
+            <p className="text-xs text-ink-subtle mt-1">
               Gestiona el orden, contenido y normativas evaluadas en cada módulo.
             </p>
           </div>
@@ -164,7 +164,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
           <button
             type="button"
             onClick={() => setModal({ type: 'create' })}
-            className="bg-[#00FFEF] text-black font-bold text-xs px-4 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
+            className="bg-accent text-black font-bold text-xs px-4 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
           >
             Nuevo módulo
           </button>
@@ -172,7 +172,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
 
         {visibleModules.length === 0 ? (
           <div className="pt-2">
-            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] pb-3 border-b border-[#181818]">
+            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle pb-3 border-b border-line">
               <span>ORDEN</span>
               <span>NOMBRE DEL MÓDULO</span>
               <span>NORMATIVA / ESTÁNDAR</span>
@@ -180,20 +180,20 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
               <span>ACCIONES</span>
             </div></div>
 
-            <div className="mt-5 sm:mt-10 mx-auto max-w-md bg-[#111111] border border-[#222222] rounded-2xl py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center text-center space-y-4">
-              <UserPlus className="w-8 h-8 text-[#8A8A8A]" />
+            <div className="mt-5 sm:mt-10 mx-auto max-w-md bg-surface border border-line rounded-2xl py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center text-center space-y-4">
+              <UserPlus className="w-8 h-8 text-ink-subtle" />
               <div>
                 <h2 className="text-base font-bold text-white">
                   No hay módulos configurados
                 </h2>
-                <p className="text-xs text-[#8A8A8A] mt-1">
+                <p className="text-xs text-ink-subtle mt-1">
                   Comienza agregando el primer módulo académico.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModal({ type: 'create' })}
-                className="bg-[#00FFEF] text-black font-bold text-xs px-5 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
+                className="bg-accent text-black font-bold text-xs px-5 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
               >
                 Nuevo módulo
               </button>
@@ -204,7 +204,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#8A8A8A]">
+                  <tr className="border-b border-line text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                     <th className="py-3 pr-4">ORDEN</th>
                     <th className="py-3 px-4">NOMBRE DEL MÓDULO</th>
                     <th className="py-3 px-4">NORMATIVA / ESTÁNDAR</th>
@@ -212,7 +212,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                     <th className="py-3 pl-4 text-right">ACCIONES</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#171717] text-xs sm:text-sm">
+                <tbody className="divide-y divide-line text-xs sm:text-sm">
                   {visibleModules.map((mod) => {
                     const isSelected = selectedRowId === mod.id;
                     return (
@@ -221,20 +221,20 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                         onClick={() => setSelectedRowId(mod.id)}
                         className={`transition cursor-pointer ${
                           isSelected
-                            ? 'bg-[#051F1E]/60 border border-[#00FFEF]'
-                            : 'hover:bg-[#121212]'
+                            ? 'bg-accent-soft/60 border border-accent'
+                            : 'hover:bg-surface'
                         }`}
                       >
                         <td
                           className={`py-2.5 sm:py-4 px-2.5 sm:px-4 font-bold ${
-                            isSelected ? 'text-[#00FFEF]' : 'text-white'
+                            isSelected ? 'text-accent' : 'text-white'
                           }`}
                         >
                           {mod.order}
                         </td>
                         <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 font-bold text-white">{mod.name}</td>
-                        <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#8A8A8A]">{mod.standard}</td>
-                        <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#A3A3A3]">
+                        <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-ink-subtle">{mod.standard}</td>
+                        <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-ink-muted">
                           {mod.enrolledCount} alumnos
                         </td>
                         <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-right">
@@ -247,8 +247,8 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                             aria-label={`Configurar ${mod.name}`}
                             className={`w-8 h-8 rounded-full inline-flex items-center justify-center transition cursor-pointer ${
                               isSelected
-                                ? 'bg-[#00FFEF] text-black'
-                                : 'bg-[#181818] border border-[#2A2A2A] text-white hover:border-[#00FFEF]'
+                                ? 'bg-accent text-black'
+                                : 'bg-surface-raised border border-line text-white hover:border-accent'
                             }`}
                           >
                             <Plus className="w-4 h-4" />
@@ -261,7 +261,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
               </table>
             </div>
 
-            <div className="pt-2 text-xs text-[#8A8A8A]">
+            <div className="pt-2 text-xs text-ink-subtle">
               Mostrando {visibleModules.length} de {visibleModules.length} módulos configurados
             </div>
           </>
@@ -276,12 +276,12 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
         >
           <form
             onSubmit={handleCreateModule}
-            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#121212] border border-[#262626] rounded-2xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface border border-line rounded-2xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold text-white">Paso 1: crear módulo</h2>
-                <p className="text-xs text-[#8A8A8A] mt-1">
+                <p className="text-xs text-ink-subtle mt-1">
                   Define el nombre base y el tipo de dinámica para habilitar el contenido.
                 </p>
               </div>
@@ -289,47 +289,47 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                 type="button"
                 onClick={() => setModal(null)}
                 aria-label="Cerrar modal"
-                className="w-9 h-9 rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center text-[#A3A3A3] hover:text-white cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-ink-muted hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-2 bg-[#0B0B0B] border border-[#242424] rounded-xl p-1 text-xs">
-              <span className="bg-[#00FFEF] text-black font-bold px-4 py-1.5 rounded-lg">
+            <div className="inline-flex items-center gap-2 bg-surface-sunken border border-line rounded-xl p-1 text-xs">
+              <span className="bg-accent text-black font-bold px-4 py-1.5 rounded-lg">
                 1. Datos y Dinámica
               </span>
-              <span className="text-[#8A8A8A] px-4 py-1.5 font-semibold">
+              <span className="text-ink-subtle px-4 py-1.5 font-semibold">
                 2. Contenido
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 NOMBRE DEL MÓDULO
               </label>
               <input
                 type="text"
                 value={modName}
                 onChange={(e) => setModName(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#00FFEF]"
+                className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 NORMATIVA / ESTÁNDAR EVALUADO
               </label>
               <input
                 type="text"
                 value={modStandard}
                 onChange={(e) => setModStandard(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#00FFEF]"
+                className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 DINÁMICA PRINCIPAL DE INTERACCIÓN
               </label>
               <div className="relative">
@@ -338,7 +338,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                   onChange={(e) =>
                     setModInteraction(e.target.value as ModuleInteractionType)
                   }
-                  className="appearance-none w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#00FFEF] cursor-pointer"
+                  className="appearance-none w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent cursor-pointer"
                 >
                   <option value="Opción Múltiple (Reactivos Teóricos)">
                     Opción Múltiple (Reactivos Teóricos)
@@ -350,21 +350,21 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                     Memorama (Conexiones Legales)
                   </option>
                 </select>
-                <ChevronDown className="w-4 h-4 text-[#8A8A8A] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                <ChevronDown className="w-4 h-4 text-ink-subtle pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#1E1E1E]">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="h-11 px-6 rounded-xl bg-[#181818] border border-[#2A2A2A] text-xs font-semibold text-white hover:bg-[#202020] cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-surface-raised border border-line text-xs font-semibold text-white hover:bg-line-strong cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="h-11 px-6 rounded-xl bg-[#00FFEF] text-black text-xs font-bold hover:brightness-105 cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-accent text-black text-xs font-bold hover:brightness-105 cursor-pointer"
               >
                 Siguiente
               </button>
@@ -379,7 +379,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#121212] border border-[#262626] rounded-2xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+          <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface border border-line rounded-2xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold text-white">
@@ -391,7 +391,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                         ? 'Configurar Módulo: Memorama'
                         : 'Configurar Módulo: Opción Múltiple'}
                 </h2>
-                <p className="text-xs text-[#8A8A8A] mt-1">
+                <p className="text-xs text-ink-subtle mt-1">
                   {configureTab === 'datos'
                     ? `Modifica los detalles normativos de ${targetModule.name}.`
                     : targetModule.id === 'mod-2'
@@ -405,21 +405,21 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                 type="button"
                 onClick={() => setModal(null)}
                 aria-label="Cerrar modal"
-                className="w-9 h-9 rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center text-[#A3A3A3] hover:text-white cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-ink-muted hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-              <div className="inline-flex items-center gap-1 bg-[#0B0B0B] border border-[#242424] rounded-xl p-1 text-xs">
+              <div className="inline-flex items-center gap-1 bg-surface-sunken border border-line rounded-xl p-1 text-xs">
                 <button
                   type="button"
                   onClick={() => setConfigureTab('datos')}
                   className={`px-4 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                     configureTab === 'datos'
-                      ? 'bg-[#00FFEF] text-black'
-                      : 'text-[#A3A3A3] hover:text-white'
+                      ? 'bg-accent text-black'
+                      : 'text-ink-muted hover:text-white'
                   }`}
                 >
                   1. Datos
@@ -429,8 +429,8 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                   onClick={() => setConfigureTab('contenido')}
                   className={`px-4 py-1.5 rounded-lg font-bold transition cursor-pointer ${
                     configureTab === 'contenido'
-                      ? 'bg-[#00FFEF] text-black'
-                      : 'text-[#A3A3A3] hover:text-white'
+                      ? 'bg-accent text-black'
+                      : 'text-ink-muted hover:text-white'
                   }`}
                 >
                   {targetModule.id === 'mod-2'
@@ -453,7 +453,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                       setModal({ type: 'add_question', moduleId: targetModule.id });
                     }
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#051F1E] border border-[#00FFEF] text-xs font-bold text-[#00FFEF] hover:bg-[#002A28] cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-accent-soft border border-accent text-xs font-bold text-accent hover:bg-accent-soft cursor-pointer"
                 >
                   {targetModule.id === 'mod-2'
                     ? '+ Agregar Enunciado'
@@ -467,30 +467,30 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             {configureTab === 'datos' ? (
               <form onSubmit={handleSaveModuleEdit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+                  <label className="block text-xs font-semibold text-ink-muted mb-2">
                     NOMBRE DEL MÓDULO
                   </label>
                   <input
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#00FFEF]"
+                    className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+                  <label className="block text-xs font-semibold text-ink-muted mb-2">
                     NORMATIVA / ESTÁNDAR EVALUADO
                   </label>
                   <input
                     type="text"
                     value={editStandard}
                     onChange={(e) => setEditStandard(e.target.value)}
-                    className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#00FFEF]"
+                    className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent"
                   />
                 </div>
 
-                <div className="bg-[#240B0E] border border-[#5C1922] rounded-xl px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#FF3366]">
+                <div className="bg-danger/10 border border-danger/50 rounded-xl px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-danger">
                   <span>Eliminar este módulo permanentemente</span>
                   <button
                     type="button"
@@ -509,13 +509,13 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setModal(null)}
-                    className="h-12 rounded-xl bg-[#181818] border border-[#2A2A2A] text-sm font-semibold text-white cursor-pointer"
+                    className="h-12 rounded-xl bg-surface-raised border border-line text-sm font-semibold text-white cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    className="h-12 rounded-xl bg-[#00FFEF] text-black text-sm font-bold cursor-pointer"
+                    className="h-12 rounded-xl bg-accent text-black text-sm font-bold cursor-pointer"
                   >
                     Guardar Cambios
                   </button>
@@ -527,14 +527,14 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                   targetModule.clozeItems.map((item, idx) => (
                     <div
                       key={item.id}
-                      className="bg-[#0D0D0D] border border-[#222222] rounded-xl p-4"
+                      className="bg-surface-sunken border border-line rounded-xl p-4"
                     >
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] mb-1.5">
+                      <div className="text-xs font-semibold text-ink-subtle mb-1.5">
                         {idx === 0
                           ? 'TEXTO CON BLANCOS (USA [ ] PARA LAS PALABRAS)'
                           : 'TEXTO CON BLANCOS'}
                       </div>
-                      <p className="text-xs sm:text-sm text-[#D4D4D4]">{item.template}</p>
+                      <p className="text-xs sm:text-sm text-ink-soft">{item.template}</p>
                     </div>
                   ))}
 
@@ -542,10 +542,10 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                   targetModule.memoramaPairs.map((pair) => (
                     <div
                       key={pair.id}
-                      className="bg-[#0D0D0D] border border-[#222222] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4"
+                      className="bg-surface-sunken border border-line rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4"
                     >
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] mb-1">
+                        <div className="text-xs font-semibold text-ink-subtle mb-1">
                           TARJETA 1 (CONCEPTO)
                         </div>
                         <div className="text-xs sm:text-sm font-bold text-white">
@@ -553,10 +553,10 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                         </div>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] mb-1">
+                        <div className="text-xs font-semibold text-ink-subtle mb-1">
                           TARJETA 2 (DEFINICIÓN / MATCH)
                         </div>
-                        <div className="text-xs sm:text-sm font-semibold text-[#00FFEF]">
+                        <div className="text-xs sm:text-sm font-semibold text-accent">
                           {pair.definition}
                         </div>
                       </div>
@@ -566,9 +566,9 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                 {targetModule.id !== 'mod-2' && targetModule.id !== 'mod-3' && (
                   <div className="space-y-3">
                     {targetModule.quizQuestions.length === 0 ? (
-                      <div className="bg-[#0D0D0D] border border-[#222222] rounded-xl p-5 text-xs text-[#A3A3A3]">
+                      <div className="bg-surface-sunken border border-line rounded-xl p-5 text-xs text-ink-muted">
                         P1: ¿Cuál es el protocolo cifrado estándar recomendado para conexiones seguras web?
-                        <div className="text-[#00FFEF] mt-1">
+                        <div className="text-accent mt-1">
                           Opción Correcta: HTTPS / TLS 1.3 — Opciones registradas: 4
                         </div>
                       </div>
@@ -576,12 +576,12 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                       targetModule.quizQuestions.map((qq, i) => (
                         <div
                           key={qq.id}
-                          className="bg-[#0D0D0D] border border-[#222222] rounded-xl p-4"
+                          className="bg-surface-sunken border border-line rounded-xl p-4"
                         >
                           <div className="text-xs sm:text-sm font-bold text-white">
                             P{i + 1}: {qq.question}
                           </div>
-                          <div className="text-xs text-[#00FFEF] mt-1">
+                          <div className="text-xs text-accent mt-1">
                             Opción Correcta: {qq.correctAnswer} — Opciones registradas:{' '}
                             {1 + qq.distractors.length}
                           </div>
@@ -591,18 +591,18 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#1E1E1E]">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
                   <button
                     type="button"
                     onClick={() => setModal(null)}
-                    className="h-11 px-6 rounded-xl bg-[#181818] border border-[#2A2A2A] text-xs font-semibold text-white cursor-pointer"
+                    className="h-11 px-6 rounded-xl bg-surface-raised border border-line text-xs font-semibold text-white cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="button"
                     onClick={() => setModal(null)}
-                    className="h-11 px-6 rounded-xl bg-[#00FFEF] text-black text-xs font-bold cursor-pointer"
+                    className="h-11 px-6 rounded-xl bg-accent text-black text-xs font-bold cursor-pointer"
                   >
                     Guardar
                   </button>
@@ -621,50 +621,50 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
         >
           <form
             onSubmit={handleAddClozeItem}
-            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#121212] border border-[#262626] rounded-2xl p-4 sm:p-6 md:p-8 space-y-5"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface border border-line rounded-2xl p-4 sm:p-6 md:p-8 space-y-5"
           >
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">Agregar Nuevo Enunciado</h2>
-                <p className="text-xs text-[#8A8A8A] mt-1">
+                <p className="text-xs text-ink-subtle mt-1">
                   Módulo 2: LFPDPPP — Espacios en Blanco
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="w-9 h-9 rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center text-[#A3A3A3] cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-ink-muted cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 TEXTO CON BLANCOS (USA [ ] PARA LAS PALABRAS)
               </label>
               <textarea
                 rows={3}
                 value={clozeTemplate}
                 onChange={(e) => setClozeTemplate(e.target.value)}
-                className="w-full p-4 rounded-xl bg-[#0D0D0D] border border-[#00FFEF] text-sm text-white focus:outline-none"
+                className="w-full p-4 rounded-xl bg-surface-sunken border border-accent text-sm text-white focus:outline-none"
               />
-              <p className="text-xs text-[#8A8A8A] mt-2">
+              <p className="text-xs text-ink-subtle mt-2">
                 Nota: Lo que encierres entre corchetes se convertirá automáticamente en el espacio interactivo.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1E1E1E]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-line">
               <button
                 type="button"
                 onClick={() => setModal({ type: 'configure', moduleId: targetModule.id })}
-                className="h-11 px-6 rounded-xl bg-[#181818] border border-[#2A2A2A] text-xs font-semibold text-white cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-surface-raised border border-line text-xs font-semibold text-white cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="h-11 px-6 rounded-xl bg-[#00FFEF] text-black text-xs font-bold cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-accent text-black text-xs font-bold cursor-pointer"
               >
                 Agregar
               </button>
@@ -681,59 +681,59 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
         >
           <form
             onSubmit={handleAddMemoramaPair}
-            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#121212] border border-[#262626] rounded-2xl p-4 sm:p-6 md:p-8 space-y-5"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface border border-line rounded-2xl p-4 sm:p-6 md:p-8 space-y-5"
           >
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">Agregar Nueva Pareja</h2>
-                <p className="text-xs text-[#8A8A8A] mt-1">
+                <p className="text-xs text-ink-subtle mt-1">
                   Módulo 3: Dilemas Éticos — Tarjetas de Memoria
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="w-9 h-9 rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center text-[#A3A3A3] cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-ink-muted cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 TARJETA 1 (CONCEPTO / TÉRMINO)
               </label>
               <input
                 type="text"
                 value={pairConcept}
                 onChange={(e) => setPairConcept(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#00FFEF] text-sm text-white focus:outline-none"
+                className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-accent text-sm text-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 TARJETA 2 (DEFINICIÓN / MATCH)
               </label>
               <textarea
                 rows={3}
                 value={pairDefinition}
                 onChange={(e) => setPairDefinition(e.target.value)}
-                className="w-full p-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#00FFEF]"
+                className="w-full p-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1E1E1E]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-line">
               <button
                 type="button"
                 onClick={() => setModal({ type: 'configure', moduleId: targetModule.id })}
-                className="h-11 px-6 rounded-xl bg-[#181818] border border-[#2A2A2A] text-xs font-semibold text-white cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-surface-raised border border-line text-xs font-semibold text-white cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="h-11 px-6 rounded-xl bg-[#00FFEF] text-black text-xs font-bold cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-accent text-black text-xs font-bold cursor-pointer"
               >
                 Guardar
               </button>
@@ -750,77 +750,77 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
         >
           <form
             onSubmit={handleAddQuizQuestion}
-            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#121212] border border-[#262626] rounded-2xl p-4 sm:p-6 md:p-8 space-y-5"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface border border-line rounded-2xl p-4 sm:p-6 md:p-8 space-y-5"
           >
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">Agregar Nueva Pregunta</h2>
-                <p className="text-xs text-[#8A8A8A] mt-1">
+                <p className="text-xs text-ink-subtle mt-1">
                   {targetModule.name} — Banco de Preguntas
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="w-9 h-9 rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center text-[#A3A3A3] cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-ink-muted cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 TEXTO DE LA PREGUNTA
               </label>
               <input
                 type="text"
                 value={qText}
                 onChange={(e) => setQText(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#00FFEF] text-sm text-white focus:outline-none"
+                className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-accent text-sm text-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold text-ink-muted mb-2">
                 OPCIÓN CORRECTA
               </label>
               <input
                 type="text"
                 value={qCorrect}
                 onChange={(e) => setQCorrect(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm font-semibold text-[#00FFEF] focus:outline-none"
+                className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm font-semibold text-accent focus:outline-none"
               />
             </div>
 
             <div className="space-y-3">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
+              <label className="block text-xs font-semibold text-ink-muted">
                 OPCIONES DISTRACTORAS (INCORRECTAS)
               </label>
               <input
                 type="text"
                 value={qDistractor1}
                 onChange={(e) => setQDistractor1(e.target.value)}
-                className="w-full h-11 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none"
+                className="w-full h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none"
               />
               <input
                 type="text"
                 value={qDistractor2}
                 onChange={(e) => setQDistractor2(e.target.value)}
-                className="w-full h-11 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white focus:outline-none"
+                className="w-full h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1E1E1E]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-line">
               <button
                 type="button"
                 onClick={() => setModal({ type: 'configure', moduleId: targetModule.id })}
-                className="h-11 px-6 rounded-xl bg-[#181818] border border-[#2A2A2A] text-xs font-semibold text-white cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-surface-raised border border-line text-xs font-semibold text-white cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="h-11 px-6 rounded-xl bg-[#00FFEF] text-black text-xs font-bold cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-accent text-black text-xs font-bold cursor-pointer"
               >
                 Añadir Reactivo
               </button>

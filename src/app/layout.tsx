@@ -46,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`dark ${montserrat.variable} ${poppins.variable} ${lora.variable}`}>
-      <body className={`font-sans bg-[#000000] text-white antialiased overflow-x-hidden`}>
+      <body className={`font-sans bg-canvas text-white antialiased overflow-x-hidden`}>
         <SessionProvider>{children}</SessionProvider>
       </body>
     </html>

@@ -93,7 +93,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
         </h1>
 
         {search && (
-          <p className="text-xs text-[#8A8A8A]">
+          <p className="text-xs text-ink-subtle">
             Resultados para &quot;{search}&quot;
           </p>
         )}
@@ -115,9 +115,9 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
               }}
               className={`w-6 h-6 rounded flex items-center justify-center transition ${
                 isActive
-                  ? 'bg-[#00FFEF] text-black font-bold'
+                  ? 'bg-accent text-black font-bold'
                   : hasTerms
-                    ? 'text-[#A3A3A3] hover:text-white cursor-pointer'
+                    ? 'text-ink-muted hover:text-white cursor-pointer'
                     : 'text-[#3A3A3A] cursor-default'
               }`}
             >
@@ -129,32 +129,32 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
 
       {state === 'loading' || searching ? (
         <div className="py-20 flex justify-center" role="status">
-          <div className="w-8 h-8 rounded-full border-2 border-[#242424] border-t-[#00FFEF] animate-spin" aria-hidden="true" />
+          <div className="w-8 h-8 rounded-full border-2 border-line border-t-accent animate-spin" aria-hidden="true" />
           <span className="sr-only">Cargando glosario…</span>
         </div>
       ) : showNoResultCard || forceEmptyState ? (
         <div className="space-y-4">
           <div>
             <h2 className="text-2xl font-bold text-white">Resultados de busqueda</h2>
-            <p className="text-xs text-[#8A8A8A] mt-1">
+            <p className="text-xs text-ink-subtle mt-1">
               Buscando: &quot;{externalSearch.trim() || 'Ataque DDoS'}&quot;
             </p>
           </div>
 
-          <div className="bg-[#0D0D0D] border border-[#1E1E1E] rounded-2xl py-8 sm:py-14 px-4 sm:px-6 flex flex-col items-center text-center space-y-5">
+          <div className="bg-surface-sunken border border-line rounded-2xl py-8 sm:py-14 px-4 sm:px-6 flex flex-col items-center text-center space-y-5">
             <div className="flex items-center gap-6">
               <LexisMascot expression="sad" className="w-28 h-36" />
               <div className="flex flex-col items-center gap-3">
                 {forceEmptyState ? (
-                  <WifiOff className="w-9 h-9 text-[#FF3366]" />
+                  <WifiOff className="w-9 h-9 text-danger" />
                 ) : (
-                  <SearchX className="w-9 h-9 text-[#FF3366]" />
+                  <SearchX className="w-9 h-9 text-danger" />
                 )}
                 <button
                   type="button"
                   onClick={retry}
                   aria-label="Reintentar búsqueda"
-                  className="text-[#00FFEF] hover:rotate-45 transition cursor-pointer"
+                  className="text-accent hover:rotate-45 transition cursor-pointer"
                 >
                   <RotateCw className="w-6 h-6" />
                 </button>
@@ -165,7 +165,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
               <h3 className="text-xl font-bold text-white">
                 {forceEmptyState ? 'No pudimos cargar el glosario' : 'No encontramos este término'}
               </h3>
-              <p className="text-xs text-[#8A8A8A] mt-1.5">
+              <p className="text-xs text-ink-subtle mt-1.5">
                 {forceEmptyState
                   ? errorText
                   : 'El término todavía no está en el glosario. Pregúntale a Lexis.'}
@@ -176,7 +176,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
             <button
               type="button"
               onClick={() => onAskLexis(search)}
-              className="bg-[#00FFEF] text-black font-bold text-xs px-6 py-3 rounded-lg hover:brightness-105 transition cursor-pointer"
+              className="bg-accent text-black font-bold text-xs px-6 py-3 rounded-lg hover:brightness-105 transition cursor-pointer"
             >
               Preguntar a Lexis
             </button>
@@ -196,11 +196,11 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
                   onClick={() => setSelectedTermId(item.id)}
                   className={`w-full text-left rounded-2xl px-4 py-3.5 sm:px-6 sm:py-5 transition cursor-pointer ${
                     isSelected
-                      ? 'bg-[#121212] border-2 border-[#00FFEF]'
-                      : 'bg-[#111111] border border-[#222222] hover:border-[#3A3A3A]'
+                      ? 'bg-surface border-2 border-accent'
+                      : 'bg-surface border border-line hover:border-line-strong'
                   }`}
                 >
-                  <span className="text-sm sm:text-base font-bold tracking-wide text-white uppercase block">
+                  <span className="text-sm sm:text-base font-bold text-white block">
                     {item.term}
                   </span>
                 </button>
@@ -210,26 +210,26 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
 
           {/* Columna derecha: tarjeta de definición detallada y Lexis con libro */}
           {activeTerm && (
-            <div className="lg:col-span-7 bg-[#111111] border border-[#222222] rounded-2xl p-4 sm:p-7 relative min-h-[260px] lg:min-h-[400px] flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-surface border border-line rounded-2xl p-4 sm:p-7 relative min-h-[260px] lg:min-h-[400px] flex flex-col justify-between">
               <div>
-                <p className="text-xs font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
+                <p className="text-xs font-semibold text-ink-muted">
                   {activeTerm.category}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2">
                   {activeTerm.term}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#D4D4D4] mt-4 leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-soft mt-4 leading-relaxed">
                   {activeTerm.definition}
                 </p>
 
-                <blockquote className="mt-6 border-l-2 border-[#00FFEF] pl-4 max-w-md font-legal italic text-base text-[#E5E5E5] leading-relaxed">
+                <blockquote className="mt-6 border-l-2 border-accent pl-4 max-w-md font-legal italic text-base text-ink-soft leading-relaxed">
                   {activeTerm.legal_citation}
                 </blockquote>
               </div>
 
               <div className="mt-8 flex items-end justify-end gap-3">
                 {activeTerm.lexis_tip && (
-                <div className="bg-[#181818] border border-[#2A2A2A] rounded-xl p-4 max-w-[230px] text-xs text-[#D4D4D4] leading-relaxed mb-4">
+                <div className="bg-surface-raised border border-line rounded-xl p-4 max-w-[230px] text-xs text-ink-soft leading-relaxed mb-4">
                   {activeTerm.lexis_tip}
                 </div>
                 )}

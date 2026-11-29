@@ -68,7 +68,7 @@ const show = (v: unknown) => {
 
 /** Muestra los cambios { campo: { old, new } } de forma legible. */
 const Changes: React.FC<{ changes: Record<string, unknown> | null }> = ({ changes }) => {
-  if (!changes || !Object.keys(changes).length) return <span className="text-[#8A8A8A]">—</span>;
+  if (!changes || !Object.keys(changes).length) return <span className="text-ink-subtle">—</span>;
   return (
     <ul className="space-y-0.5">
       {Object.entries(changes).map(([field, value]) => {
@@ -76,10 +76,10 @@ const Changes: React.FC<{ changes: Record<string, unknown> | null }> = ({ change
         const isDiff = diff && typeof diff === 'object' && ('old' in diff || 'new' in diff);
         return (
           <li key={field} className="text-xs">
-            <span className="text-[#A3A3A3]">{FIELD_LABELS[field] ?? field}</span>
+            <span className="text-ink-muted">{FIELD_LABELS[field] ?? field}</span>
             {isDiff ? (
               <>
-                : <span className="text-[#A3A3A3] line-through">{show(diff.old)}</span> →{' '}
+                : <span className="text-ink-muted line-through">{show(diff.old)}</span> →{' '}
                 <span className="text-white">{show(diff.new)}</span>
               </>
             ) : (
@@ -153,7 +153,7 @@ export const AdminAuditView: React.FC = () => {
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
-                <tr className="text-left text-xs uppercase tracking-wider text-[#8A8A8A] border-b border-[#222222]">
+                <tr className="text-left text-xs uppercase tracking-wider text-ink-subtle border-b border-line">
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Fecha</th>
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Acción</th>
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Tabla</th>
@@ -166,23 +166,23 @@ export const AdminAuditView: React.FC = () => {
                 {data.items.map((e) => {
                   const [label, tone] = ACTIONS[e.action] ?? [e.action, 'gray' as BadgeTone];
                   return (
-                    <tr key={e.id} className="border-b border-[#1A1A1A] last:border-0 align-top">
-                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 text-xs text-[#A3A3A3] whitespace-nowrap">{formatDate(e.created_at, true)}</td>
+                    <tr key={e.id} className="border-b border-line last:border-0 align-top">
+                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 text-xs text-ink-muted whitespace-nowrap">{formatDate(e.created_at, true)}</td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3">
                         <Badge tone={tone}>{label}</Badge>
                       </td>
-                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 text-xs text-[#D4D4D4]">{TABLES[e.table_name] ?? e.table_name}</td>
-                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-mono text-xs text-[#8A8A8A]">{e.record_id?.slice(0, 8) ?? '—'}</td>
+                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 text-xs text-ink-soft">{TABLES[e.table_name] ?? e.table_name}</td>
+                      <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-mono text-xs text-ink-subtle">{e.record_id?.slice(0, 8) ?? '—'}</td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3 text-xs">
                         {e.actor ? (
-                          <span className="text-[#D4D4D4]" title={e.actor_id ?? undefined}>
+                          <span className="text-ink-soft" title={e.actor_id ?? undefined}>
                             {e.actor.full_name}
-                            <span className="block text-xs text-[#8A8A8A]">@{e.actor.username}</span>
+                            <span className="block text-xs text-ink-subtle">@{e.actor.username}</span>
                           </span>
                         ) : e.actor_id ? (
-                          <span className="font-mono text-xs text-[#8A8A8A]">{e.actor_id.slice(0, 8)}</span>
+                          <span className="font-mono text-xs text-ink-subtle">{e.actor_id.slice(0, 8)}</span>
                         ) : (
-                          <span className="text-[#8A8A8A]">Sistema</span>
+                          <span className="text-ink-subtle">Sistema</span>
                         )}
                       </td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3">

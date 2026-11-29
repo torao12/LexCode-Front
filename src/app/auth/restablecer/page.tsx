@@ -49,7 +49,7 @@ export default function ResetPasswordPage() {
   if (done) {
     return (
       <LinkPageShell title="¡Contraseña actualizada!">
-        <p className="text-sm text-[#A3A3A3] text-center">Ya puedes iniciar sesión con tu nueva contraseña.</p>
+        <p className="text-sm text-ink-muted text-center">Ya puedes iniciar sesión con tu nueva contraseña.</p>
         <Link href="/" className={primaryButton}>
           Ir a LexCode
         </Link>
@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <LinkPageShell title="El enlace no es válido" expression="sad">
-        <p className="text-sm text-[#A3A3A3] text-center">
+        <p className="text-sm text-ink-muted text-center">
           {error || 'El enlace expiró o ya se usó. Solicita uno nuevo desde “¿Olvidaste tu contraseña?”.'}
         </p>
         <Link href="/" className={primaryButton}>
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl bg-[#070707] border border-[#242424] text-sm focus:outline-none focus:border-[#00FFEF]"
+            className="w-full h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm focus:outline-none focus:border-accent"
           />
         </div>
         <div>
@@ -96,11 +96,11 @@ export default function ResetPasswordPage() {
             autoComplete="new-password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl bg-[#070707] border border-[#242424] text-sm focus:outline-none focus:border-[#00FFEF]"
+            className="w-full h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm focus:outline-none focus:border-accent"
           />
         </div>
         {error && (
-          <p role="alert" className="text-xs text-[#FF3366]">
+          <p role="alert" className="text-xs text-danger">
             {error}
           </p>
         )}

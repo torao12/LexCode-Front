@@ -96,13 +96,13 @@ function NavList<T extends string>({
             }}
             aria-current={isActive ? 'page' : undefined}
             className={`w-full flex items-center gap-3.5 px-6 py-3 text-sm font-medium transition-colors relative cursor-pointer ${
-              isActive ? 'bg-[#002A28] text-white' : 'text-[#A3A3A3] hover:text-white hover:bg-[#0B0B0B]'
+              isActive ? 'bg-accent-soft text-white' : 'text-ink-muted hover:text-white hover:bg-surface-sunken'
             }`}
           >
             {isActive && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#00FFEF]" aria-hidden="true" />
+              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-accent" aria-hidden="true" />
             )}
-            <span className={isActive ? 'text-[#00FFEF]' : 'text-[#A3A3A3]'}>{item.icon}</span>
+            <span className={isActive ? 'text-accent' : 'text-ink-muted'}>{item.icon}</span>
             <span>{item.label}</span>
           </button>
         );
@@ -142,7 +142,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-[228px] shrink-0 bg-[#000000] border-r border-[#161616] flex flex-col justify-between min-h-screen py-6 transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-[228px] shrink-0 bg-canvas border-r border-line flex flex-col justify-between min-h-screen py-6 transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -154,7 +154,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Cerrar menú"
-                className="p-1.5 rounded-lg text-[#A3A3A3] hover:text-white hover:bg-[#141414] lg:hidden cursor-pointer"
+                className="p-1.5 rounded-lg text-ink-muted hover:text-white hover:bg-surface lg:hidden cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -169,20 +169,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Cuenta activa: el rol lo asigna un administrador, no se cambia desde aquí */}
-      <div className="px-4 pt-6 border-t border-[#141414]">
+      <div className="px-4 pt-6 border-t border-line">
         <div className="flex items-center gap-3 px-2">
-          <div className="w-9 h-9 rounded-full bg-[#0A1E1D] border border-[#00FFEF] flex items-center justify-center text-xs font-bold text-[#00FFEF] shrink-0">
+          <div className="w-9 h-9 rounded-full bg-accent-soft border border-accent flex items-center justify-center text-xs font-bold text-accent shrink-0">
             {initials}
           </div>
           <div className="min-w-0">
             <p className="text-xs font-semibold text-white truncate">{userName}</p>
-            <p className="text-xs uppercase tracking-wider text-[#8A8A8A]">{ROLE_LABELS[role]}</p>
+            <p className="text-xs uppercase tracking-wider text-ink-subtle">{ROLE_LABELS[role]}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onLogout}
-          className="mt-3 w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg border border-[#222222] text-[#A3A3A3] hover:text-[#FF3366] hover:border-[#FF3366] transition-colors cursor-pointer"
+          className="mt-3 w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg border border-line text-ink-muted hover:text-danger hover:border-danger transition-colors cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
           Cerrar sesión

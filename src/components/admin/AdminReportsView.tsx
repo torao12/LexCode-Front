@@ -117,7 +117,7 @@ export const AdminReportsView: React.FC = () => {
               return (
                 <Card key={r.id} className="p-3.5 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#8A8A8A]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
                       <Badge tone={tone}>{label}</Badge>
                       <span>{formatDate(r.created_at, true)}</span>
                       {r.reporter && <span>· reportó @{r.reporter.username}</span>}
@@ -150,7 +150,7 @@ export const AdminReportsView: React.FC = () => {
                       )}
                     </div>
                   </div>
-                  <p className="text-sm text-[#D4D4D4] whitespace-pre-line">{r.reason}</p>
+                  <p className="text-sm text-ink-soft whitespace-pre-line">{r.reason}</p>
                 </Card>
               );
             })}

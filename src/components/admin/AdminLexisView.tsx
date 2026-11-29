@@ -210,12 +210,12 @@ const TopicCard: React.FC<{ topic: Topic; onChange: (t: Topic | null) => void }>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {topic.keywords.map((k) => (
-              <span key={k} className="text-xs px-2 py-0.5 rounded-md bg-[#161616] text-[#A3A3A3]">
+              <span key={k} className="text-xs px-2 py-0.5 rounded-md bg-surface text-ink-muted">
                 {k}
               </span>
             ))}
           </div>
-          {topic.suggested_question && <p className="text-xs text-[#8A8A8A]">Sugerida: «{topic.suggested_question}»</p>}
+          {topic.suggested_question && <p className="text-xs text-ink-subtle">Sugerida: «{topic.suggested_question}»</p>}
         </div>
         <div className="flex gap-2 shrink-0">
           {!editing && (
@@ -240,10 +240,10 @@ const TopicCard: React.FC<{ topic: Topic; onChange: (t: Topic | null) => void }>
         </div>
       </div>
 
-      {!editing && active && <p className="text-sm text-[#D4D4D4] whitespace-pre-line">{active.body}</p>}
+      {!editing && active && <p className="text-sm text-ink-soft whitespace-pre-line">{active.body}</p>}
 
       {editing && (
-        <form onSubmit={publish} className="space-y-3 pt-2 border-t border-[#1E1E1E]">
+        <form onSubmit={publish} className="space-y-3 pt-2 border-t border-line">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div className="sm:col-span-3">
               <Field label="Respuesta (nueva versión)" htmlFor={`ans-${topic.id}`} hint="La versión anterior queda en el historial.">
@@ -329,7 +329,7 @@ export const AdminLexisView: React.FC = () => {
         <h2 id="unanswered-title" className="text-lg font-bold text-white">
           Preguntas sin respuesta
         </h2>
-        <p className="text-xs text-[#8A8A8A]">Lo que preguntaron los alumnos y Lexis no supo contestar (sin datos de quién preguntó).</p>
+        <p className="text-xs text-ink-subtle">Lo que preguntaron los alumnos y Lexis no supo contestar (sin datos de quién preguntó).</p>
         {unanswered.loading && !unanswered.data ? (
           <Loading />
         ) : unanswered.error ? (
@@ -337,12 +337,12 @@ export const AdminLexisView: React.FC = () => {
         ) : !unanswered.data?.length ? (
           <EmptyState message="Lexis ha podido responder todo lo que le han preguntado." />
         ) : (
-          <Card className="divide-y divide-[#1E1E1E]">
+          <Card className="divide-y divide-line">
             {unanswered.data.map((q) => (
               <div key={q.question} className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 sm:px-5 sm:py-3">
                 <div className="min-w-0">
                   <p className="text-sm text-white truncate">«{q.question}»</p>
-                  <p className="text-xs text-[#8A8A8A]">
+                  <p className="text-xs text-ink-subtle">
                     {q.times} {q.times === 1 ? 'vez' : 'veces'} · última {formatDate(q.last_asked, true)}
                   </p>
                 </div>

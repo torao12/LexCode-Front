@@ -120,11 +120,11 @@ export const MemoramaGame: React.FC<MemoramaGameProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 max-w-6xl items-start">
       <div className="lg:col-span-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs text-[#A3A3A3]">Actividades / Memorama</div>
+          <div className="text-xs text-ink-muted">Actividades / Memorama</div>
           <button
             type="button"
             onClick={onExit}
-            className="text-xs text-[#A3A3A3] hover:text-white cursor-pointer"
+            className="text-xs text-ink-muted hover:text-white cursor-pointer"
           >
             ← Volver
           </button>
@@ -134,18 +134,18 @@ export const MemoramaGame: React.FC<MemoramaGameProps> = ({
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Conexiones Legales
           </h1>
-          <p className="text-sm text-[#A3A3A3] mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             Encuentra el par correcto entre el concepto y su definicion normativa.
           </p>
         </div>
 
         {isFinished && (
-          <div className="bg-[#002A28]/65 border-2 border-[#00FFEF] rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-accent-soft/65 border-2 border-accent rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-lg font-bold text-[#00FFEF]">
+              <div className="text-lg font-bold text-accent">
                 ¡Memorama completado!
               </div>
-              <p className="text-xs text-[#D4D4D4] mt-1">
+              <p className="text-xs text-ink-soft mt-1">
                 Encontraste los {totalPairs} pares en {moves} movimientos ({formatTime(seconds)}) y ganaste +{earnedSessionXp} XP.
               </p>
             </div>
@@ -153,14 +153,14 @@ export const MemoramaGame: React.FC<MemoramaGameProps> = ({
               <button
                 type="button"
                 onClick={handleRestart}
-                className="px-4 py-2.5 rounded-xl bg-[#00FFEF] text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-accent text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
               >
                 Jugar de nuevo
               </button>
               <button
                 type="button"
                 onClick={onExit}
-                className="px-4 py-2.5 rounded-xl bg-[#141414] border border-[#2A2A2A] text-xs font-bold text-white hover:border-[#00FFEF] transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-surface border border-line text-xs font-bold text-white hover:border-accent transition cursor-pointer"
               >
                 Ver actividades
               </button>
@@ -180,26 +180,26 @@ export const MemoramaGame: React.FC<MemoramaGameProps> = ({
                 onClick={() => handleCardClick(card.id, card.pairId)}
                 className={`h-32 sm:h-44 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center transition cursor-pointer ${
                   isFlipped
-                    ? 'bg-[#002A28]/55 border-2 border-[#00FFEF]'
-                    : 'bg-[#111111] border border-[#222222] hover:border-[#3A3A3A]'
+                    ? 'bg-accent-soft/55 border-2 border-accent'
+                    : 'bg-surface border border-line hover:border-line-strong'
                 }`}
               >
                 {isFlipped ? (
                   <span
                     className={`leading-snug ${
                       card.side === 'concept'
-                        ? 'text-sm font-bold text-[#00FFEF]'
-                        : 'text-xs font-medium text-[#D4D4D4]'
+                        ? 'text-sm font-bold text-accent'
+                        : 'text-xs font-medium text-ink-soft'
                     }`}
                   >
                     {card.content}
                   </span>
                 ) : (
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#00FFEF]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-accent" />
                     <div className="w-24 h-14 rounded-xl bg-white flex items-center justify-center relative">
-                      <span className="w-5 h-6 rounded-full bg-[#00FFEF] mx-1.5" />
-                      <span className="w-5 h-6 rounded-full bg-[#00FFEF] mx-1.5" />
+                      <span className="w-5 h-6 rounded-full bg-accent mx-1.5" />
+                      <span className="w-5 h-6 rounded-full bg-accent mx-1.5" />
                     </div>
                   </div>
                 )}
@@ -209,28 +209,28 @@ export const MemoramaGame: React.FC<MemoramaGameProps> = ({
         </div>
       </div>
 
-      <div className="lg:col-span-4 bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-6 text-center">
+      <div className="lg:col-span-4 bg-surface border border-line rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-6 text-center">
         {justMatchedBanner ? (
-          <div className="bg-[#002A28]/70 border border-[#00FFEF] rounded-xl p-4">
-            <div className="text-base font-bold text-[#00FFEF]">Par Correcto!</div>
+          <div className="bg-accent-soft/70 border border-accent rounded-xl p-4">
+            <div className="text-base font-bold text-accent">Par Correcto!</div>
             <div className="text-lg font-bold text-white mt-0.5">+ 50 XP</div>
           </div>
         ) : (
           <div>
-            <div className="text-xs font-semibold text-[#A3A3A3]">Tiempo</div>
-            <div className="text-3xl font-bold text-[#00FFEF] mt-1">
+            <div className="text-xs font-semibold text-ink-muted">Tiempo</div>
+            <div className="text-3xl font-bold text-accent mt-1">
               {formatTime(seconds)}
             </div>
           </div>
         )}
 
         <div>
-          <div className="text-xs font-semibold text-[#A3A3A3]">Movimientos</div>
+          <div className="text-xs font-semibold text-ink-muted">Movimientos</div>
           <div className="text-2xl font-bold text-white mt-1">{moves}</div>
         </div>
 
         <div>
-          <div className="text-xs font-semibold text-[#A3A3A3]">Pares Encontrados</div>
+          <div className="text-xs font-semibold text-ink-muted">Pares Encontrados</div>
           <div className="text-2xl font-bold text-white mt-1">
             {matchedPairs.length} / {totalPairs}
           </div>
@@ -239,7 +239,7 @@ export const MemoramaGame: React.FC<MemoramaGameProps> = ({
         <button
           type="button"
           onClick={handleRestart}
-          className="w-full py-2.5 rounded-xl bg-[#181818] border border-[#282828] text-xs font-semibold text-[#A3A3A3] hover:text-white hover:border-[#00FFEF] transition cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-surface-raised border border-line text-xs font-semibold text-ink-muted hover:text-white hover:border-accent transition cursor-pointer"
         >
           Reiniciar partida
         </button>

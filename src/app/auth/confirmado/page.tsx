@@ -19,14 +19,14 @@ export default function EmailConfirmedPage() {
 
   return error ? (
     <LinkPageShell title="No pudimos confirmar tu correo" expression="sad">
-      <p className="text-sm text-[#A3A3A3] text-center">{error}</p>
+      <p className="text-sm text-ink-muted text-center">{error}</p>
       <Link href="/" className={primaryButton}>
         Volver al inicio
       </Link>
     </LinkPageShell>
   ) : (
     <LinkPageShell title="¡Correo confirmado!">
-      <p className="text-sm text-[#A3A3A3] text-center">Tu cuenta está lista. Inicia sesión para empezar tu aventura.</p>
+      <p className="text-sm text-ink-muted text-center">Tu cuenta está lista. Inicia sesión para empezar tu aventura.</p>
       <Link href="/" className={primaryButton}>
         Iniciar sesión
       </Link>

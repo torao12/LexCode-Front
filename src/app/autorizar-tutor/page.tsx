@@ -31,7 +31,7 @@ export default function GuardianAuthorizationPage() {
   if (!token || state === 'error') {
     return (
       <LinkPageShell title="El enlace no es válido" expression="sad">
-        <p className="text-sm text-[#A3A3A3] text-center">
+        <p className="text-sm text-ink-muted text-center">
           {error || 'Falta el código de autorización. Abre el enlace completo que llegó a tu correo.'}
         </p>
       </LinkPageShell>
@@ -41,7 +41,7 @@ export default function GuardianAuthorizationPage() {
   if (state === 'done') {
     return (
       <LinkPageShell title="¡Cuenta autorizada!">
-        <p className="text-sm text-[#A3A3A3] text-center">
+        <p className="text-sm text-ink-muted text-center">
           Gracias. Ya puede iniciar sesión en LexCode y empezar a aprender sobre ética, legislación de TI y
           ciberseguridad.
         </p>
@@ -51,7 +51,7 @@ export default function GuardianAuthorizationPage() {
 
   return (
     <LinkPageShell title="Autorizar cuenta en LexCode" expression="wave">
-      <p className="text-sm text-[#A3A3A3] leading-relaxed">
+      <p className="text-sm text-ink-muted leading-relaxed">
         Una persona menor de edad a tu cargo creó una cuenta en LexCode, una plataforma educativa sobre ética
         profesional, legislación de TI y ciberseguridad. Al autorizarla aceptas el Aviso de Privacidad y los
         Términos y Condiciones en su nombre.
@@ -59,7 +59,7 @@ export default function GuardianAuthorizationPage() {
       <button type="button" onClick={() => void authorize()} disabled={state === 'busy'} className={primaryButton}>
         {state === 'busy' ? 'Autorizando…' : 'Autorizar cuenta'}
       </button>
-      <p className="text-xs text-[#8A8A8A] text-center">Si no reconoces este registro, ignora el correo.</p>
+      <p className="text-xs text-ink-subtle text-center">Si no reconoces este registro, ignora el correo.</p>
     </LinkPageShell>
   );
 }

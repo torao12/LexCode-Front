@@ -72,7 +72,7 @@ export const AdminDocumentsView: React.FC = () => {
       ) : error ? (
         <ErrorState message={error} onRetry={reload} />
       ) : (
-        <Card className="divide-y divide-[#1E1E1E]">
+        <Card className="divide-y divide-line">
           {data?.all.map((d) => {
             const isCurrent = currentIds.has(d.id);
             const isFuture = d.effective_at > new Date().toISOString().slice(0, 10);
@@ -86,13 +86,13 @@ export const AdminDocumentsView: React.FC = () => {
                       v{d.version} · {isCurrent ? 'vigente' : isFuture ? 'programada' : 'anterior'}
                     </Badge>
                   </div>
-                  <p className="text-xs text-[#8A8A8A] mt-1">Vigente desde {formatDate(d.effective_at)}</p>
+                  <p className="text-xs text-ink-subtle mt-1">Vigente desde {formatDate(d.effective_at)}</p>
                 </div>
                 <a
                   href={d.content_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00FFEF] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
                 >
                   Ver documento <ExternalLink className="w-3 h-3" />
                 </a>

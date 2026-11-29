@@ -44,17 +44,17 @@ interface SidebarProps {
 const ROLE_LABELS: Record<UserRole, string> = { student: 'Alumno', teacher: 'Docente', admin: 'Administrador' };
 
 const studentNav: NavItem<StudentRoute>[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: <LayoutGrid className="w-4 h-4" /> },
+  { id: 'dashboard', label: 'Inicio', icon: <LayoutGrid className="w-4 h-4" /> },
   { id: 'dilemas', label: 'Dilemas', icon: <GitBranch className="w-4 h-4" /> },
   { id: 'actividades', label: 'Actividades', icon: <ClipboardCheck className="w-4 h-4" /> },
   { id: 'glosario', label: 'Glosario', icon: <BookOpen className="w-4 h-4" /> },
   { id: 'insignias', label: 'Insignias', icon: <Award className="w-4 h-4" /> },
-  { id: 'chatbot', label: 'Chatbot', icon: <Bot className="w-4 h-4" /> },
+  { id: 'chatbot', label: 'Lexis', icon: <Bot className="w-4 h-4" /> },
   { id: 'perfil', label: 'Perfil', icon: <User className="w-4 h-4" /> },
 ];
 
 const teacherNav: NavItem<TeacherRoute>[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: <LayoutGrid className="w-4 h-4" /> },
+  { id: 'dashboard', label: 'Inicio', icon: <LayoutGrid className="w-4 h-4" /> },
   { id: 'alumnos', label: 'Alumnos', icon: <Users className="w-4 h-4" /> },
   { id: 'modulos', label: 'Módulos', icon: <ClipboardCheck className="w-4 h-4" /> },
   { id: 'configuracion', label: 'Configuración', icon: <Settings className="w-4 h-4" /> },
@@ -176,7 +176,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div className="min-w-0">
             <p className="text-xs font-semibold text-white truncate">{userName}</p>
-            <p className="text-[10px] uppercase tracking-wider text-[#757575]">{ROLE_LABELS[role]}</p>
+            <p className="text-xs uppercase tracking-wider text-[#8A8A8A]">{ROLE_LABELS[role]}</p>
           </div>
         </div>
         <button

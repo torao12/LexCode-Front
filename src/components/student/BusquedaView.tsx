@@ -66,7 +66,7 @@ export const BusquedaView: React.FC<BusquedaViewProps> = ({ query, onOpenGlossar
       </div>
 
       {q.length < 2 ? (
-        <p className="text-sm text-[#757575]">Escribe al menos 2 caracteres.</p>
+        <p className="text-sm text-[#8A8A8A]">Escribe al menos 2 caracteres.</p>
       ) : current.hits === null ? (
         <div className="py-16 flex justify-center" role="status">
           <div className="w-8 h-8 rounded-full border-2 border-[#242424] border-t-[#00FFEF] animate-spin" aria-hidden="true" />
@@ -88,7 +88,7 @@ export const BusquedaView: React.FC<BusquedaViewProps> = ({ query, onOpenGlossar
             onClick={() => onAskLexis(q)}
             className="bg-[#00FFEF] text-black font-bold text-xs px-6 py-3 rounded-lg hover:brightness-105 cursor-pointer"
           >
-            Preguntar al Asistente Virtual
+            Preguntar a Lexis
           </button>
         </div>
       ) : (

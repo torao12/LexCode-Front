@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Search, Bell, Menu } from 'lucide-react';
+import { Search, Menu } from 'lucide-react';
 
 interface TopBarProps {
   title: string;
@@ -26,9 +26,9 @@ export const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={onOpenMenu}
             aria-label="Abrir menú"
-            className="p-2 rounded-lg text-[#A3A3A3] hover:text-white hover:bg-[#141414] lg:hidden cursor-pointer shrink-0"
+            className="p-2.5 -ml-1 rounded-lg text-[#A3A3A3] hover:text-white hover:bg-[#141414] lg:hidden cursor-pointer shrink-0"
           >
-            <Menu className="w-4 h-4" />
+            <Menu className="w-5 h-5" />
           </button>
         )}
         <div className="text-sm font-semibold text-white tracking-tight truncate">
@@ -39,25 +39,18 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className="flex items-center gap-2 sm:gap-4 shrink-0">
         {onSearchSubmit && (
         <form onSubmit={onSearchSubmit} className="relative w-36 sm:w-56 md:w-72">
-          <Search className="w-4 h-4 text-[#757575] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#8A8A8A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Buscar conceptos o misiones"
             aria-label="Buscar conceptos o misiones"
-            className="w-full h-9 pl-10 pr-4 rounded-lg bg-[#0D0D0D] border border-[#242424] text-xs text-white placeholder-[#757575] focus:outline-none focus:border-[#00FFEF]"
+            className="w-full h-9 pl-10 pr-4 rounded-lg bg-[#0D0D0D] border border-[#242424] text-xs text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]"
           />
         </form>
         )}
 
-        <button
-          type="button"
-          aria-label="Notificaciones"
-          className="p-2 text-[#A3A3A3] hover:text-white transition-colors cursor-pointer"
-        >
-          <Bell className="w-4 h-4" />
-        </button>
 
       </div>
     </header>

@@ -39,7 +39,6 @@ import { PerfilView } from '@/components/student/PerfilView';
 import { DashboardTeacher } from '@/components/teacher/DashboardTeacher';
 import { AlumnosView } from '@/components/teacher/AlumnosView';
 import { ModulosView } from '@/components/teacher/ModulosView';
-import { ConfiguracionDocenteView } from '@/components/teacher/ConfiguracionDocenteView';
 import { BusquedaView } from '@/components/student/BusquedaView';
 import { AdminUsersView } from '@/components/admin/AdminUsersView';
 import { AdminArcoView } from '@/components/admin/AdminArcoView';
@@ -50,12 +49,12 @@ import { AdminDocumentsView } from '@/components/admin/AdminDocumentsView';
 import { AdminAuditView } from '@/components/admin/AdminAuditView';
 
 const STUDENT_TITLES: Record<StudentRoute, string> = {
-  dashboard: 'Dashboard',
+  dashboard: 'Inicio',
   dilemas: 'Dilemas',
-  actividades: 'Quizzes',
+  actividades: 'Actividades',
   glosario: 'Glosario',
   insignias: 'Insignias',
-  chatbot: 'Asistente Virtual',
+  chatbot: 'Lexis',
   perfil: 'Perfil',
   busqueda: 'Búsqueda',
 };
@@ -69,6 +68,13 @@ const ADMIN_TITLES: Record<AdminRoute, string> = {
   documentos: 'Documentos legales',
   bitacora: 'Bitácora',
   perfil: 'Mi perfil',
+};
+
+const TEACHER_TITLES: Record<TeacherRoute, string> = {
+  dashboard: 'Inicio',
+  alumnos: 'Alumnos',
+  modulos: 'Módulos',
+  configuracion: 'Configuración',
 };
 
 type PublicStage = 'landing' | 'auth';
@@ -89,7 +95,6 @@ export default function HomePage() {
   const [completedActivities, setCompletedActivities] = useState<string[]>([]);
   const [progressReady, setProgressReady] = useState<boolean>(false);
   const progressStorageKey = `lexcode_student_progress_v1_${profile?.id ?? "guest"}`;
-  const [streakDays] = useState<number>(5);
   const [searchQuery, setSearchQuery] = useState<string>('');
   // Búsqueda enviada desde la barra superior y término abierto en el glosario
   const [submittedSearch, setSubmittedSearch] = useState<string>('');
@@ -302,15 +307,10 @@ export default function HomePage() {
   };
 
   const topBarTitle =
-    role === 'student' ? STUDENT_TITLES[studentRoute] : role === 'admin' ? ADMIN_TITLES[adminRoute] : 'Dashboard';
+    role === 'student' ? STUDENT_TITLES[studentRoute] : role === 'admin' ? ADMIN_TITLES[adminRoute] : TEACHER_TITLES[teacherRoute];
 
   return (
     <div className="min-h-screen bg-[#000000] text-white flex relative overflow-x-hidden">
-      {/* Patrón de puntos inferior izquierdo característico */}
-      <div
-        className="pointer-events-none fixed left-4 lg:left-[228px] bottom-0 w-[220px] sm:w-[260px] h-[280px] sm:h-[340px] lexcode-dot-pattern opacity-60 sm:opacity-75 z-0"
-        aria-hidden="true"
-      />
 
       <Sidebar
         role={role}
@@ -345,7 +345,6 @@ export default function HomePage() {
                 <DashboardStudent
                   userName={firstName}
                   xp={xp}
-                  streakDays={streakDays}
                   completedDilemaIds={completedDilemaIds}
                   completedActivities={completedActivities}
                   onNavigate={(r) => setStudentRoute(r)}
@@ -415,7 +414,7 @@ export default function HomePage() {
             <>
               {teacherRoute === 'dashboard' && (
                 <DashboardTeacher
-                  studentsCount={students.length}
+                  students={students}
                   modulesCount={modules.length}
                   onNavigateTeacher={(r) => setTeacherRoute(r)}
                 />
@@ -445,7 +444,7 @@ export default function HomePage() {
                   }
                 />
               )}
-              {teacherRoute === 'configuracion' && <ConfiguracionDocenteView onLogout={handleLogout} />}
+              {teacherRoute === 'configuracion' && <PerfilView onLogout={handleLogout} />}
             </>
           )}
         </main>

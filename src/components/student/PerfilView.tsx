@@ -6,6 +6,7 @@ import { api, ApiError, downloadFile, errorMessage } from '@/lib/api';
 import { useSession } from '@/lib/session';
 import { levelInfo, type ConsentState, type FullProfile } from '@/lib/types';
 import { ArcoSection } from './ArcoSection';
+import { ReadingPreferences } from '@/components/preferences/ReadingPreferences';
 
 interface PerfilViewProps {
   xp?: number;
@@ -428,6 +429,8 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
           </button>
         </div>
       </form>
+
+      <ReadingPreferences />
 
       {/* Privacidad */}
       <section className="relative z-10 space-y-4" aria-labelledby="privacy-title">

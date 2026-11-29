@@ -33,6 +33,20 @@ const lora = localFont({
   display: 'swap',
 });
 
+// Opción de lectura para dislexia (Perfil → Preferencias de lectura). Solo se descarga si se usa.
+const dyslexic = localFont({
+  src: [
+    { path: './fonts/opendyslexic-latin-400-normal.woff2', weight: '400' },
+    { path: './fonts/opendyslexic-latin-700-normal.woff2', weight: '700' },
+  ],
+  variable: '--font-dyslexic',
+  display: 'swap',
+  preload: false,
+});
+
+// Aplica las preferencias guardadas antes de pintar, para que no parpadee.
+const PREFS_SCRIPT = `try{var p=JSON.parse(localStorage.getItem('lexcode.prefs')||'{}');var d=document.documentElement;if(p.font==='dyslexia')d.dataset.font='dyslexia';if(p.scale)d.style.setProperty('--text-scale',String(p.scale));}catch(e){}`;
+
 export const metadata: Metadata = {
   title: 'LexCode — Ética, Legislación y Ciberseguridad',
   description:
@@ -45,7 +59,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`dark ${montserrat.variable} ${poppins.variable} ${lora.variable}`}>
+    <html lang="es" className={`dark ${montserrat.variable} ${poppins.variable} ${lora.variable} ${dyslexic.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
+      </head>
       <body className={`font-sans bg-canvas text-white antialiased overflow-x-hidden`}>
         <SessionProvider>{children}</SessionProvider>
       </body>

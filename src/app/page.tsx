@@ -196,6 +196,49 @@ export default function HomePage() {
     }
   }, [progressReady, progressStorageKey, xpDelta, completedDilemaIds, completedActivities, studentRoute, teacherRoute, students, modules]);
 
+  // ── Navegación con URL: ?seccion=… para que Atrás, recargar y compartir funcionen.
+  const applySection = React.useCallback((role: UserRole, section: string | null, term: string | null) => {
+    if (!section) return;
+    if (role === 'student' && section in STUDENT_TITLES) {
+      if (section === 'glosario') setGlossarySearch(term ?? '');
+      setStudentRoute(section as StudentRoute);
+    } else if (role === 'teacher' && section in TEACHER_TITLES) {
+      setTeacherRoute(section as TeacherRoute);
+    } else if (role === 'admin' && section in ADMIN_TITLES) {
+      setAdminRoute(section as AdminRoute);
+    }
+  }, []);
+
+  const urlReadFor = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!profile || !progressReady || urlReadFor.current === profile.id) return;
+    urlReadFor.current = profile.id;
+    const params = new URLSearchParams(window.location.search);
+    applySection(profile.role, params.get('seccion'), params.get('termino'));
+  }, [profile, progressReady, applySection]);
+
+  React.useEffect(() => {
+    if (!profile || urlReadFor.current !== profile.id) return;
+    const section =
+      profile.role === 'student' ? studentRoute : profile.role === 'teacher' ? teacherRoute : adminRoute;
+    const params = new URLSearchParams({ seccion: section });
+    if (profile.role === 'student' && section === 'glosario' && glossarySearch) params.set('termino', glossarySearch);
+    const next = `${window.location.pathname}?${params.toString()}`;
+    if (next === `${window.location.pathname}${window.location.search}`) return;
+    if (window.location.search.includes('seccion=')) window.history.pushState(null, '', next);
+    else window.history.replaceState(null, '', next);
+  }, [profile, studentRoute, teacherRoute, adminRoute, glossarySearch]);
+
+  React.useEffect(() => {
+    if (!profile) return;
+    const onPop = () => {
+      const params = new URLSearchParams(window.location.search);
+      applySection(profile.role, params.get('seccion'), params.get('termino'));
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [profile, applySection]);
+
   const handleCompleteDilema = (dilemaId: string, isCorrect: boolean) => {
     if (!isCorrect) return;
     setCompletedDilemaIds((prev) => (prev.includes(dilemaId) ? prev : [...prev, dilemaId]));
@@ -287,6 +330,7 @@ export default function HomePage() {
 
   const handleLogout = async () => {
     await logout();
+    window.history.replaceState(null, '', window.location.pathname);
     setPublicStage('landing');
     setSearchQuery('');
     setSubmittedSearch('');

@@ -32,3 +32,66 @@
   background-size: 48px 48px, 48px 48px, 24px 24px;
   background-position: 0 0, 0 0, 12px 12px;
 }
+
+/* ── Lexis saludando (LexisWaving) ──────────────────────────────────────── */
+.lexis-waving :is(.lx-body, .lx-head, .lx-shoulder, .lx-forearm, .lx-eyes, .lx-antenna) {
+  transform-box: view-box;
+}
+.lexis-waving .lx-body {
+  transform-origin: 300px 580px;
+  animation: lx-float 4s ease-in-out infinite;
+}
+.lexis-waving .lx-head {
+  transform-origin: 300px 315px;
+  animation: lx-nod 5s ease-in-out infinite;
+}
+.lexis-waving .lx-shoulder {
+  transform-origin: 425px 352px;
+  animation: lx-wave 5s ease-in-out infinite;
+}
+.lexis-waving .lx-forearm {
+  transform-origin: 470px 360px;
+  animation: lx-wave-forearm 5s ease-in-out infinite;
+}
+.lexis-waving .lx-eyes {
+  transform-origin: 300px 201px;
+  animation: lx-blink 5s ease-in-out infinite;
+}
+.lexis-waving .lx-antenna {
+  transform-origin: 296.5px 41.5px;
+  animation: lx-antenna 2s ease-in-out infinite;
+}
+
+@keyframes lx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes lx-nod {
+  0%, 46%, 100% { transform: none; }
+  12%, 30% { transform: rotate(-4deg); }
+  21% { transform: rotate(-1deg); }
+}
+@keyframes lx-wave {
+  0%, 46%, 100% { transform: none; }
+  8%, 24%, 40% { transform: rotate(-10deg); }
+  16%, 32% { transform: rotate(4deg); }
+}
+@keyframes lx-wave-forearm {
+  0%, 46%, 100% { transform: none; }
+  8%, 24%, 40% { transform: rotate(-14deg); }
+  16%, 32% { transform: rotate(8deg); }
+}
+@keyframes lx-blink {
+  0%, 64%, 70%, 100% { transform: none; }
+  67% { transform: scaleY(0.1); }
+}
+@keyframes lx-antenna {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexis-waving :is(.lx-body, .lx-head, .lx-shoulder, .lx-forearm, .lx-eyes, .lx-antenna) {
+    animation: none;
+  }
+}

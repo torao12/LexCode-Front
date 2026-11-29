@@ -93,7 +93,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
         </h1>
 
         {search && (
-          <p className="text-xs text-[#757575]">
+          <p className="text-xs text-[#8A8A8A]">
             Resultados para &quot;{search}&quot;
           </p>
         )}
@@ -136,7 +136,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
         <div className="space-y-4">
           <div>
             <h2 className="text-2xl font-bold text-white">Resultados de busqueda</h2>
-            <p className="text-xs text-[#757575] mt-1">
+            <p className="text-xs text-[#8A8A8A] mt-1">
               Buscando: &quot;{externalSearch.trim() || 'Ataque DDoS'}&quot;
             </p>
           </div>
@@ -165,7 +165,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
               <h3 className="text-xl font-bold text-white">
                 {forceEmptyState ? 'No pudimos cargar el glosario' : 'No encontramos este término'}
               </h3>
-              <p className="text-xs text-[#757575] mt-1.5">
+              <p className="text-xs text-[#8A8A8A] mt-1.5">
                 {forceEmptyState
                   ? errorText
                   : 'El término todavía no está en el glosario. Pregúntale a Lexis.'}
@@ -178,7 +178,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
               onClick={() => onAskLexis(search)}
               className="bg-[#00FFEF] text-black font-bold text-xs px-6 py-3 rounded-lg hover:brightness-105 transition cursor-pointer"
             >
-              Preguntar al Asistente Virtual
+              Preguntar a Lexis
             </button>
             )}
           </div>
@@ -212,7 +212,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
           {activeTerm && (
             <div className="lg:col-span-7 bg-[#111111] border border-[#222222] rounded-2xl p-4 sm:p-7 relative min-h-[260px] lg:min-h-[400px] flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
+                <p className="text-xs font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
                   {activeTerm.category}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2">
@@ -222,11 +222,9 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
                   {activeTerm.definition}
                 </p>
 
-                <div className="mt-6 bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-4 max-w-md">
-                  <p className="text-xs text-[#D4D4D4] leading-relaxed">
-                    {activeTerm.legal_citation}
-                  </p>
-                </div>
+                <blockquote className="mt-6 border-l-2 border-[#00FFEF] pl-4 max-w-md font-legal italic text-base text-[#E5E5E5] leading-relaxed">
+                  {activeTerm.legal_citation}
+                </blockquote>
               </div>
 
               <div className="mt-8 flex items-end justify-end gap-3">

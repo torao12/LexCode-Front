@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-legal: var(--font-lora), ui-serif, Georgia, serif;
+}
+
 @layer base {
   :root {
     --lexcode-bg-canvas: #000000;
@@ -16,6 +22,13 @@
   body {
     background-color: #000000;
     color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 }
 
@@ -167,4 +180,42 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lexis-mascot * { animation: none !important; }
+}
+
+/* ── Interacción base: foco visible, respuesta al presionar y bordes legibles ── */
+/* Fuera de capas a propósito: así gana sobre las utilidades de Tailwind. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:focus-visible {
+  outline: 2px solid #00ffef;
+  outline-offset: 2px;
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border-color: #606060;
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea):focus {
+  border-color: #00ffef;
+}
+
+@layer base {
+  button {
+    transition-property: scale, color, background-color, border-color, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    scale: none;
+  }
 }

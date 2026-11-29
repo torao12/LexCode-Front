@@ -28,7 +28,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Exportar la base en CSV y enviarla a un broker externo sin avisar',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion de seguridad!',
+        feedbackTitle: '¡Infracción de seguridad!',
         feedbackText:
           'Transferir datos personales sin consentimiento vulnera la LFPDPPP y expone a sanciones administrativas y daño reputacional.',
       },
@@ -46,7 +46,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Ocultar la transferencia en una cláusula ambigua al final del contrato',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion de seguridad!',
+        feedbackTitle: '¡Infracción de seguridad!',
         feedbackText:
           'El consentimiento debe ser libre, específico e informado; las cláusulas ambiguas no validan el tratamiento.',
       },
@@ -55,7 +55,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Compartir correos y teléfonos a cambio de acceso anticipado a otra app',
         isCorrect: false,
         xpDelta: -25,
-        feedbackTitle: 'Riesgo de privacidad!',
+        feedbackTitle: '¡Riesgo de privacidad!',
         feedbackText:
           'Condicionar o transferir datos personales sin autorización clara infringe la normativa de protección de datos.',
       },
@@ -87,7 +87,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Conservar las credenciales por si necesitas consultar algo rápido luego',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion de seguridad!',
+        feedbackTitle: '¡Infracción de seguridad!',
         feedbackText:
           'Mantener accesos no autorizados viola el principio de mínimo privilegio y políticas de seguridad.',
       },
@@ -96,7 +96,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Descargar registros para analizarlos en tu equipo personal',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion de seguridad!',
+        feedbackTitle: '¡Infracción de seguridad!',
         feedbackText:
           'Extraer información a dispositivos no autorizados representa una fuga potencial de datos.',
       },
@@ -105,7 +105,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Ignorarlo sin dejar registro ni avisar a nadie',
         isCorrect: false,
         xpDelta: -25,
-        feedbackTitle: 'Riesgo operativo!',
+        feedbackTitle: '¡Riesgo operativo!',
         feedbackText:
           'Sin reporte oportuno, la vulnerabilidad de control de accesos puede permanecer abierta.',
       },
@@ -137,7 +137,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Usarlo solo en entorno local mientras dura el desarrollo',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion legal!',
+        feedbackTitle: '¡Infracción legal!',
         feedbackText:
           'El uso de software sin licencia constituye una infracción en materia de derechos de autor.',
       },
@@ -146,7 +146,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Incluir el parche en el repositorio del cliente',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion grave!',
+        feedbackTitle: '¡Infracción grave!',
         feedbackText:
           'Distribuir o incorporar software no licenciado compromete legalmente al equipo y al cliente.',
       },
@@ -155,7 +155,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'No documentar la herramienta utilizada en la entrega final',
         isCorrect: false,
         xpDelta: -25,
-        feedbackTitle: 'Falta de trazabilidad!',
+        feedbackTitle: '¡Falta de trazabilidad!',
         feedbackText:
           'La transparencia en dependencias y licencias es clave en ingeniería de software.',
       },
@@ -187,7 +187,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Publicar la prueba de concepto en redes antes de avisar',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Infraccion de seguridad!',
+        feedbackTitle: '¡Infracción de seguridad!',
         feedbackText:
           'Exponer una vulnerabilidad sin dar margen de corrección facilita su explotación maliciosa.',
       },
@@ -196,7 +196,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Esperar a que ocurra algún incidente real para priorizarlo',
         isCorrect: false,
         xpDelta: -50,
-        feedbackTitle: 'Riesgo elevado!',
+        feedbackTitle: '¡Riesgo elevado!',
         feedbackText:
           'La seguridad proactiva exige corregir fallos críticos antes de su explotación.',
       },
@@ -205,7 +205,7 @@ export const INITIAL_DILEMAS: DilemaCase[] = [
         text: 'Probar extracción masiva de datos para demostrar el impacto',
         isCorrect: false,
         xpDelta: -25,
-        feedbackTitle: 'Riesgo innecesario!',
+        feedbackTitle: '¡Riesgo innecesario!',
         feedbackText:
           'Validar el fallo no requiere comprometer ni extraer datos sensibles.',
       },

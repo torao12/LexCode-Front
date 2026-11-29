@@ -250,10 +250,6 @@ export default function HomePage() {
             setAuthMode('login');
             setPublicStage('auth');
           }}
-          onViewModules={() => {
-            setAuthMode('register');
-            setPublicStage('auth');
-          }}
         />
       );
     }

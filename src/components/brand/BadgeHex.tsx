@@ -240,7 +240,7 @@ export const BadgeHex: React.FC<BadgeHexProps> = ({
       </div>
 
       {badge.meta && (
-        <div className="text-[11px] text-[#757575] mt-0.5 max-w-[150px]">
+        <div className="text-xs text-[#8A8A8A] mt-0.5 max-w-[150px]">
           {badge.meta}
         </div>
       )}

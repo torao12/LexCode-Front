@@ -117,7 +117,7 @@ export const AdminReportsView: React.FC = () => {
               return (
                 <Card key={r.id} className="p-3.5 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#757575]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#8A8A8A]">
                       <Badge tone={tone}>{label}</Badge>
                       <span>{formatDate(r.created_at, true)}</span>
                       {r.reporter && <span>· reportó @{r.reporter.username}</span>}

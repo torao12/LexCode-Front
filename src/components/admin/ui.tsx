@@ -82,13 +82,13 @@ export const Button: React.FC<
   <button
     type={type}
     {...props}
-    className={`${small ? 'px-3 py-1.5 text-[11px]' : 'px-5 py-2.5 text-xs'} rounded-lg font-bold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${BUTTON_STYLES[variant]} ${className}`}
+    className={`${small ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-xs'} rounded-lg font-bold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${BUTTON_STYLES[variant]} ${className}`}
   />
 );
 
 /** Estilo de campo sin ancho (para filtros en línea: agrega w-44, max-w-sm, etc.). */
 export const inputBase =
-  'h-10 px-3.5 rounded-lg bg-[#0B0B0B] border border-[#242424] text-sm text-white placeholder-[#555555] focus:outline-none focus:border-[#00FFEF] [color-scheme:dark]';
+  'h-10 px-3.5 rounded-lg bg-[#0B0B0B] border border-[#242424] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF] [color-scheme:dark]';
 
 export const inputClass = `w-full ${inputBase}`;
 
@@ -103,7 +103,7 @@ export const Field: React.FC<{ label: string; htmlFor: string; children: React.R
       {label}
     </label>
     {children}
-    {hint && <p className="text-[11px] text-[#757575] mt-1">{hint}</p>}
+    {hint && <p className="text-xs text-[#8A8A8A] mt-1">{hint}</p>}
   </div>
 );
 
@@ -116,7 +116,7 @@ const BADGE_TONES = {
 export type BadgeTone = keyof typeof BADGE_TONES;
 
 export const Badge: React.FC<{ tone?: BadgeTone; children: React.ReactNode }> = ({ tone = 'gray', children }) => (
-  <span className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold ${BADGE_TONES[tone]}`}>
+  <span className={`inline-flex items-center px-2 py-0.5 rounded-md border text-xs font-semibold ${BADGE_TONES[tone]}`}>
     {children}
   </span>
 );
@@ -144,7 +144,7 @@ export const ErrorState: React.FC<{ message: string; onRetry?: () => void }> = (
 );
 
 export const EmptyState: React.FC<{ message: string }> = ({ message }) => (
-  <Card className="p-10 text-center text-sm text-[#757575]">{message}</Card>
+  <Card className="p-10 text-center text-sm text-[#8A8A8A]">{message}</Card>
 );
 
 export const Notice: React.FC<{ kind: 'ok' | 'error'; text: string }> = ({ kind, text }) => (
@@ -164,7 +164,7 @@ export const Pagination: React.FC<{ page: number; pageSize: number; total: numbe
   onPage,
 }) => {
   const pages = Math.max(1, Math.ceil(total / pageSize));
-  if (pages <= 1) return <p className="text-xs text-[#757575]">{total} en total</p>;
+  if (pages <= 1) return <p className="text-xs text-[#8A8A8A]">{total} en total</p>;
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs text-[#A3A3A3]">
       <span>

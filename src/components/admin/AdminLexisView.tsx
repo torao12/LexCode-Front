@@ -210,12 +210,12 @@ const TopicCard: React.FC<{ topic: Topic; onChange: (t: Topic | null) => void }>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {topic.keywords.map((k) => (
-              <span key={k} className="text-[11px] px-2 py-0.5 rounded-md bg-[#161616] text-[#A3A3A3]">
+              <span key={k} className="text-xs px-2 py-0.5 rounded-md bg-[#161616] text-[#A3A3A3]">
                 {k}
               </span>
             ))}
           </div>
-          {topic.suggested_question && <p className="text-xs text-[#757575]">Sugerida: «{topic.suggested_question}»</p>}
+          {topic.suggested_question && <p className="text-xs text-[#8A8A8A]">Sugerida: «{topic.suggested_question}»</p>}
         </div>
         <div className="flex gap-2 shrink-0">
           {!editing && (
@@ -329,7 +329,7 @@ export const AdminLexisView: React.FC = () => {
         <h2 id="unanswered-title" className="text-lg font-bold text-white">
           Preguntas sin respuesta
         </h2>
-        <p className="text-xs text-[#757575]">Lo que preguntaron los alumnos y Lexis no supo contestar (sin datos de quién preguntó).</p>
+        <p className="text-xs text-[#8A8A8A]">Lo que preguntaron los alumnos y Lexis no supo contestar (sin datos de quién preguntó).</p>
         {unanswered.loading && !unanswered.data ? (
           <Loading />
         ) : unanswered.error ? (
@@ -342,7 +342,7 @@ export const AdminLexisView: React.FC = () => {
               <div key={q.question} className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 sm:px-5 sm:py-3">
                 <div className="min-w-0">
                   <p className="text-sm text-white truncate">«{q.question}»</p>
-                  <p className="text-[11px] text-[#757575]">
+                  <p className="text-xs text-[#8A8A8A]">
                     {q.times} {q.times === 1 ? 'vez' : 'veces'} · última {formatDate(q.last_asked, true)}
                   </p>
                 </div>

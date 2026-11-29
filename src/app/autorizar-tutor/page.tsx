@@ -59,7 +59,7 @@ export default function GuardianAuthorizationPage() {
       <button type="button" onClick={() => void authorize()} disabled={state === 'busy'} className={primaryButton}>
         {state === 'busy' ? 'Autorizando…' : 'Autorizar cuenta'}
       </button>
-      <p className="text-[11px] text-[#757575] text-center">Si no reconoces este registro, ignora el correo.</p>
+      <p className="text-xs text-[#8A8A8A] text-center">Si no reconoces este registro, ignora el correo.</p>
     </LinkPageShell>
   );
 }

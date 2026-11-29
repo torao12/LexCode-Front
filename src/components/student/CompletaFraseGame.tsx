@@ -149,7 +149,7 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
           {currentItem.suffix}
         </p>
 
-        <p className="text-xs text-[#757575] pt-2">
+        <p className="text-xs text-[#8A8A8A] pt-2">
           Selecciona una de las opciones para rellenar el espacio vacio:
         </p>
 

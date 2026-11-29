@@ -54,7 +54,7 @@ export const ArcoSection: React.FC = () => {
           <h2 id="arco-title" className="text-lg font-bold text-white">
             Mis derechos ARCO
           </h2>
-          <p className="text-xs text-[#757575] mt-1">
+          <p className="text-xs text-[#8A8A8A] mt-1">
             Acceso, Rectificación, Cancelación y Oposición sobre tus datos personales (LFPDPPP).
           </p>
         </div>
@@ -89,7 +89,7 @@ export const ArcoSection: React.FC = () => {
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-[#757575] mt-1.5">{RIGHT_HELP[right]}</p>
+            <p className="text-xs text-[#8A8A8A] mt-1.5">{RIGHT_HELP[right]}</p>
           </div>
           <div>
             <label htmlFor="arco-description" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
@@ -135,7 +135,7 @@ export const ArcoSection: React.FC = () => {
                   <span className="font-mono text-sm font-bold text-white">{r.folio}</span>
                   <Badge>{ARCO_RIGHTS[r.right] ?? r.right}</Badge>
                   <Badge tone={tone}>{label}</Badge>
-                  <span className="text-[11px] text-[#757575]">
+                  <span className="text-xs text-[#8A8A8A]">
                     Enviada {formatDate(r.received_at)} · respuesta a más tardar {formatDate(r.due_date)}
                   </span>
                 </div>
@@ -150,7 +150,7 @@ export const ArcoSection: React.FC = () => {
           })}
         </div>
       ) : (
-        !open && <p className="text-xs text-[#757575]">No has enviado solicitudes.</p>
+        !open && <p className="text-xs text-[#8A8A8A]">No has enviado solicitudes.</p>
       )}
     </section>
   );

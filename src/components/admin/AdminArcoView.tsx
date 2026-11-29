@@ -101,7 +101,7 @@ const ArcoItem: React.FC<{ req: ArcoRequest; onSaved: (r: ArcoRequest) => void }
             <Badge>{ARCO_RIGHTS[req.right] ?? req.right}</Badge>
             {overdue && <Badge tone="pink">Vencida</Badge>}
           </div>
-          <p className="text-xs text-[#757575]">
+          <p className="text-xs text-[#8A8A8A]">
             {req.contact_email} · recibida {formatDate(req.received_at)} · vence {formatDate(req.due_date)}
           </p>
         </div>

@@ -86,7 +86,7 @@ export const AdminDocumentsView: React.FC = () => {
                       v{d.version} · {isCurrent ? 'vigente' : isFuture ? 'programada' : 'anterior'}
                     </Badge>
                   </div>
-                  <p className="text-[11px] text-[#757575] mt-1">Vigente desde {formatDate(d.effective_at)}</p>
+                  <p className="text-xs text-[#8A8A8A] mt-1">Vigente desde {formatDate(d.effective_at)}</p>
                 </div>
                 <a
                   href={d.content_url}

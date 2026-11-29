@@ -72,7 +72,7 @@ const TermForm: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Término" htmlFor={`g-term-${id}`}>
             <input id={`g-term-${id}`} value={form.term} onChange={set('term')} className={inputClass} required />
-            {fields.term && <p className="text-[11px] text-[#FF3366] mt-1">{fields.term}</p>}
+            {fields.term && <p className="text-xs text-[#FF3366] mt-1">{fields.term}</p>}
           </Field>
           <Field label="Categoría" htmlFor={`g-cat-${id}`} hint="Ej. CONCEPTO - LFPDPPP">
             <input
@@ -99,7 +99,7 @@ const TermForm: React.FC<{
             className={`${inputClass} h-auto py-2.5`}
             required
           />
-          {fields.definition && <p className="text-[11px] text-[#FF3366] mt-1">{fields.definition}</p>}
+          {fields.definition && <p className="text-xs text-[#FF3366] mt-1">{fields.definition}</p>}
         </Field>
         <Field label="Cita legal" htmlFor={`g-cite-${id}`} hint="Artículo o norma que la respalda">
           <input id={`g-cite-${id}`} value={form.legalCitation} onChange={set('legalCitation')} className={inputClass} required />
@@ -203,10 +203,10 @@ export const AdminGlossaryView: React.FC = () => {
             <Card key={t.id} className="p-3.5 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold tracking-wider text-[#00FFEF] uppercase">{t.category}</p>
+                  <p className="text-xs font-bold tracking-wider text-[#00FFEF] uppercase">{t.category}</p>
                   <p className="text-base font-bold text-white mt-0.5">{t.term}</p>
                   <p className="text-xs text-[#A3A3A3] mt-1.5 line-clamp-2">{t.definition}</p>
-                  <p className="text-[11px] text-[#757575] mt-1.5">{t.legal_citation}</p>
+                  <p className="text-xs text-[#8A8A8A] mt-1.5">{t.legal_citation}</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   {confirmId === t.id ? (

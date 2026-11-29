@@ -20,7 +20,7 @@ import {
   useApiData,
   formatDate,
   type BadgeTone,
-} from './ui';
+} from '@/components/ui';
 
 interface AdminUser {
   id: string;

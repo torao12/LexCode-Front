@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { api, ApiError, errorMessage } from '@/lib/api';
-import { Badge, Button, Card, ErrorState, Field, formatDate, inputClass, Loading, Notice, PageHeader, useApiData } from './ui';
+import { Badge, Button, Card, ErrorState, Field, formatDate, inputClass, Loading, Notice, PageHeader, useApiData } from '@/components/ui';
 
 interface LegalDoc {
   id: string;

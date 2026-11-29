@@ -16,7 +16,7 @@ import {
   Notice,
   PageHeader,
   useApiData,
-} from './ui';
+} from '@/components/ui';
 
 type Expression = 'happy' | 'neutral' | 'sad' | 'angry' | 'book_bulb' | 'wave';
 

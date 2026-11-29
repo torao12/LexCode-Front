@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import { ARCO_RIGHTS, ARCO_STATUS, type ArcoRequest } from '@/components/admin/AdminArcoView';
-import { Badge, Button, formatDate, useApiData } from '@/components/admin/ui';
+import { Badge, Button, formatDate, useApiData } from '@/components/ui';
 
 const RIGHT_HELP: Record<string, string> = {
   access: 'Saber qué datos personales tenemos de ti y cómo los usamos.',

@@ -20,7 +20,7 @@ import {
   qs,
   useApiData,
   type BadgeTone,
-} from './ui';
+} from '@/components/ui';
 
 export type ArcoStatus = 'received' | 'info_required' | 'in_review' | 'approved' | 'rejected' | 'resolved';
 

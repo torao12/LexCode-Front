@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Badge, Card, EmptyState, ErrorState, formatDate, inputBase, Loading, PageHeader, Pagination, type Paged, qs, useApiData, type BadgeTone } from './ui';
+import { Badge, Card, EmptyState, ErrorState, formatDate, inputBase, Loading, PageHeader, Pagination, type Paged, qs, useApiData, type BadgeTone } from '@/components/ui';
 
 interface AuditEntry {
   id: number;

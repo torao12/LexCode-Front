@@ -18,7 +18,7 @@ import {
   qs,
   useApiData,
   type BadgeTone,
-} from './ui';
+} from '@/components/ui';
 
 type ReportStatus = 'open' | 'reviewing' | 'resolved' | 'dismissed';
 

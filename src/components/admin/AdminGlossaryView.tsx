@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import type { GlossaryTermDto } from '@/lib/types';
-import { Button, Card, EmptyState, ErrorState, Field, inputBase, inputClass, Loading, Notice, PageHeader, useApiData } from './ui';
+import { Button, Card, EmptyState, ErrorState, Field, inputBase, inputClass, Loading, Notice, PageHeader, useApiData } from '@/components/ui';
 
 interface FormState {
   term: string;

@@ -392,7 +392,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         )}
 
         <LexisMascot
-          expression={isWrong ? 'sad' : isCorrect ? 'happy' : 'neutral'}
+          expression={isWrong ? 'sad' : isCorrect ? 'celebrate' : 'thinking'}
           className="w-40 h-48"
         />
 

@@ -116,7 +116,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <span className="text-xs font-semibold text-white">Etica Profesional</span>
             </div>
 
-            <LexisMascot expression="happy" className="w-48 h-56 mt-6" />
+            <LexisMascot expression="wave" className="w-48 h-56 mt-6" priority />
 
             <div className="absolute bottom-2 right-4 bg-[#111111] border border-[#252525] rounded-xl px-5 py-3.5 flex items-center gap-3.5">
               <span className="w-7 h-7 rounded-full bg-[#3A3A3A] shrink-0" />

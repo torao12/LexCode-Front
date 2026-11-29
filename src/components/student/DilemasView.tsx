@@ -148,9 +148,9 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
               <LexisMascot
                 expression={
                   !selectedOption
-                    ? 'neutral'
+                    ? 'thinking'
                     : selectedOption.isCorrect
-                      ? 'happy'
+                      ? 'celebrate'
                       : 'sad'
                 }
                 className="w-20 h-24 shrink-0"

@@ -6,7 +6,15 @@ export type LexisExpression =
   | 'sad'
   | 'angry'
   | 'book_bulb'
-  | 'wave';
+  | 'wave'
+  | 'celebrate'
+  | 'thinking'
+  | 'explaining'
+  | 'focused'
+  | 'surprised'
+  | 'doubtful'
+  | 'graduate'
+  | 'trophy';
 
 export type StudentRoute =
   | 'dashboard'

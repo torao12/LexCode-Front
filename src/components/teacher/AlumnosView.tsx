@@ -175,6 +175,10 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
 
   return (
     <div className="max-w-6xl space-y-4">
+      <div>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Alumnos</h1>
+        <p className="text-sm text-ink-muted mt-1">Tu grupo, su módulo actual y su promedio.</p>
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div className="text-xs text-accent font-medium min-h-[16px]">
           {statusFeedback}

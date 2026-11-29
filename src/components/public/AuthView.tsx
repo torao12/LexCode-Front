@@ -108,8 +108,9 @@ export const AuthView: React.FC<AuthViewProps> = ({
           },
         });
         if (result.session) {
-          await adoptSession(result.session);
+          // Avisa primero que la cuenta es nueva, para que la redirección vaya a la bienvenida.
           onCompleteAuth(result.status === 'active');
+          await adoptSession(result.session);
         } else {
           setNotice(
             `Te enviamos un correo a ${email.trim()} para confirmar tu cuenta.` +

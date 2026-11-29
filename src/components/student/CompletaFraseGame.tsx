@@ -64,22 +64,22 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
 
   if (isSummary) {
     return (
-      <div className="max-w-3xl bg-[#111111] border border-[#00FFEF] rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6">
+      <div className="max-w-3xl bg-surface border border-accent rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#00FFEF]">
+          <span className="text-xs font-semibold text-ink-muted">
             Actividad completada
           </span>
           <h1 className="text-3xl font-bold text-white mt-1">
             Completa la Frase — Resumen
           </h1>
-          <p className="text-sm text-[#A3A3A3] mt-2">
+          <p className="text-sm text-ink-muted mt-2">
             Acertaste {correctAnswersCount} de {CLOZE_ITEMS.length} enunciados normativos.
           </p>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#222222] rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-[#A3A3A3]">XP neta de la sesión</span>
-          <span className="text-xl font-bold text-[#00FFEF]">
+        <div className="bg-surface-sunken border border-line rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-ink-muted">XP neta de la sesión</span>
+          <span className="text-xl font-bold text-accent">
             {sessionXp >= 0 ? `+${sessionXp}` : sessionXp} XP
           </span>
         </div>
@@ -88,14 +88,14 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
           <button
             type="button"
             onClick={handleRestart}
-            className="px-6 py-3 rounded-xl bg-[#181818] border border-[#2A2A2A] text-xs font-bold text-white hover:border-[#00FFEF] transition cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-surface-raised border border-line text-xs font-bold text-white hover:border-accent transition cursor-pointer"
           >
             Practicar de nuevo
           </button>
           <button
             type="button"
             onClick={onExit}
-            className="px-6 py-3 rounded-xl bg-[#00FFEF] text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-accent text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
           >
             Volver a Actividades
           </button>
@@ -113,15 +113,15 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
         <button
           type="button"
           onClick={onExit}
-          className="text-xs text-[#A3A3A3] hover:text-white cursor-pointer"
+          className="text-xs text-ink-muted hover:text-white cursor-pointer"
         >
           ← Volver a Actividades
         </button>
       </div>
 
-      <div className="w-full h-2 rounded-full bg-[#242424] overflow-hidden">
+      <div className="w-full h-2 rounded-full bg-line-strong overflow-hidden">
         <div
-          className="h-full bg-[#00FFEF] rounded-full transition-all duration-300"
+          className="h-full bg-accent rounded-full transition-[width] duration-200 ease-out"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -131,17 +131,17 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
           Completa la siguiente frase con el termino legal correcto:
         </h1>
 
-        <p className="text-xl sm:text-2xl text-[#A3A3A3] leading-relaxed">
+        <p className="text-xl sm:text-2xl text-ink-muted leading-relaxed">
           {currentItem.prefix}{' '}
           <span
             className={`inline-block min-w-[96px] sm:min-w-[150px] text-center px-4 py-1 mx-1 rounded-md border border-dashed text-base font-semibold ${
               feedback === 'correct'
-                ? 'border-[#00FFEF] bg-[#002A28]/60 text-[#00FFEF]'
+                ? 'border-accent bg-accent-soft/60 text-accent'
                 : feedback === 'wrong'
-                  ? 'border-[#FF3366] bg-[#2A0A14] text-[#FF3366]'
+                  ? 'border-danger bg-danger/20 text-danger'
                   : selectedWord
-                    ? 'border-[#00FFEF] bg-[#111111] text-[#00FFEF]'
-                    : 'border-[#555555] bg-[#111111] text-transparent'
+                    ? 'border-accent bg-surface text-accent'
+                    : 'border-line-strong bg-surface text-transparent'
             }`}
           >
             {selectedWord || '____'}
@@ -149,7 +149,7 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
           {currentItem.suffix}
         </p>
 
-        <p className="text-xs text-[#8A8A8A] pt-2">
+        <p className="text-xs text-ink-subtle pt-2">
           Selecciona una de las opciones para rellenar el espacio vacio:
         </p>
 
@@ -166,8 +166,8 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
                 }}
                 className={`min-w-[100px] sm:min-w-[155px] h-11 px-6 rounded-xl text-xs font-bold transition cursor-pointer ${
                   active
-                    ? 'bg-[#002A28]/60 border-2 border-[#00FFEF] text-[#00FFEF]'
-                    : 'bg-[#111111] border border-[#242424] text-white hover:border-[#444444]'
+                    ? 'bg-accent-soft/60 border-2 border-accent text-accent'
+                    : 'bg-surface border border-line text-white hover:border-line-strong'
                 }`}
               >
                 {opt}
@@ -177,15 +177,15 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
         </div>
       </div>
 
-      <div className="mt-6 sm:mt-8 bg-[#0D0D0D] border border-[#1E1E1E] rounded-2xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+      <div className="mt-6 sm:mt-8 bg-surface-sunken border border-line rounded-2xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div className="text-xs">
           {feedback === 'correct' && (
-            <span className="text-[#00FFEF] font-bold">
+            <span className="text-accent font-bold">
               ✓ ¡Correcto! +100 XP — Término normativo validado.
             </span>
           )}
           {feedback === 'wrong' && (
-            <span className="text-[#FF3366] font-bold">
+            <span className="text-danger font-bold">
               ✗ Revisa la definición legal e inténtalo de nuevo (-25 XP).
             </span>
           )}
@@ -195,7 +195,7 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            className="bg-[#00FFEF] text-black font-bold text-xs px-6 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
+            className="bg-accent text-black font-bold text-xs px-6 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
           >
             Continuar
           </button>
@@ -204,7 +204,7 @@ export const CompletaFraseGame: React.FC<CompletaFraseGameProps> = ({
             type="button"
             disabled={!selectedWord}
             onClick={handleCheck}
-            className="bg-[#00FFEF] text-black font-bold text-xs px-6 py-3 rounded-xl hover:brightness-105 transition disabled:opacity-40 cursor-pointer"
+            className="bg-accent text-black font-bold text-xs px-6 py-3 rounded-xl hover:brightness-105 transition disabled:opacity-40 cursor-pointer"
           >
             Comprobar Respuesta
           </button>

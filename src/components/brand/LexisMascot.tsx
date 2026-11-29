@@ -5,8 +5,12 @@ import { LEXIS_POSES } from './lexisPoses';
 interface LexisMascotProps {
   expression?: LexisExpression;
   className?: string;
-  /** Desactiva el movimiento (por ejemplo, en avatares muy pequeños). */
-  animated?: boolean;
+  /**
+   * Movimiento: 'once' (por defecto) interpreta la pose una vez al aparecer o al
+   * cambiar de expresión; 'loop' la repite (solo en bienvenida y onboarding);
+   * false la deja quieta.
+   */
+  animated?: boolean | 'once' | 'loop';
 }
 
 const LABELS: Record<LexisExpression, string> = {
@@ -34,17 +38,20 @@ const LABELS: Record<LexisExpression, string> = {
 export const LexisMascot: React.FC<LexisMascotProps> = ({
   expression = 'happy',
   className = 'w-36 h-44',
-  animated = true,
+  animated = 'once',
 }) => {
   const pose = LEXIS_POSES[expression] ? expression : 'happy';
 
   return (
     <svg
+      key={pose}
       viewBox="0 0 600 700"
       fill="none"
       role="img"
       aria-label={`Lexis ${LABELS[pose]}`}
-      className={`lexis-mascot ${animated ? `lx-anim lx-pose-${pose}` : ''} select-none ${className}`}
+      className={`lexis-mascot ${
+        animated ? `lx-anim lx-pose-${pose} ${animated === 'loop' ? '' : 'lx-once'}` : ''
+      } select-none ${className}`}
       dangerouslySetInnerHTML={{ __html: LEXIS_POSES[pose] }}
     />
   );

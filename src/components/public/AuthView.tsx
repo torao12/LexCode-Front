@@ -16,7 +16,7 @@ interface AuthViewProps {
 }
 
 const inputClass =
-  'w-full h-11 px-4 rounded-xl bg-[#070707] border border-[#242424] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]';
+  'w-full h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent';
 
 /** Edad cumplida a partir de AAAA-MM-DD. */
 function ageFrom(birthDate: string): number | null {
@@ -29,7 +29,7 @@ function ageFrom(birthDate: string): number | null {
 }
 
 const FieldError: React.FC<{ message?: string }> = ({ message }) =>
-  message ? <p className="text-xs text-[#FF3366] mt-1.5">{message}</p> : null;
+  message ? <p className="text-xs text-danger mt-1.5">{message}</p> : null;
 
 export const AuthView: React.FC<AuthViewProps> = ({
   initialMode = 'register',
@@ -132,7 +132,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white relative overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-canvas text-white relative overflow-hidden flex flex-col">
       <div
         className="pointer-events-none absolute left-0 bottom-0 w-[260px] h-[340px] lexcode-dot-pattern opacity-80"
         aria-hidden="true"
@@ -155,7 +155,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
             {mode === 'register' ? '¡Crea tu cuenta!' : mode === 'forgot' ? 'Recupera tu acceso' : '¡Hola de nuevo!'}
           </h1>
-          <p className="text-sm text-[#A3A3A3] mt-3 max-w-xs leading-relaxed">
+          <p className="text-sm text-ink-muted mt-3 max-w-xs leading-relaxed">
             {mode === 'register'
               ? 'Regístrate para empezar a resolver dilemas y ganar insignias'
               : mode === 'forgot'
@@ -164,7 +164,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           </p>
 
           <div className="mt-6 lg:ml-10">
-            <LexisMascot expression="wave" className="w-44 h-52" />
+            <LexisMascot expression="wave" animated="loop" className="w-44 h-52" />
           </div>
         </div>
 
@@ -172,7 +172,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         <div className="lg:col-span-7 flex justify-center lg:justify-end">
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-lg bg-[#0D0D0D] border border-[#00FFEF] rounded-2xl p-5 sm:p-8 space-y-5"
+            className="w-full max-w-lg bg-surface-sunken border border-accent rounded-2xl p-5 sm:p-8 space-y-5"
           >
             {mode === 'register' && (
               <div>
@@ -264,26 +264,26 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-                  className="w-full h-11 pl-11 pr-4 rounded-xl bg-[#070707] border border-[#242424] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]"
+                  className="w-full h-11 pl-11 pr-4 rounded-xl bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label="Mostrar u ocultar contraseña"
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8A8A8A] hover:text-white cursor-pointer"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-white cursor-pointer"
                 >
                   {showPassword ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                 </button>
               </div>
               <FieldError message={fieldErrors.password} />
               {mode === 'register' && !fieldErrors.password && (
-                <p className="text-xs text-[#8A8A8A] mt-1.5">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+                <p className="text-xs text-ink-subtle mt-1.5">Mínimo 8 caracteres, con al menos una letra y un número.</p>
               )}
               {mode === 'login' && (
                 <button
                   type="button"
                   onClick={() => switchMode('forgot')}
-                  className="text-xs text-[#00FFEF] hover:underline mt-2 cursor-pointer"
+                  className="text-xs text-accent hover:underline mt-2 cursor-pointer"
                 >
                   ¿Olvidaste tu contraseña?
                 </button>
@@ -305,7 +305,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   className={inputClass}
                 />
                 <FieldError message={fieldErrors.guardianEmail} />
-                <p className="text-xs text-[#8A8A8A] mt-1.5">
+                <p className="text-xs text-ink-subtle mt-1.5">
                   Como eres menor de edad, le pediremos que autorice tu cuenta.
                 </p>
               </div>
@@ -317,12 +317,12 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   type="checkbox"
                   checked={acceptedTerms}
                   onChange={(e) => setAcceptedTerms(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-[#333333] bg-[#111111] accent-[#00FFEF]"
+                  className="mt-0.5 w-4 h-4 rounded border-line-strong bg-surface accent-[#00FFEF]"
                 />
-                <span className="text-xs text-[#A3A3A3] leading-relaxed">
+                <span className="text-xs text-ink-muted leading-relaxed">
                   He leído y acepto el{' '}
-                  <span className="text-[#00FFEF] underline">Aviso de privacidad</span> y los{' '}
-                  <span className="text-[#00FFEF] underline">Términos y condiciones</span>
+                  <span className="text-accent underline">Aviso de privacidad</span> y los{' '}
+                  <span className="text-accent underline">Términos y condiciones</span>
                 </span>
               </label>
             )}
@@ -333,18 +333,18 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   type="checkbox"
                   checked={secondaryPurposes}
                   onChange={(e) => setSecondaryPurposes(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-[#333333] bg-[#111111] accent-[#00FFEF]"
+                  className="mt-0.5 w-4 h-4 rounded border-line-strong bg-surface accent-[#00FFEF]"
                 />
-                <span className="text-xs text-[#A3A3A3] leading-relaxed">
+                <span className="text-xs text-ink-muted leading-relaxed">
                   (Opcional) Acepto que mis datos se usen para mejorar la plataforma con estadísticas anónimas
                 </span>
               </label>
             )}
 
-            {notice && <p className="text-xs text-[#00FFEF] font-medium">{notice}</p>}
+            {notice && <p className="text-xs text-accent font-medium">{notice}</p>}
 
             {errorMsg && (
-              <p role="alert" className="text-xs text-[#FF3366] font-medium">
+              <p role="alert" className="text-xs text-danger font-medium">
                 {errorMsg}
               </p>
             )}
@@ -352,7 +352,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="w-full h-12 rounded-xl bg-[#00FFEF] text-black font-bold text-sm hover:brightness-105 transition cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+              className="w-full h-12 rounded-xl bg-accent text-black font-bold text-sm hover:brightness-105 transition cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
               {busy
                 ? 'Un momento…'
@@ -363,14 +363,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     : 'Iniciar sesión'}
             </button>
 
-            <p className="text-center text-xs text-[#A3A3A3] pt-1">
+            <p className="text-center text-xs text-ink-muted pt-1">
               {mode === 'register' ? (
                 <>
                   ¿Ya tienes una cuenta?{' '}
                   <button
                     type="button"
                     onClick={() => switchMode('login')}
-                    className="text-[#00FFEF] font-semibold hover:underline cursor-pointer"
+                    className="text-accent font-semibold hover:underline cursor-pointer"
                   >
                     Iniciar sesión
                   </button>
@@ -381,7 +381,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   <button
                     type="button"
                     onClick={() => switchMode('register')}
-                    className="text-[#00FFEF] font-semibold hover:underline cursor-pointer"
+                    className="text-accent font-semibold hover:underline cursor-pointer"
                   >
                     Regístrate gratis
                   </button>

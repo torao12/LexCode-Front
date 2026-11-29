@@ -88,14 +88,14 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Modulos de Evaluacion
               </h1>
-              <p className="text-sm text-[#A3A3A3] mt-1.5">
+              <p className="text-sm text-ink-muted mt-1.5">
                 Selecciona una categoria para poner a prueba tus conocimientos contra reloj.
               </p>
             </div>
             <button
               type="button"
               onClick={onExitToActivities}
-              className="text-xs text-[#A3A3A3] hover:text-white cursor-pointer"
+              className="text-xs text-ink-muted hover:text-white cursor-pointer"
             >
               ← Actividades
             </button>
@@ -107,10 +107,10 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
               const isMuted = mod.accent === 'muted';
               const circleColor =
                 mod.accent === 'cyan'
-                  ? 'bg-[#00FFEF]'
+                  ? 'bg-accent'
                   : mod.accent === 'pink'
-                    ? 'bg-[#FF3366]'
-                    : 'bg-[#363636]';
+                    ? 'bg-danger'
+                    : 'bg-line-strong';
 
               return (
                 <button
@@ -119,36 +119,36 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                   onClick={() => setSelectedModuleId(mod.id)}
                   className={`rounded-2xl p-4 sm:p-6 text-left flex flex-col justify-between min-h-[136px] sm:min-h-[210px] transition cursor-pointer ${
                     isSelected
-                      ? 'bg-[#002A28]/45 border-2 border-[#00FFEF]'
-                      : 'bg-[#111111] border border-[#222222] hover:border-[#3A3A3A]'
+                      ? 'bg-accent-soft/45 border-2 border-accent'
+                      : 'bg-surface border border-line hover:border-line-strong'
                   }`}
                 >
                   <div>
                     <div className={`w-11 h-11 rounded-full ${circleColor} mb-6`} />
                     <h2
                       className={`text-lg font-bold ${
-                        isMuted ? 'text-[#8E8E8E]' : 'text-white'
+                        isMuted ? 'text-ink-subtle' : 'text-white'
                       }`}
                     >
                       {mod.title}
                     </h2>
-                    <div className="text-xs text-[#8A8A8A] mt-2">
+                    <div className="text-xs text-ink-subtle mt-2">
                       {mod.questionsCount} Preguntas
                     </div>
-                    <div className="text-xs text-[#8A8A8A] mt-1 leading-relaxed">
+                    <div className="text-xs text-ink-subtle mt-1 leading-relaxed">
                       {mod.description}
                     </div>
                   </div>
 
                   <div className="pt-6">
                     {mod.completedBadge && (
-                      <div className="text-xs text-[#8A8A8A] mb-1">
+                      <div className="text-xs text-ink-subtle mb-1">
                         {mod.completedBadge}
                       </div>
                     )}
                     <div
                       className={`text-xs font-bold ${
-                        isMuted ? 'text-[#8E8E8E]' : 'text-[#00FFEF]'
+                        isMuted ? 'text-ink-subtle' : 'text-accent'
                       }`}
                     >
                       {mod.xpReward}
@@ -160,25 +160,25 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-4 bg-[#0A0A0A] border-l border-[#181818] pl-0 lg:pl-8 flex flex-col items-center space-y-5">
-          <div className="w-full bg-[#111111] border border-[#1E1E1E] rounded-2xl p-5">
-            <div className="text-xs font-semibold text-[#A3A3A3]">
+        <div className="lg:col-span-4 bg-surface-sunken border-l border-line pl-0 lg:pl-8 flex flex-col items-center space-y-5">
+          <div className="w-full bg-surface border border-line rounded-2xl p-5">
+            <div className="text-xs font-semibold text-ink-muted">
               Tu nivel
             </div>
-            <div className="text-3xl font-bold text-[#00FFEF] mt-1.5">
+            <div className="text-3xl font-bold text-accent mt-1.5">
               Nivel {levelInfo(xp).level}
             </div>
           </div>
 
-          <div className="w-full bg-[#111111] border border-[#1E1E1E] rounded-2xl p-5">
-            <div className="text-xs font-semibold text-[#A3A3A3] mb-3">
+          <div className="w-full bg-surface border border-line rounded-2xl p-5">
+            <div className="text-xs font-semibold text-ink-muted mb-3">
               Ultima Insignia
             </div>
             <div className="flex items-center gap-3.5">
               <BadgeHex badge={{ ...lastBadge, meta: undefined }} size="sm" />
               <div>
                 <div className="text-sm font-bold text-white">Maestro Etico</div>
-                <div className="text-xs text-[#8A8A8A]">Obtenido ayer</div>
+                <div className="text-xs text-ink-subtle">Obtenido ayer</div>
               </div>
             </div>
           </div>
@@ -188,7 +188,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
           <button
             type="button"
             onClick={handleStartQuiz}
-            className="w-full h-12 rounded-xl bg-[#00FFEF] text-black font-bold text-sm hover:brightness-105 transition cursor-pointer"
+            className="w-full h-12 rounded-xl bg-accent text-black font-bold text-sm hover:brightness-105 transition cursor-pointer"
           >
             Comenzar
           </button>
@@ -209,7 +209,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Resultados del Quiz
             </h1>
-            <p className="text-sm text-[#A3A3A3] mt-1">
+            <p className="text-sm text-ink-muted mt-1">
               Modulo: {selectedModuleId} — {correctCount}/{QUIZ_QUESTIONS.length} aciertos
             </p>
           </div>
@@ -220,8 +220,8 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                 key={row.rank}
                 className={`rounded-2xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4 ${
                   row.isCurrentUser
-                    ? 'bg-[#002A28]/55 border-2 border-[#00FFEF]'
-                    : 'bg-[#111111] border border-[#222222]'
+                    ? 'bg-accent-soft/55 border-2 border-accent'
+                    : 'bg-surface border border-line'
                 }`}
               >
                 <div className="flex items-center gap-4">
@@ -231,21 +231,21 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                         ? 'bg-[#FFD43B]'
                         : row.rank === 2
                           ? 'bg-[#C4C4C4]'
-                          : 'bg-[#B45309]'
+                          : 'bg-warning'
                     }`}
                   >
                     {row.rank}
                   </span>
                   <span
                     className={`text-sm sm:text-base font-bold ${
-                      row.isCurrentUser ? 'text-[#00FFEF]' : 'text-white'
+                      row.isCurrentUser ? 'text-accent' : 'text-white'
                     }`}
                   >
                     {row.name}
                   </span>
                 </div>
 
-                <span className="text-sm sm:text-base font-bold text-[#00FFEF]">
+                <span className="text-sm sm:text-base font-bold text-accent">
                   {row.xp} XP
                 </span>
               </div>
@@ -253,13 +253,13 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-4 bg-[#0A0A0A] border-l border-[#181818] pl-0 lg:pl-8 flex flex-col items-center space-y-4">
-          <div className="w-full bg-[#111111] border border-[#1E1E1E] rounded-2xl p-6 text-center space-y-2">
+        <div className="lg:col-span-4 bg-surface-sunken border-l border-line pl-0 lg:pl-8 flex flex-col items-center space-y-4">
+          <div className="w-full bg-surface border border-line rounded-2xl p-6 text-center space-y-2">
             <div className="text-sm font-bold text-white">Evaluación registrada</div>
-            <div className="text-3xl font-bold text-[#00FFEF]">
+            <div className="text-3xl font-bold text-accent">
               {sessionXp >= 0 ? `+ ${sessionXp}` : sessionXp} XP
             </div>
-            <div className="text-xs text-[#A3A3A3] pt-1">
+            <div className="text-xs text-ink-muted pt-1">
               Nivel {levelInfo(xp).level} alcanzado
             </div>
           </div>
@@ -267,7 +267,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
           <button
             type="button"
             onClick={() => setPhase('modules')}
-            className="w-full h-11 rounded-xl bg-[#00FFEF] text-black font-bold text-xs hover:brightness-105 transition cursor-pointer"
+            className="w-full h-11 rounded-xl bg-accent text-black font-bold text-xs hover:brightness-105 transition cursor-pointer"
           >
             Volver a Módulos
           </button>
@@ -291,10 +291,10 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
           <span className="text-xs font-bold text-white whitespace-nowrap">
             Quiz en progreso ({questionIdx + 1}/{QUIZ_QUESTIONS.length})
           </span>
-          <div className="flex-1 max-w-md h-2 rounded-full bg-[#242424] overflow-hidden">
+          <div className="flex-1 max-w-md h-2 rounded-full bg-line-strong overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                isWrong ? 'bg-[#FF3366]' : 'bg-[#00FFEF]'
+              className={`h-full rounded-full transition-[width] duration-200 ease-out ${
+                isWrong ? 'bg-danger' : 'bg-accent'
               }`}
               style={{ width: `${progressPct}%` }}
             />
@@ -302,7 +302,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         </div>
 
         <div className="pt-2 space-y-3">
-          <p className="text-xs font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
+          <p className="text-xs font-semibold text-ink-muted">
             {currentQuestion.moduleTag}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight max-w-lg">
@@ -316,12 +316,12 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
             const isRightOption = opt.id === currentQuestion.correctId;
 
             let classes =
-              'bg-[#0D0D0D] border border-[#222222] hover:border-[#444444] text-[#D4D4D4]';
+              'bg-surface-sunken border border-line hover:border-line-strong text-ink-soft';
 
             if (isWrong && isChosen) {
-              classes = 'bg-[#2A0A14] border-2 border-[#FF3366] text-white';
+              classes = 'bg-danger/20 border-2 border-danger text-white';
             } else if (selectedOptionId && isRightOption) {
-              classes = 'bg-[#002A28]/65 border-2 border-[#00FFEF] text-white';
+              classes = 'bg-accent-soft/65 border-2 border-accent text-white';
             }
 
             return (
@@ -337,10 +337,10 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                 </span>
 
                 {isWrong && isChosen && (
-                  <span className="w-4 h-4 rounded-full bg-[#FF3366] shrink-0" />
+                  <span className="w-4 h-4 rounded-full bg-danger shrink-0" />
                 )}
                 {selectedOptionId && isRightOption && (
-                  <span className="w-4 h-4 rounded-full bg-[#00FFEF] flex items-center justify-center text-black shrink-0">
+                  <span className="w-4 h-4 rounded-full bg-accent flex items-center justify-center text-black shrink-0">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </span>
                 )}
@@ -350,42 +350,42 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         </div>
       </div>
 
-      <div className="lg:col-span-4 bg-[#0A0A0A] border-l border-[#181818] pl-0 lg:pl-8 flex flex-col items-center justify-between space-y-6">
+      <div className="lg:col-span-4 bg-surface-sunken border-l border-line pl-0 lg:pl-8 flex flex-col items-center justify-between space-y-6">
         {isWrong ? (
-          <div className="w-full bg-[#220911] border border-[#FF3366]/60 rounded-2xl p-5">
+          <div className="w-full bg-danger/10 border border-danger/60 rounded-2xl p-5">
             <div className="text-base font-bold text-white">
               Infraccion de seguridad!
             </div>
-            <div className="text-lg font-bold text-[#FF3366] mt-0.5">
+            <div className="text-lg font-bold text-danger mt-0.5">
               {currentQuestion.xpWrong} XP
             </div>
-            <p className="text-xs text-[#A3A3A3] mt-3 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-3 leading-relaxed">
               {currentQuestion.explanation}
             </p>
           </div>
         ) : isCorrect ? (
-          <div className="w-full bg-[#002A28]/50 border border-[#00FFEF]/60 rounded-2xl p-5">
+          <div className="w-full bg-accent-soft/50 border border-accent/60 rounded-2xl p-5">
             <div className="text-base font-bold text-white">
               ¡Respuesta correcta!
             </div>
-            <div className="text-lg font-bold text-[#00FFEF] mt-0.5">
+            <div className="text-lg font-bold text-accent mt-0.5">
               +{currentQuestion.xpCorrect} XP
             </div>
-            <p className="text-xs text-[#A3A3A3] mt-3 leading-relaxed">
+            <p className="text-xs text-ink-muted mt-3 leading-relaxed">
               {currentQuestion.explanation}
             </p>
           </div>
         ) : (
-          <div className="w-full bg-[#111111] border border-[#1E1E1E] rounded-2xl p-5 text-center">
-            <div className="text-xs font-semibold text-[#A3A3A3]">
+          <div className="w-full bg-surface border border-line rounded-2xl p-5 text-center">
+            <div className="text-xs font-semibold text-ink-muted">
               Tiempo Restante
             </div>
-            <div className="text-3xl font-bold text-[#FF3366] mt-1">
+            <div className="text-3xl font-bold text-danger mt-1">
               {formattedTimer}
             </div>
-            <div className="w-full h-1.5 rounded-full bg-[#242424] overflow-hidden mt-3">
+            <div className="w-full h-1.5 rounded-full bg-line-strong overflow-hidden mt-3">
               <div
-                className="h-full bg-[#FF3366] rounded-full transition-all duration-500"
+                className="h-full bg-danger rounded-full transition-[width] duration-200 ease-out"
                 style={{ width: `${Math.min(100, (secondsLeft / 15) * 100)}%` }}
               />
             </div>
@@ -400,7 +400,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         <button
           type="button"
           onClick={handleNextQuestion}
-          className="w-full h-12 rounded-xl bg-[#00FFEF] text-black font-bold text-sm hover:brightness-105 transition cursor-pointer"
+          className="w-full h-12 rounded-xl bg-accent text-black font-bold text-sm hover:brightness-105 transition cursor-pointer"
         >
           Siguiente pregunta
         </button>

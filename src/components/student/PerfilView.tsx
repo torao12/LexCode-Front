@@ -15,15 +15,15 @@ interface PerfilViewProps {
 type Notice = { kind: 'ok' | 'error'; text: string } | null;
 
 const inputClass =
-  'w-full h-12 px-4 rounded-xl bg-[#0B0B0B] border border-[#242424] text-sm text-white focus:outline-none focus:border-[#00FFEF] disabled:text-[#8A8A8A]';
+  'w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent disabled:text-ink-subtle';
 
 const Message: React.FC<{ notice: Notice }> = ({ notice }) =>
   notice ? (
     <p
       role={notice.kind === 'error' ? 'alert' : 'status'}
-      className={`text-xs font-semibold ${notice.kind === 'ok' ? 'text-[#00FFEF]' : 'text-[#FF3366]'}`}
+      className={`lx-notice text-sm font-semibold ${notice.kind === 'ok' ? 'text-success' : 'text-danger'}`}
     >
-      {notice.kind === 'ok' ? '✓ ' : ''}
+      {notice.kind === 'ok' ? '✔ ' : '✖ '}
       {notice.text}
     </p>
   ) : null;
@@ -42,11 +42,11 @@ const Toggle: React.FC<{ checked: boolean; disabled?: boolean; onChange: (v: boo
     disabled={disabled}
     onClick={() => onChange(!checked)}
     className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer disabled:opacity-50 ${
-      checked ? 'bg-[#00FFEF]' : 'bg-[#2A2A2A]'
+      checked ? 'bg-accent' : 'bg-line-strong'
     }`}
   >
     <span
-      className={`absolute top-1 w-4 h-4 rounded-full bg-black transition-all ${checked ? 'left-6' : 'left-1'}`}
+      className={`absolute top-1 w-4 h-4 rounded-full bg-black transition-[left] duration-150 ${checked ? 'left-6' : 'left-1'}`}
     />
   </button>
 );
@@ -103,7 +103,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
     return (
       <div className="max-w-5xl space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Configuración de la cuenta</h1>
-        <p role="alert" className="text-sm text-[#FF3366]">{loadError}</p>
+        <p role="alert" className="text-sm text-danger">{loadError}</p>
       </div>
     );
   }
@@ -111,7 +111,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
   if (!profile) {
     return (
       <div className="py-20 flex justify-center" role="status">
-        <div className="w-8 h-8 rounded-full border-2 border-[#242424] border-t-[#00FFEF] animate-spin" aria-hidden="true" />
+        <div className="w-8 h-8 rounded-full border-2 border-line border-t-accent animate-spin" aria-hidden="true" />
         <span className="sr-only">Cargando perfil…</span>
       </div>
     );
@@ -263,7 +263,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
       </div>
 
       {/* Tarjeta de perfil */}
-      <div className="relative z-10 bg-[#111111] border border-[#222222] rounded-2xl px-4 py-4 sm:px-6 sm:py-5 space-y-2.5 sm:space-y-3">
+      <div className="relative z-10 bg-surface border border-line rounded-2xl px-4 py-4 sm:px-6 sm:py-5 space-y-2.5 sm:space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             {profile.avatar_url ? (
@@ -271,16 +271,16 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
               <img
                 src={profile.avatar_url}
                 alt="Foto de perfil"
-                className="w-14 h-14 rounded-full object-cover border-2 border-[#00FFEF]"
+                className="w-14 h-14 rounded-full object-cover border-2 border-accent"
               />
             ) : (
-              <div className="w-14 h-14 rounded-full bg-[#0A1E1D] border-2 border-[#00FFEF] flex items-center justify-center text-base font-bold text-[#00FFEF]">
+              <div className="w-14 h-14 rounded-full bg-accent-soft border-2 border-accent flex items-center justify-center text-base font-bold text-accent">
                 {initials}
               </div>
             )}
             <div>
               <div className="text-lg font-bold text-white">{profile.full_name}</div>
-              <div className="text-xs text-[#A3A3A3] mt-0.5">
+              <div className="text-xs text-ink-muted mt-0.5">
                 {profile.major ? `${profile.major} - ` : ''}
                 {levelText} · {Math.max(xp ?? 0, profile.xp_total).toLocaleString('es-MX')} XP
               </div>
@@ -293,7 +293,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
                 type="button"
                 disabled={uploading}
                 onClick={() => void handleRemoveAvatar()}
-                className="px-4 py-2.5 rounded-lg border border-[#333333] text-xs font-bold text-[#A3A3A3] hover:text-white transition cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-lg border border-line-strong text-xs font-bold text-ink-muted hover:text-white transition cursor-pointer disabled:opacity-50"
               >
                 Quitar
               </button>
@@ -302,7 +302,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
               type="button"
               disabled={uploading}
               onClick={() => fileRef.current?.click()}
-              className="px-5 py-2.5 rounded-lg bg-[#0A1E1D] border border-[#00FFEF] text-xs font-bold text-[#00FFEF] hover:bg-[#002A28] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-lg bg-accent-soft border border-accent text-xs font-bold text-accent hover:bg-accent-soft transition cursor-pointer disabled:opacity-50"
             >
               {uploading ? 'Subiendo…' : 'Cambiar foto'}
             </button>
@@ -324,21 +324,21 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
         <h2 className="text-lg font-bold text-white">Datos personales</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="profile-name" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-name" className="block text-xs font-semibold text-ink-muted mb-2">
               Nombre completo
             </label>
             <input id="profile-name" value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputClass} />
-            {fieldErrors.fullName && <p className="text-xs text-[#FF3366] mt-1.5">{fieldErrors.fullName}</p>}
+            {fieldErrors.fullName && <p className="text-xs text-danger mt-1.5">{fieldErrors.fullName}</p>}
           </div>
           <div>
-            <label htmlFor="profile-username" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-username" className="block text-xs font-semibold text-ink-muted mb-2">
               Nombre de usuario
             </label>
             <input id="profile-username" value={username} onChange={(e) => setUsername(e.target.value)} className={inputClass} />
-            {fieldErrors.username && <p className="text-xs text-[#FF3366] mt-1.5">{fieldErrors.username}</p>}
+            {fieldErrors.username && <p className="text-xs text-danger mt-1.5">{fieldErrors.username}</p>}
           </div>
           <div>
-            <label htmlFor="profile-major" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-major" className="block text-xs font-semibold text-ink-muted mb-2">
               Carrera
             </label>
             <input
@@ -350,7 +350,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
             />
           </div>
           <div>
-            <label htmlFor="profile-semester" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-semester" className="block text-xs font-semibold text-ink-muted mb-2">
               Semestre
             </label>
             <select
@@ -368,7 +368,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="profile-email" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-email" className="block text-xs font-semibold text-ink-muted mb-2">
               Correo universitario
             </label>
             <input id="profile-email" type="email" value={profile.email} disabled className={inputClass} />
@@ -379,7 +379,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
           <button
             type="submit"
             disabled={savingProfile}
-            className="px-7 py-3 rounded-xl bg-[#00FFEF] text-black text-xs font-bold hover:brightness-105 transition cursor-pointer disabled:opacity-60"
+            className="px-7 py-3 rounded-xl bg-accent text-black text-xs font-bold hover:brightness-105 transition cursor-pointer disabled:opacity-60"
           >
             {savingProfile ? 'Guardando…' : 'Guardar cambios'}
           </button>
@@ -391,7 +391,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
         <h2 className="text-lg font-bold text-white">Credenciales de acceso</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="profile-current-password" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-current-password" className="block text-xs font-semibold text-ink-muted mb-2">
               Contraseña actual
             </label>
             <input
@@ -404,7 +404,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
             />
           </div>
           <div>
-            <label htmlFor="profile-new-password" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="profile-new-password" className="block text-xs font-semibold text-ink-muted mb-2">
               Nueva contraseña
             </label>
             <input
@@ -422,7 +422,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
           <button
             type="submit"
             disabled={savingPassword}
-            className="px-7 py-3 rounded-xl bg-[#0A1E1D] border border-[#00FFEF] text-[#00FFEF] text-xs font-bold hover:bg-[#002A28] transition cursor-pointer disabled:opacity-60"
+            className="px-7 py-3 rounded-xl bg-accent-soft border border-accent text-accent text-xs font-bold hover:bg-accent-soft transition cursor-pointer disabled:opacity-60"
           >
             {savingPassword ? 'Actualizando…' : 'Actualizar contraseña'}
           </button>
@@ -435,11 +435,11 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
           Privacidad y mis datos
         </h2>
 
-        <div className="bg-[#111111] border border-[#222222] rounded-2xl divide-y divide-[#1E1E1E]">
+        <div className="bg-surface border border-line rounded-2xl divide-y divide-line">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-4 py-3 sm:px-6 sm:py-4">
             <div>
               <p className="text-sm font-semibold text-white">Aparecer en los rankings públicos</p>
-              <p className="text-xs text-[#8A8A8A] mt-0.5">Si lo desactivas, tu nombre no se muestra en tablas de posiciones.</p>
+              <p className="text-xs text-ink-subtle mt-0.5">Si lo desactivas, tu nombre no se muestra en tablas de posiciones.</p>
             </div>
             <Toggle
               label="Aparecer en los rankings públicos"
@@ -451,7 +451,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-4 py-3 sm:px-6 sm:py-4">
             <div>
               <p className="text-sm font-semibold text-white">Estadísticas anónimas</p>
-              <p className="text-xs text-[#8A8A8A] mt-0.5">Usar mis datos, sin identificarme, para mejorar la plataforma.</p>
+              <p className="text-xs text-ink-subtle mt-0.5">Usar mis datos, sin identificarme, para mejorar la plataforma.</p>
             </div>
             <Toggle
               label="Estadísticas anónimas"
@@ -463,13 +463,13 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-4 py-3 sm:px-6 sm:py-4">
             <div>
               <p className="text-sm font-semibold text-white">Descargar mis datos</p>
-              <p className="text-xs text-[#8A8A8A] mt-0.5">Un archivo con todo lo que LexCode guarda de ti.</p>
+              <p className="text-xs text-ink-subtle mt-0.5">Un archivo con todo lo que LexCode guarda de ti.</p>
             </div>
             <button
               type="button"
               disabled={privacyBusy}
               onClick={() => void handleExport()}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#00FFEF] text-xs font-bold text-[#00FFEF] hover:bg-[#0A1E1D] cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-accent text-xs font-bold text-accent hover:bg-accent-soft cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
               Descargar
@@ -479,13 +479,13 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div>
                 <p className="text-sm font-semibold text-white">Eliminar mi cuenta</p>
-                <p className="text-xs text-[#8A8A8A] mt-0.5">Tendrás 30 días para recuperarla; después se borra con todos tus datos.</p>
+                <p className="text-xs text-ink-subtle mt-0.5">Tendrás 30 días para recuperarla; después se borra con todos tus datos.</p>
               </div>
               {!confirmDelete && (
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#FF3366] text-xs font-bold text-[#FF3366] hover:bg-[#1A080C] cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-danger text-xs font-bold text-danger hover:bg-danger/10 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Eliminar
@@ -493,12 +493,12 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
               )}
             </div>
             {confirmDelete && (
-              <div className="flex flex-wrap items-center justify-end gap-3 bg-[#1A080C] border border-[#FF3366] rounded-xl px-4 py-3">
-                <p className="text-xs text-[#FFB3C4] mr-auto">¿Seguro que quieres eliminar tu cuenta?</p>
+              <div className="flex flex-wrap items-center justify-end gap-3 bg-danger/10 border border-danger rounded-xl px-4 py-3">
+                <p className="text-xs text-danger mr-auto">¿Seguro que quieres eliminar tu cuenta?</p>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-bold text-[#A3A3A3] hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-bold text-ink-muted hover:text-white cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -506,7 +506,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
                   type="button"
                   disabled={privacyBusy}
                   onClick={() => void handleDeleteAccount()}
-                  className="px-4 py-2 rounded-lg bg-[#FF3366] text-xs font-bold text-black cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-danger text-xs font-bold text-black cursor-pointer disabled:opacity-50"
                 >
                   Sí, eliminar
                 </button>

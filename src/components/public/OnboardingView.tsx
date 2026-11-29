@@ -37,7 +37,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white relative overflow-hidden flex flex-col justify-between">
+    <div className="min-h-screen bg-canvas text-white relative overflow-hidden flex flex-col justify-between">
       <div
         className="pointer-events-none absolute left-0 bottom-0 w-[260px] h-[340px] lexcode-dot-pattern opacity-80"
         aria-hidden="true"
@@ -56,20 +56,20 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
             Te damos la bienvenida a LexCode
           </h1>
-          <p className="text-sm sm:text-base text-[#A3A3A3] mt-3 max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-muted mt-3 max-w-md leading-relaxed">
             Selecciona tu modulo inicial y
             <br />
             comencemos a aprender juntos
           </p>
 
           <div className="my-7">
-            <LexisMascot expression="wave" className="w-40 h-48" />
+            <LexisMascot expression="wave" animated="loop" className="w-40 h-48" />
           </div>
 
           <button
             type="button"
             onClick={() => setStep('select')}
-            className="bg-[#00FFEF] text-black font-bold text-sm px-5 sm:px-8 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
+            className="bg-accent text-black font-bold text-sm px-5 sm:px-8 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
           >
             Continuar
           </button>
@@ -82,7 +82,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Selecciona tu Módulo Inicial
               </h1>
-              <p className="text-xs sm:text-sm text-[#A3A3A3] mt-2">
+              <p className="text-xs sm:text-sm text-ink-muted mt-2">
                 Elige el área de especialidad por la que deseas comenzar tu auditoría.
               </p>
             </div>
@@ -101,15 +101,15 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
                   onClick={() => setSelectedId(mod.id)}
                   className={`rounded-2xl p-4 sm:p-7 text-center flex flex-col items-center justify-center min-h-[132px] sm:min-h-[200px] transition cursor-pointer ${
                     isSelected
-                      ? 'bg-[#002A28]/50 border-2 border-[#00FFEF]'
-                      : 'bg-[#111111] border border-[#222222] hover:border-[#444444]'
+                      ? 'bg-accent-soft/50 border-2 border-accent'
+                      : 'bg-surface border border-line hover:border-line-strong'
                   }`}
                 >
                   <div
                     className={`w-16 h-16 rounded-full border-2 flex items-center justify-center mb-4 ${
                       isSelected
-                        ? 'border-[#00FFEF] text-[#00FFEF]'
-                        : 'border-[#444444] text-[#A3A3A3]'
+                        ? 'border-accent text-accent'
+                        : 'border-line-strong text-ink-muted'
                     }`}
                   >
                     {mod.id === 'etica' && (
@@ -127,12 +127,12 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
                   </div>
 
                   <div className="text-base font-bold text-white">{mod.title}</div>
-                  <p className="text-xs text-[#A3A3A3] mt-2 max-w-[190px] leading-relaxed">
+                  <p className="text-xs text-ink-muted mt-2 max-w-[190px] leading-relaxed">
                     {mod.subtitle}
                   </p>
 
                   {mod.recommended && (
-                    <span className="mt-4 inline-block bg-[#00FFEF] text-black text-xs font-bold px-3 py-1 rounded-full">
+                    <span className="mt-4 inline-block bg-accent text-black text-xs font-bold px-3 py-1 rounded-full">
                       Recomendado
                     </span>
                   )}
@@ -144,7 +144,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <button
             type="button"
             onClick={() => onFinishOnboarding(selectedId)}
-            className="mt-5 sm:mt-8 bg-[#00FFEF] text-black font-bold text-sm px-5 sm:px-8 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
+            className="mt-5 sm:mt-8 bg-accent text-black font-bold text-sm px-5 sm:px-8 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
           >
             Confirmar mi selección
           </button>

@@ -58,22 +58,22 @@ export const PageHeader: React.FC<{ title: string; subtitle?: string; actions?: 
   <div className="flex flex-wrap items-end justify-between gap-4">
     <div>
       <h1 className="text-3xl font-bold tracking-tight text-white">{title}</h1>
-      {subtitle && <p className="text-sm text-[#A3A3A3] mt-1.5">{subtitle}</p>}
+      {subtitle && <p className="text-sm text-ink-muted mt-1.5">{subtitle}</p>}
     </div>
     {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
   </div>
 );
 
 export const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`bg-[#111111] border border-[#222222] rounded-2xl ${className}`}>{children}</div>
+  <div className={`bg-surface border border-line rounded-2xl ${className}`}>{children}</div>
 );
 
 type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger';
 const BUTTON_STYLES: Record<ButtonVariant, string> = {
-  primary: 'bg-[#00FFEF] text-black hover:brightness-105',
-  outline: 'bg-[#0A1E1D] border border-[#00FFEF] text-[#00FFEF] hover:bg-[#002A28]',
-  ghost: 'border border-[#2A2A2A] text-[#A3A3A3] hover:text-white hover:border-[#3A3A3A]',
-  danger: 'bg-[#1A080C] border border-[#FF3366] text-[#FF3366] hover:bg-[#2A0A14]',
+  primary: 'bg-accent text-black hover:brightness-105',
+  outline: 'bg-accent-soft border border-accent text-accent hover:bg-accent-soft',
+  ghost: 'border border-line text-ink-muted hover:text-white hover:border-line-strong',
+  danger: 'bg-danger/10 border border-danger text-danger hover:bg-danger/20',
 };
 
 export const Button: React.FC<
@@ -88,7 +88,7 @@ export const Button: React.FC<
 
 /** Estilo de campo sin ancho (para filtros en línea: agrega w-44, max-w-sm, etc.). */
 export const inputBase =
-  'h-10 px-3.5 rounded-lg bg-[#0B0B0B] border border-[#242424] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF] [color-scheme:dark]';
+  'h-10 px-3.5 rounded-lg bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent [color-scheme:dark]';
 
 export const inputClass = `w-full ${inputBase}`;
 
@@ -99,19 +99,19 @@ export const Field: React.FC<{ label: string; htmlFor: string; children: React.R
   hint,
 }) => (
   <div>
-    <label htmlFor={htmlFor} className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
+    <label htmlFor={htmlFor} className="block text-xs font-semibold text-ink-muted mb-1.5">
       {label}
     </label>
     {children}
-    {hint && <p className="text-xs text-[#8A8A8A] mt-1">{hint}</p>}
+    {hint && <p className="text-xs text-ink-subtle mt-1">{hint}</p>}
   </div>
 );
 
 const BADGE_TONES = {
-  cyan: 'bg-[#0A1E1D] text-[#00FFEF] border-[#00FFEF]/40',
-  pink: 'bg-[#1A080C] text-[#FF3366] border-[#FF3366]/40',
-  amber: 'bg-[#1F1606] text-[#FFB020] border-[#FFB020]/40',
-  gray: 'bg-[#161616] text-[#A3A3A3] border-[#2A2A2A]',
+  cyan: 'bg-accent-soft text-accent border-accent/40',
+  pink: 'bg-danger/10 text-danger border-danger/40',
+  amber: 'bg-warning/10 text-warning border-warning/40',
+  gray: 'bg-surface text-ink-muted border-line',
 };
 export type BadgeTone = keyof typeof BADGE_TONES;
 
@@ -123,14 +123,14 @@ export const Badge: React.FC<{ tone?: BadgeTone; children: React.ReactNode }> = 
 
 export const Loading: React.FC = () => (
   <div className="py-16 flex justify-center" role="status">
-    <div className="w-7 h-7 rounded-full border-2 border-[#242424] border-t-[#00FFEF] animate-spin" aria-hidden="true" />
+    <div className="w-7 h-7 rounded-full border-2 border-line border-t-accent animate-spin" aria-hidden="true" />
     <span className="sr-only">Cargando…</span>
   </div>
 );
 
 export const ErrorState: React.FC<{ message: string; onRetry?: () => void }> = ({ message, onRetry }) => (
   <Card className="p-5 sm:p-8 text-center space-y-3">
-    <p role="alert" className="text-sm text-[#FF3366]">
+    <p role="alert" className="text-sm text-danger">
       {message}
     </p>
     {onRetry && (
@@ -144,15 +144,15 @@ export const ErrorState: React.FC<{ message: string; onRetry?: () => void }> = (
 );
 
 export const EmptyState: React.FC<{ message: string }> = ({ message }) => (
-  <Card className="p-10 text-center text-sm text-[#8A8A8A]">{message}</Card>
+  <Card className="p-10 text-center text-sm text-ink-subtle">{message}</Card>
 );
 
 export const Notice: React.FC<{ kind: 'ok' | 'error'; text: string }> = ({ kind, text }) => (
   <p
     role={kind === 'error' ? 'alert' : 'status'}
-    className={`text-xs font-semibold ${kind === 'ok' ? 'text-[#00FFEF]' : 'text-[#FF3366]'}`}
+    className={`lx-notice text-sm font-semibold ${kind === 'ok' ? 'text-success' : 'text-danger'}`}
   >
-    {kind === 'ok' ? '✓ ' : ''}
+    {kind === 'ok' ? '✔ ' : '✖ '}
     {text}
   </p>
 );
@@ -164,9 +164,9 @@ export const Pagination: React.FC<{ page: number; pageSize: number; total: numbe
   onPage,
 }) => {
   const pages = Math.max(1, Math.ceil(total / pageSize));
-  if (pages <= 1) return <p className="text-xs text-[#8A8A8A]">{total} en total</p>;
+  if (pages <= 1) return <p className="text-xs text-ink-subtle">{total} en total</p>;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs text-[#A3A3A3]">
+    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs text-ink-muted">
       <span>
         {total} en total · página {page} de {pages}
       </span>

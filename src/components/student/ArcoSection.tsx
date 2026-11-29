@@ -54,7 +54,7 @@ export const ArcoSection: React.FC = () => {
           <h2 id="arco-title" className="text-lg font-bold text-white">
             Mis derechos ARCO
           </h2>
-          <p className="text-xs text-[#8A8A8A] mt-1">
+          <p className="text-xs text-ink-subtle mt-1">
             Acceso, Rectificación, Cancelación y Oposición sobre tus datos personales (LFPDPPP).
           </p>
         </div>
@@ -66,22 +66,22 @@ export const ArcoSection: React.FC = () => {
       </div>
 
       {sent && (
-        <p role="status" className="text-xs font-semibold text-[#00FFEF]">
-          ✓ {sent}
+        <p role="status" className="text-xs font-semibold text-accent">
+          ✔ {sent}
         </p>
       )}
 
       {open && (
-        <form onSubmit={submit} className="bg-[#111111] border border-[#00FFEF] rounded-2xl p-4 sm:p-6 space-y-4">
+        <form onSubmit={submit} className="bg-surface border border-accent rounded-2xl p-4 sm:p-6 space-y-4">
           <div>
-            <label htmlFor="arco-right" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="arco-right" className="block text-xs font-semibold text-ink-muted mb-2">
               ¿Qué quieres hacer?
             </label>
             <select
               id="arco-right"
               value={right}
               onChange={(e) => setRight(e.target.value)}
-              className="w-full h-12 px-4 rounded-xl bg-[#0B0B0B] border border-[#242424] text-sm text-white focus:outline-none focus:border-[#00FFEF] [color-scheme:dark]"
+              className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent [color-scheme:dark]"
             >
               {Object.entries(ARCO_RIGHTS).map(([value, label]) => (
                 <option key={value} value={value}>
@@ -89,10 +89,10 @@ export const ArcoSection: React.FC = () => {
                 </option>
               ))}
             </select>
-            <p className="text-xs text-[#8A8A8A] mt-1.5">{RIGHT_HELP[right]}</p>
+            <p className="text-xs text-ink-subtle mt-1.5">{RIGHT_HELP[right]}</p>
           </div>
           <div>
-            <label htmlFor="arco-description" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
+            <label htmlFor="arco-description" className="block text-xs font-semibold text-ink-muted mb-2">
               Describe tu solicitud
             </label>
             <textarea
@@ -101,12 +101,12 @@ export const ArcoSection: React.FC = () => {
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
               maxLength={4000}
-              className="w-full px-4 py-3 rounded-xl bg-[#0B0B0B] border border-[#242424] text-sm text-white focus:outline-none focus:border-[#00FFEF]"
+              className="w-full px-4 py-3 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent"
               placeholder="Ej. Quiero que corrijan mi nombre: aparece «Hidalgo Garcia» y es «Hidalgo García»."
             />
           </div>
           {formError && (
-            <p role="alert" className="text-xs font-semibold text-[#FF3366]">
+            <p role="alert" className="text-xs font-semibold text-danger">
               {formError}
             </p>
           )}
@@ -122,11 +122,11 @@ export const ArcoSection: React.FC = () => {
       )}
 
       {loading && !data ? null : error ? (
-        <p role="alert" className="text-xs text-[#FF3366]">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       ) : data && data.length > 0 ? (
-        <div className="bg-[#111111] border border-[#222222] rounded-2xl divide-y divide-[#1E1E1E]">
+        <div className="bg-surface border border-line rounded-2xl divide-y divide-line">
           {data.map((r) => {
             const [label, tone] = ARCO_STATUS[r.status];
             return (
@@ -135,14 +135,14 @@ export const ArcoSection: React.FC = () => {
                   <span className="font-mono text-sm font-bold text-white">{r.folio}</span>
                   <Badge>{ARCO_RIGHTS[r.right] ?? r.right}</Badge>
                   <Badge tone={tone}>{label}</Badge>
-                  <span className="text-xs text-[#8A8A8A]">
+                  <span className="text-xs text-ink-subtle">
                     Enviada {formatDate(r.received_at)} · respuesta a más tardar {formatDate(r.due_date)}
                   </span>
                 </div>
-                <p className="text-xs text-[#A3A3A3] line-clamp-2">{r.description}</p>
+                <p className="text-xs text-ink-muted line-clamp-2">{r.description}</p>
                 {r.response && (
-                  <p className="text-xs text-[#D4D4D4] bg-[#0B0B0B] border border-[#1E1E1E] rounded-lg p-3">
-                    <span className="font-semibold text-[#00FFEF]">Respuesta:</span> {r.response}
+                  <p className="text-xs text-ink-soft bg-surface-sunken border border-line rounded-lg p-3">
+                    <span className="font-semibold text-accent">Respuesta:</span> {r.response}
                   </p>
                 )}
               </div>
@@ -150,7 +150,7 @@ export const ArcoSection: React.FC = () => {
           })}
         </div>
       ) : (
-        !open && <p className="text-xs text-[#8A8A8A]">No has enviado solicitudes.</p>
+        !open && <p className="text-xs text-ink-subtle">No has enviado solicitudes.</p>
       )}
     </section>
   );

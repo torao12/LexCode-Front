@@ -71,7 +71,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
     return (
       <div className="max-w-5xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs text-[#A3A3A3]">
+          <div className="text-xs text-ink-muted">
             Dilemas / {activeDilema.title}
           </div>
           <button
@@ -80,19 +80,19 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
               setActiveDilemaId(null);
               setSelectedOption(null);
             }}
-            className="text-xs text-[#A3A3A3] hover:text-white cursor-pointer"
+            className="text-xs text-ink-muted hover:text-white cursor-pointer"
           >
             ← Volver a Dilemas
           </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-          <div className="lg:col-span-7 bg-[#0B0B0B] border border-[#222222] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div className="lg:col-span-7 bg-surface-sunken border border-line rounded-2xl p-4 sm:p-6 space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#A3A3A3]">
+              <span className="text-xs font-medium text-ink-muted">
                 {activeDilema.category.replace(/ · /g, ', ')}
               </span>
-              <span className="text-xs font-semibold text-[#00FFEF]">
+              <span className="text-xs font-semibold text-accent">
                 +{maxXp} XP
               </span>
             </div>
@@ -101,12 +101,12 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
               {activeDilema.title}
             </h1>
 
-            <p className="text-sm text-[#CCCCCC] leading-relaxed">
+            <p className="text-sm text-ink-soft leading-relaxed">
               {activeDilema.description}
             </p>
 
             {activeDilema.lawQuote && (
-              <blockquote className="border-l-2 border-[#00FFEF] pl-4 font-legal italic text-base text-[#E5E5E5] leading-relaxed">
+              <blockquote className="border-l-2 border-accent pl-4 font-legal italic text-base text-ink-soft leading-relaxed">
                 {activeDilema.lawQuote}
               </blockquote>
             )}
@@ -115,17 +115,17 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
               {activeDilema.options.map((opt) => {
                 const isPicked = selectedOption?.id === opt.id;
                 let borderStyle =
-                  'border-[#242424] bg-[#111111] hover:border-[#3A3A3A]';
+                  'border-line bg-surface hover:border-line-strong';
 
                 if (selectedOption) {
                   if (isPicked && opt.isCorrect) {
-                    borderStyle = 'border-[#00FFEF] bg-[#00FFEF]/10';
+                    borderStyle = 'border-success bg-success/10';
                   } else if (isPicked && !opt.isCorrect) {
-                    borderStyle = 'border-[#FF3366] bg-[#FF3366]/10';
+                    borderStyle = 'border-danger bg-danger/10';
                   } else if (opt.isCorrect) {
-                    borderStyle = 'border-[#00FFEF]/50 bg-[#111111]';
+                    borderStyle = 'border-success/50 bg-surface';
                   } else {
-                    borderStyle = 'border-[#1C1C1C] bg-[#0D0D0D] opacity-60';
+                    borderStyle = 'border-line bg-surface-sunken opacity-60';
                   }
                 }
 
@@ -137,7 +137,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
                     onClick={() => handleSelectOption(opt)}
                     className={`w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 cursor-pointer disabled:cursor-default ${borderStyle}`}
                   >
-                    <span className="w-7 h-7 rounded-lg bg-[#1A1A1A] border border-[#2E2E2E] flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
+                    <span className="w-7 h-7 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
                       {opt.id}
                     </span>
                     <span className="text-sm text-white leading-snug">
@@ -149,7 +149,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[#0B0B0B] border border-[#222222] rounded-2xl p-4 sm:p-6 space-y-4">
+          <div className="lg:col-span-5 bg-surface-sunken border border-line rounded-2xl p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-4">
               <LexisMascot
                 expression={
@@ -162,7 +162,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
                 className="w-20 h-24 shrink-0"
               />
               <div>
-                <div className="text-xs font-semibold text-[#00FFEF]">
+                <div className="text-xs font-semibold text-accent">
                   Análisis de Lexis
                 </div>
                 <h2 className="text-base font-bold text-white mt-0.5">
@@ -175,16 +175,17 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
 
             {selectedOption ? (
               <div className="space-y-4">
-                <p className="text-sm text-[#D4D4D4] leading-relaxed">
+                <p className="text-sm text-ink-soft leading-relaxed">
                   {selectedOption.feedbackText}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#1E1E1E]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-line">
                   <span
-                    className={`text-xs font-bold ${
-                      selectedOption.isCorrect ? 'text-[#00FFEF]' : 'text-[#FF3366]'
+                    className={`text-sm font-bold ${
+                      selectedOption.isCorrect ? 'text-success' : 'text-danger'
                     }`}
                   >
+                    {selectedOption.isCorrect ? '✔ ' : '✖ '}
                     {selectedOption.xpDelta >= 0
                       ? `+${selectedOption.xpDelta} XP`
                       : `${selectedOption.xpDelta} XP`}
@@ -200,7 +201,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
                         setSelectedOption(null);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00FFEF] text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
                   >
                     {isWrongChoice ? 'Intentar de nuevo' : 'Continuar'}
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -208,7 +209,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#9E9E9E] leading-relaxed">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 Selecciona una de las opciones para analizar las consecuencias bajo privacidad de datos, derechos de autor o responsabilidad profesional.
               </p>
             )}
@@ -225,11 +226,11 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Dilemas éticos y legales
           </h1>
-          <p className="text-sm text-[#A3A3A3] mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             Resuelve casos prácticos y acumula XP
           </p>
         </div>
-        <span className="text-xs font-semibold text-[#00FFEF]">
+        <span className="text-xs font-semibold text-accent">
           {completedCount} de {dilemas.length} completados
         </span>
       </div>
@@ -245,39 +246,39 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
               key={dilema.id}
               className={`rounded-2xl border p-4 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-5 transition ${
                 isLocked
-                  ? 'bg-[#080808] border-[#1A1A1A]'
-                  : 'bg-[#0B0B0B] border-[#242424] hover:border-[#00FFEF]/50'
+                  ? 'bg-surface-sunken border-line'
+                  : 'bg-surface-sunken border-line hover:border-accent/50'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-[#A3A3A3]">
+                  <span className="text-xs font-medium text-ink-muted">
                     Caso {index + 1}: {dilema.category.replace(/ · /g, ', ')}
                   </span>
-                  <span className={`text-xs font-semibold ${isLocked ? 'text-[#8A8A8A]' : 'text-[#00FFEF]'}`}>
+                  <span className={`text-xs font-semibold ${isLocked ? 'text-ink-subtle' : 'text-accent'}`}>
                     +{maxXp} XP
                   </span>
                 </div>
 
-                <h2 className={`text-lg font-bold ${isLocked ? 'text-[#A3A3A3]' : 'text-white'}`}>{dilema.title}</h2>
-                <p className={`text-sm line-clamp-3 leading-relaxed ${isLocked ? 'text-[#8A8A8A]' : 'text-[#A3A3A3]'}`}>
+                <h2 className={`text-lg font-bold ${isLocked ? 'text-ink-muted' : 'text-white'}`}>{dilema.title}</h2>
+                <p className={`text-sm line-clamp-3 leading-relaxed ${isLocked ? 'text-ink-subtle' : 'text-ink-muted'}`}>
                   {dilema.description}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#1B1B1B]">
+              <div className="flex items-center justify-between pt-3 border-t border-line">
                 {isCompleted ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2EE59D]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success">
                     <Check className="w-4 h-4" aria-hidden="true" />
                     Completado
                   </span>
                 ) : isLocked ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3]">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
                     <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                     Completa el caso {index} para desbloquear
                   </span>
                 ) : (
-                  <span className="text-xs font-medium text-[#D4D4D4]">
+                  <span className="text-xs font-medium text-ink-soft">
                     Disponible
                   </span>
                 )}
@@ -290,7 +291,7 @@ export const DilemasView: React.FC<DilemasViewProps> = ({
                     setActiveDilemaId(dilema.id);
                   }}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    isCompleted ? 'border border-[#3A3A3A] text-white hover:border-[#00FFEF]' : 'bg-[#00FFEF] text-black hover:brightness-105'
+                    isCompleted ? 'border border-line-strong text-white hover:border-accent' : 'bg-accent text-black hover:brightness-105'
                   }`}
                 >
                   {isCompleted ? 'Repasar' : 'Resolver caso'}

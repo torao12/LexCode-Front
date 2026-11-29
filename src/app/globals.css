@@ -4,6 +4,27 @@
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-legal: var(--font-lora), ui-serif, Georgia, serif;
+
+  /* Colores del manual de identidad (capítulo 05) con nombres de uso. */
+  --color-canvas: #000000;
+  --color-surface-sunken: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-raised: #1a1a1a;
+  --color-line: #262626;
+  --color-line-strong: #4a4a4a;
+  --color-ink: #ffffff;
+  --color-ink-soft: #d4d4d4;
+  --color-ink-muted: #a3a3a3;
+  --color-ink-subtle: #8a8a8a;
+  --color-accent: #00ffef;
+  --color-accent-soft: #002a28;
+  /* Funcionales: siempre acompañados de su ícono ✔ ⚠ ✖ */
+  --color-success: #2ee59d;
+  --color-warning: #ffb020;
+  --color-danger: #ff5c7a;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -178,8 +199,31 @@
 @keyframes lx-sway-l { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes lx-sway-r { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
 
+/* 'once': la pose se interpreta dos ciclos y Lexis se queda quieta. */
+.lexis-mascot.lx-once.lx-anim :is(.lx-fig, .lx-head, .lx-eyes, .lx-arml, .lx-armr, .lx-antenna) {
+  animation-iteration-count: 2;
+}
+
+/* Al aparecer o cambiar de pose: fundido breve con desenfoque. */
+.lexis-mascot {
+  animation: lx-enter 220ms var(--ease-out);
+}
+@keyframes lx-enter {
+  from { opacity: 0; filter: blur(2px); scale: 0.97; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .lexis-mascot,
   .lexis-mascot * { animation: none !important; }
+}
+
+/* Avisos que aparecen sin mover el foco: entrada corta. */
+.lx-notice {
+  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
 }
 
 /* ── Interacción base: foco visible, respuesta al presionar y bordes legibles ── */

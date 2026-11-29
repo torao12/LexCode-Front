@@ -72,10 +72,6 @@ export const InsigniasView: React.FC<InsigniasViewProps> = ({
 
   return (
     <div className="relative max-w-6xl space-y-10">
-      <div
-        className="pointer-events-none hidden lg:block absolute -top-6 right-0 w-[340px] h-[250px] lexcode-grid-pattern opacity-80"
-        aria-hidden="true"
-      />
 
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">

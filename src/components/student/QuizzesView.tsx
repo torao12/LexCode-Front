@@ -9,6 +9,7 @@ import {
   QUIZ_QUESTIONS,
 } from '@/data/mockLexCode';
 import { LexisMascot } from '@/components/brand/LexisMascot';
+import { levelInfo } from '@/lib/types';
 import { BadgeHex } from '@/components/brand/BadgeHex';
 
 interface QuizzesViewProps {
@@ -131,17 +132,17 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                     >
                       {mod.title}
                     </h2>
-                    <div className="text-xs text-[#757575] mt-2">
+                    <div className="text-xs text-[#8A8A8A] mt-2">
                       {mod.questionsCount} Preguntas
                     </div>
-                    <div className="text-xs text-[#757575] mt-1 leading-relaxed">
+                    <div className="text-xs text-[#8A8A8A] mt-1 leading-relaxed">
                       {mod.description}
                     </div>
                   </div>
 
                   <div className="pt-6">
                     {mod.completedBadge && (
-                      <div className="text-[11px] text-[#757575] mb-1">
+                      <div className="text-xs text-[#8A8A8A] mb-1">
                         {mod.completedBadge}
                       </div>
                     )}
@@ -162,10 +163,10 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         <div className="lg:col-span-4 bg-[#0A0A0A] border-l border-[#181818] pl-0 lg:pl-8 flex flex-col items-center space-y-5">
           <div className="w-full bg-[#111111] border border-[#1E1E1E] rounded-2xl p-5">
             <div className="text-xs font-semibold text-[#A3A3A3]">
-              Progreso de Evaluaciones
+              Tu nivel
             </div>
             <div className="text-3xl font-bold text-[#00FFEF] mt-1.5">
-              Nivel {Math.max(1, Math.floor(xp / 600) + 1)}
+              Nivel {levelInfo(xp).level}
             </div>
           </div>
 
@@ -177,7 +178,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
               <BadgeHex badge={{ ...lastBadge, meta: undefined }} size="sm" />
               <div>
                 <div className="text-sm font-bold text-white">Maestro Etico</div>
-                <div className="text-xs text-[#757575]">Obtenido ayer</div>
+                <div className="text-xs text-[#8A8A8A]">Obtenido ayer</div>
               </div>
             </div>
           </div>
@@ -259,7 +260,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
               {sessionXp >= 0 ? `+ ${sessionXp}` : sessionXp} XP
             </div>
             <div className="text-xs text-[#A3A3A3] pt-1">
-              Nivel {Math.max(1, Math.floor(xp / 600) + 1)} alcanzado
+              Nivel {levelInfo(xp).level} alcanzado
             </div>
           </div>
 
@@ -301,7 +302,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         </div>
 
         <div className="pt-2 space-y-3">
-          <p className="text-[11px] font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
+          <p className="text-xs font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
             {currentQuestion.moduleTag}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight max-w-lg">

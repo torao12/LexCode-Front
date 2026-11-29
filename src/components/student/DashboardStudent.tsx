@@ -1,10 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Flame,
   ArrowRight,
-  ArrowUpRight,
   Shield,
   Landmark,
   Lock,
@@ -16,11 +15,12 @@ import { LexisMascot } from '@/components/brand/LexisMascot';
 import { BadgeHex } from '@/components/brand/BadgeHex';
 import { BADGES_LIST, INITIAL_DILEMAS } from '@/data/mockLexCode';
 import { StudentRoute } from '@/types/lexcode';
+import { levelInfo, type FullProfile } from '@/lib/types';
+import { api } from '@/lib/api';
 
 interface DashboardStudentProps {
   userName: string;
   xp: number;
-  streakDays: number;
   completedDilemaIds?: string[];
   completedActivities?: string[];
   onNavigate: (route: StudentRoute) => void;
@@ -29,79 +29,97 @@ interface DashboardStudentProps {
 export const DashboardStudent: React.FC<DashboardStudentProps> = ({
   userName,
   xp,
-  streakDays,
   completedDilemaIds = [],
   completedActivities = [],
   onNavigate,
 }) => {
-  const firstName = userName.split(' ')[0] || 'Ian';
-  const stepXp = 600;
-  const currentLevelBase = Math.max(0, Math.floor(xp / stepXp) * stepXp);
-  const nextLevelXp = currentLevelBase + stepXp;
-  const progressPct = Math.min(
-    100,
-    Math.max(4, Math.round(((xp - currentLevelBase) / stepXp) * 100))
-  );
-  const xpRemaining = Math.max(0, nextLevelXp - xp);
-  const completedMissions = 12 + completedDilemaIds.length + completedActivities.length;
-  const totalMissions = 24;
-  const missionsPct = Math.min(100, Math.round((completedMissions / totalMissions) * 100));
+  const firstName = userName.split(' ')[0] || '';
+  const lvl = levelInfo(xp);
+  const [streakDays, setStreakDays] = useState<number | null>(null);
+
+  useEffect(() => {
+    api<FullProfile>('/profile')
+      .then((p) => setStreakDays(p.current_streak ?? 0))
+      .catch(() => setStreakDays(null));
+  }, []);
+  const activityGroups = ['memorama', 'cloze', 'quiz'];
+  const activitiesDone = activityGroups.filter((g) =>
+    g === 'quiz' ? completedActivities.some((id) => id.startsWith('quiz-')) : completedActivities.includes(g),
+  ).length;
+  const completedMissions = completedDilemaIds.length + activitiesDone;
+  const totalMissions = INITIAL_DILEMAS.length + activityGroups.length;
+  const missionsPct = Math.round((completedMissions / totalMissions) * 100);
 
   const earnedPreview = BADGES_LIST.filter((b) => b.earned).slice(0, 2);
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 max-w-7xl items-start">
       <div className="xl:col-span-8 space-y-6">
-        <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
+        <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
+          <div className="flex items-center gap-4 min-w-0">
             <div className="w-16 h-16 rounded-full bg-[#0A1E1D] border-2 border-[#00FFEF] flex items-center justify-center shrink-0">
-              <LexisMascot expression="happy" className="w-12 h-14" />
+              <LexisMascot expression="happy" animated={false} className="w-12 h-14" />
             </div>
 
-            <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-white">
-                ¡Hola de nuevo, {firstName}!
-              </h1>
-              <p className="text-xs text-[#A3A3A3] mt-0.5">
-                Nivel {Math.max(1, Math.floor(xp / 600) + 1)} · Guardián de datos
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl sm:text-2xl font-bold text-white">¡Hola de nuevo, {firstName}!</h1>
+              <p className="text-sm text-[#A3A3A3] mt-0.5">
+                Nivel {lvl.level}: {lvl.title}
               </p>
 
-              <div className="mt-3 flex items-center gap-3">
-                <div className="w-44 sm:w-56 h-2 rounded-full bg-[#242424] overflow-hidden">
-                  <div
-                    className="h-full bg-[#00FFEF] rounded-full transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div
+                  className="w-full max-w-56 h-2 rounded-full bg-[#242424] overflow-hidden"
+                  role="progressbar"
+                  aria-label={`Avance al nivel ${lvl.level + 1}`}
+                  aria-valuenow={lvl.pct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div className="h-full bg-[#00FFEF] rounded-full" style={{ width: `${Math.max(2, lvl.pct)}%` }} />
                 </div>
-                <span className="text-xs font-bold text-[#00FFEF] whitespace-nowrap">
-                  {xp} / {nextLevelXp} XP
+                <span className="text-xs font-semibold text-[#00FFEF] whitespace-nowrap">
+                  {lvl.next === null
+                    ? `${xp.toLocaleString('es-MX')} XP · nivel máximo`
+                    : `${lvl.remaining.toLocaleString('es-MX')} XP para el nivel ${lvl.level + 1}`}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#0B0B0B] border border-[#222222] rounded-xl px-4 py-2.5 flex items-center gap-2.5 self-end sm:self-center">
-            <Flame className="w-5 h-5 text-[#FF3366] fill-[#FF3366]" />
+          {streakDays !== null && (
+          <div className="bg-[#0B0B0B] border border-[#222222] rounded-xl px-4 py-2.5 flex items-center gap-2.5 self-start sm:self-center">
+            <Flame className="w-5 h-5 text-[#FFB020]" aria-hidden="true" />
             <div>
-              <div className="text-xs font-bold text-white">{streakDays} días</div>
-              <div className="text-[11px] text-[#757575]">de racha activa</div>
+              {streakDays > 0 ? (
+                <>
+                  <div className="text-sm font-bold text-white">
+                    {streakDays} {streakDays === 1 ? 'día' : 'días'}
+                  </div>
+                  <div className="text-xs text-[#8A8A8A]">de racha</div>
+                </>
+              ) : (
+                <>
+                  <div className="text-sm font-bold text-white">Sin racha</div>
+                  <div className="text-xs text-[#8A8A8A]">Resuelve algo hoy</div>
+                </>
+              )}
             </div>
           </div>
+          )}
         </div>
 
         <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 space-y-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <span className="text-[11px] font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
-                MÓDULO ACTUAL
-              </span>
+              <p className="text-sm text-[#A3A3A3]">Tu módulo actual</p>
               <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
                 Ética Profesional y Protección de Datos
               </h2>
             </div>
 
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#002A28] text-[#00FFEF] shrink-0">
-              En progreso
+              {completedMissions === totalMissions ? 'Completado' : completedMissions > 0 ? 'En progreso' : 'Por empezar'}
             </span>
           </div>
 
@@ -112,13 +130,13 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[#A3A3A3]">
-                {completedMissions} de {totalMissions} misiones completadas
+                {completedMissions} de {totalMissions} misiones completadas (4 dilemas y 3 actividades)
               </span>
               <span className="font-bold text-[#00FFEF]">{missionsPct}%</span>
             </div>
             <div className="w-full h-2 rounded-full bg-[#242424] overflow-hidden">
               <div
-                className="h-full bg-[#00FFEF] rounded-full transition-all duration-300"
+                className="h-full bg-[#00FFEF] rounded-full"
                 style={{ width: `${missionsPct}%` }}
               />
             </div>
@@ -139,12 +157,7 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-5">
             <div className="space-y-2">
-              <span className="text-[11px] font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
-                PRÁCTICA RÁPIDA
-              </span>
-              <h3 className="text-lg font-bold text-white">
-                Evaluaciones y Juegos
-              </h3>
+              <h3 className="text-lg font-bold text-white">Actividades</h3>
               <p className="text-xs text-[#A3A3A3] leading-relaxed">
                 Pon a prueba tus conocimientos con memorama, completar frases y quizzes contra reloj.
               </p>
@@ -155,20 +168,15 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
               onClick={() => onNavigate('actividades')}
               className="w-full h-11 rounded-xl bg-[#181818] border border-[#282828] text-xs font-bold text-white hover:border-[#00FFEF] hover:text-[#00FFEF] transition cursor-pointer"
             >
-              Ir a Quizzes y Juegos
+              Ir a actividades
             </button>
           </div>
 
           <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-5">
             <div className="space-y-2">
-              <span className="text-[11px] font-bold tracking-[0.08em] text-[#00FFEF] uppercase">
-                CONSULTA NORMATIVA
-              </span>
-              <h3 className="text-lg font-bold text-white">
-                Glosario y Asistente Lexis
-              </h3>
+              <h3 className="text-lg font-bold text-white">Glosario y Lexis</h3>
               <p className="text-xs text-[#A3A3A3] leading-relaxed">
-                Busca conceptos legales o resuelve dudas de ética y ciberseguridad con el bot.
+                Busca conceptos legales o pregúntale a Lexis tus dudas de ética y ciberseguridad.
               </p>
             </div>
 
@@ -185,7 +193,7 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
                 onClick={() => onNavigate('chatbot')}
                 className="h-11 rounded-xl bg-[#181818] border border-[#282828] text-xs font-bold text-[#00FFEF] hover:bg-[#002A28]/50 transition cursor-pointer"
               >
-                Asistente
+                Preguntar a Lexis
               </button>
             </div>
           </div>
@@ -195,14 +203,13 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
       <div className="xl:col-span-4 space-y-6">
         <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-white">Insignias Recientes</h2>
+            <h2 className="text-base font-bold text-white">Insignias recientes</h2>
             <button
               type="button"
               onClick={() => onNavigate('insignias')}
-              className="text-xs font-semibold text-[#00FFEF] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#00FFEF] hover:underline inline-flex items-center gap-1 cursor-pointer px-2 py-2 -mr-2"
             >
               <span>Ver todas</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
@@ -217,14 +224,11 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
             ))}
           </div>
 
-          <p className="text-xs text-[#757575] pt-1">
-            Te faltan <span className="text-[#00FFEF] font-bold">{xpRemaining} XP</span> para el siguiente hito de nivel.
-          </p>
         </div>
 
         <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-white">Ruta de Dilemas</h2>
+            <h2 className="text-base font-bold text-white">Ruta de dilemas</h2>
             <span className="text-xs font-bold text-[#00FFEF]">
               {completedDilemaIds.length} / {INITIAL_DILEMAS.length}
             </span>
@@ -261,11 +265,15 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <Icon className="w-4 h-4 text-[#00FFEF] shrink-0" />
+                    <Icon className="w-4 h-4 text-[#00FFEF] shrink-0" aria-hidden="true" />
                     <span className="text-xs font-semibold truncate">{d.title}</span>
                   </div>
-                  <span className="text-[11px] font-bold text-[#00FFEF] shrink-0">
-                    {isDone ? 'Hecho' : isUnlocked ? 'Listo' : 'Bloqueado'}
+                  <span
+                    className={`text-xs font-semibold shrink-0 inline-flex items-center gap-1 ${
+                      isDone ? 'text-[#2EE59D]' : isUnlocked ? 'text-[#00FFEF]' : 'text-[#8A8A8A]'
+                    }`}
+                  >
+                    {isDone ? '✔ Completado' : isUnlocked ? 'Disponible' : (<><Lock className="w-3 h-3" aria-hidden="true" /> Bloqueado</>)}
                   </span>
                 </button>
               );

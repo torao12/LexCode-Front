@@ -4,18 +4,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Download, Trash2 } from 'lucide-react';
 import { api, ApiError, downloadFile, errorMessage } from '@/lib/api';
 import { useSession } from '@/lib/session';
-import { LEVEL_TITLES, type ConsentState, type FullProfile } from '@/lib/types';
+import { levelInfo, type ConsentState, type FullProfile } from '@/lib/types';
 import { ArcoSection } from './ArcoSection';
 
 interface PerfilViewProps {
   xp?: number;
-  onLogout: () => void;
+  onLogout?: () => void;
 }
 
 type Notice = { kind: 'ok' | 'error'; text: string } | null;
 
 const inputClass =
-  'w-full h-12 px-4 rounded-xl bg-[#0B0B0B] border border-[#242424] text-sm text-white focus:outline-none focus:border-[#00FFEF] disabled:text-[#757575]';
+  'w-full h-12 px-4 rounded-xl bg-[#0B0B0B] border border-[#242424] text-sm text-white focus:outline-none focus:border-[#00FFEF] disabled:text-[#8A8A8A]';
 
 const Message: React.FC<{ notice: Notice }> = ({ notice }) =>
   notice ? (
@@ -51,7 +51,7 @@ const Toggle: React.FC<{ checked: boolean; disabled?: boolean; onChange: (v: boo
   </button>
 );
 
-export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
+export const PerfilView: React.FC<PerfilViewProps> = ({ xp }) => {
   const { patchProfile, reloadProfile } = useSession();
   const [profile, setProfile] = useState<FullProfile | null>(null);
   const [loadError, setLoadError] = useState('');
@@ -125,7 +125,8 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
       .map((part) => part[0]?.toUpperCase())
       .join('') || 'LX';
 
-  const levelText = `Nivel ${profile.level}: ${LEVEL_TITLES[profile.level] ?? ''}`;
+  const lvl = levelInfo(Math.max(xp ?? 0, profile.xp_total));
+  const levelText = `Nivel ${lvl.level}: ${lvl.title}`;
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -256,10 +257,6 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
   return (
     <div className="relative max-w-5xl space-y-9">
       {/* Cuadrícula superior derecha como en Perfil.png */}
-      <div
-        className="pointer-events-none hidden lg:block absolute -top-6 -right-8 w-[340px] h-[340px] lexcode-grid-pattern opacity-80"
-        aria-hidden="true"
-      />
 
       <div className="relative z-10">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Configuración de la cuenta</h1>
@@ -307,7 +304,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
               onClick={() => fileRef.current?.click()}
               className="px-5 py-2.5 rounded-lg bg-[#0A1E1D] border border-[#00FFEF] text-xs font-bold text-[#00FFEF] hover:bg-[#002A28] transition cursor-pointer disabled:opacity-50"
             >
-              {uploading ? 'Subiendo…' : 'Editar Foto'}
+              {uploading ? 'Subiendo…' : 'Cambiar foto'}
             </button>
             <input
               ref={fileRef}
@@ -331,14 +328,14 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
               Nombre completo
             </label>
             <input id="profile-name" value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputClass} />
-            {fieldErrors.fullName && <p className="text-[11px] text-[#FF3366] mt-1.5">{fieldErrors.fullName}</p>}
+            {fieldErrors.fullName && <p className="text-xs text-[#FF3366] mt-1.5">{fieldErrors.fullName}</p>}
           </div>
           <div>
             <label htmlFor="profile-username" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
               Nombre de usuario
             </label>
             <input id="profile-username" value={username} onChange={(e) => setUsername(e.target.value)} className={inputClass} />
-            {fieldErrors.username && <p className="text-[11px] text-[#FF3366] mt-1.5">{fieldErrors.username}</p>}
+            {fieldErrors.username && <p className="text-xs text-[#FF3366] mt-1.5">{fieldErrors.username}</p>}
           </div>
           <div>
             <label htmlFor="profile-major" className="block text-xs font-semibold text-[#A3A3A3] mb-2">
@@ -442,7 +439,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-4 py-3 sm:px-6 sm:py-4">
             <div>
               <p className="text-sm font-semibold text-white">Aparecer en los rankings públicos</p>
-              <p className="text-xs text-[#757575] mt-0.5">Si lo desactivas, tu nombre no se muestra en tablas de posiciones.</p>
+              <p className="text-xs text-[#8A8A8A] mt-0.5">Si lo desactivas, tu nombre no se muestra en tablas de posiciones.</p>
             </div>
             <Toggle
               label="Aparecer en los rankings públicos"
@@ -454,7 +451,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-4 py-3 sm:px-6 sm:py-4">
             <div>
               <p className="text-sm font-semibold text-white">Estadísticas anónimas</p>
-              <p className="text-xs text-[#757575] mt-0.5">Usar mis datos, sin identificarme, para mejorar la plataforma.</p>
+              <p className="text-xs text-[#8A8A8A] mt-0.5">Usar mis datos, sin identificarme, para mejorar la plataforma.</p>
             </div>
             <Toggle
               label="Estadísticas anónimas"
@@ -466,7 +463,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-4 py-3 sm:px-6 sm:py-4">
             <div>
               <p className="text-sm font-semibold text-white">Descargar mis datos</p>
-              <p className="text-xs text-[#757575] mt-0.5">Un archivo con todo lo que LexCode guarda de ti.</p>
+              <p className="text-xs text-[#8A8A8A] mt-0.5">Un archivo con todo lo que LexCode guarda de ti.</p>
             </div>
             <button
               type="button"
@@ -482,7 +479,7 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div>
                 <p className="text-sm font-semibold text-white">Eliminar mi cuenta</p>
-                <p className="text-xs text-[#757575] mt-0.5">Tendrás 30 días para recuperarla; después se borra con todos tus datos.</p>
+                <p className="text-xs text-[#8A8A8A] mt-0.5">Tendrás 30 días para recuperarla; después se borra con todos tus datos.</p>
               </div>
               {!confirmDelete && (
                 <button
@@ -522,15 +519,6 @@ export const PerfilView: React.FC<PerfilViewProps> = ({ xp, onLogout }) => {
 
       <ArcoSection />
 
-      <div className="relative z-10 pt-2">
-        <button
-          type="button"
-          onClick={onLogout}
-          className="px-7 py-3 rounded-xl bg-[#1A080C] border border-[#FF3366] text-xs font-bold text-[#FF3366] hover:bg-[#2A0A14] transition cursor-pointer"
-        >
-          Cerrar sesión
-        </button>
-      </div>
     </div>
   );
 };

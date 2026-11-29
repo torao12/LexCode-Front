@@ -164,7 +164,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           </p>
 
           <div className="mt-6 lg:ml-10">
-            <LexisMascot expression="wave" className="w-44 h-52" priority />
+            <LexisMascot expression="wave" className="w-44 h-52" />
           </div>
         </div>
 

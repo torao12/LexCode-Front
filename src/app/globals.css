@@ -95,3 +95,76 @@
     animation: none;
   }
 }
+
+/* ── Lexis (LexisMascot): piezas articuladas por expresión ──────────────── */
+.lexis-mascot :is(.lx-fig, .lx-head, .lx-arml, .lx-armr) {
+  transform-box: view-box;
+}
+.lexis-mascot :is(.lx-eyes, .lx-antenna) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lexis-mascot .lx-fig { transform-origin: 300px 640px; }
+.lexis-mascot .lx-head { transform-origin: 300px 325px; }
+.lexis-mascot .lx-arml { transform-origin: 180px 345px; }
+.lexis-mascot .lx-armr { transform-origin: 420px 345px; }
+
+/* Base: flota, parpadea y le brilla la antena. */
+.lx-anim .lx-fig { animation: lx-float 4s ease-in-out infinite; }
+.lx-anim .lx-eyes { animation: lx-blink 4.5s ease-in-out infinite; }
+.lx-anim .lx-antenna { animation: lx-antenna 2s ease-in-out infinite; }
+
+/* Por expresión. */
+.lx-pose-wave .lx-armr { animation: lx-wave 2.4s ease-in-out infinite; }
+.lx-pose-wave .lx-head { animation: lx-tilt 4.8s ease-in-out infinite; }
+
+.lx-pose-celebrate .lx-fig { animation: lx-bounce 1.2s ease-in-out infinite; }
+.lx-pose-celebrate .lx-arml { animation: lx-cheer-l 0.6s ease-in-out infinite alternate; }
+.lx-pose-celebrate .lx-armr { animation: lx-cheer-r 0.6s ease-in-out infinite alternate; }
+
+.lx-pose-thinking .lx-head { animation: lx-ponder 5s ease-in-out infinite; }
+.lx-pose-thinking .lx-armr { animation: lx-tap 2.5s ease-in-out infinite; }
+
+.lx-pose-angry .lx-armr { animation: lx-wag 1.1s ease-in-out infinite; }
+
+.lx-pose-sad .lx-fig { animation: lx-sink 5s ease-in-out infinite; }
+.lx-pose-sad .lx-head { animation: lx-droop 5s ease-in-out infinite; }
+
+.lx-pose-explaining .lx-armr { animation: lx-explain 2.2s ease-in-out infinite; }
+.lx-pose-explaining .lx-head { animation: lx-tilt 4.8s ease-in-out infinite; }
+
+.lx-pose-focused .lx-head { animation: lx-focus 6s ease-in-out infinite; }
+
+.lx-pose-surprised .lx-fig { animation: lx-hop 2.4s ease-out infinite; }
+
+.lx-pose-doubtful .lx-head { animation: lx-doubt 4s ease-in-out infinite; }
+
+:is(.lx-pose-happy, .lx-pose-neutral) .lx-arml { animation: lx-sway-l 3s ease-in-out infinite alternate; }
+:is(.lx-pose-happy, .lx-pose-neutral) .lx-armr { animation: lx-sway-r 3s ease-in-out infinite alternate; }
+
+:is(.lx-pose-graduate, .lx-pose-book_bulb, .lx-pose-trophy) .lx-fig { animation: lx-bounce-soft 3s ease-in-out infinite; }
+
+@keyframes lx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes lx-blink { 0%, 90%, 96%, 100% { transform: none; } 93% { transform: scaleY(0.1); } }
+@keyframes lx-antenna { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.25); } }
+@keyframes lx-wave { 0%, 60%, 100% { transform: none; } 15%, 45% { transform: rotate(-12deg); } 30% { transform: rotate(5deg); } }
+@keyframes lx-tilt { 0%, 100% { transform: none; } 50% { transform: rotate(-3deg); } }
+@keyframes lx-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes lx-bounce-soft { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(-1.5deg); } }
+@keyframes lx-cheer-l { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@keyframes lx-cheer-r { from { transform: rotate(6deg); } to { transform: rotate(-8deg); } }
+@keyframes lx-ponder { 0%, 100% { transform: rotate(0); } 40%, 60% { transform: rotate(4deg); } }
+@keyframes lx-tap { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(-4deg); } 85% { transform: rotate(1deg); } }
+@keyframes lx-wag { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(5deg); } }
+@keyframes lx-sink { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes lx-droop { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg) translateY(4px); } }
+@keyframes lx-explain { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 60% { transform: rotate(3deg); } }
+@keyframes lx-focus { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-1.5deg); } }
+@keyframes lx-hop { 0%, 55%, 100% { transform: translateY(0); } 65% { transform: translateY(-26px); } 80% { transform: translateY(0); } 88% { transform: translateY(-6px); } }
+@keyframes lx-doubt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 70% { transform: rotate(5deg); } }
+@keyframes lx-sway-l { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes lx-sway-r { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lexis-mascot * { animation: none !important; }
+}

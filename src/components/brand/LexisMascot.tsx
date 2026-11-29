@@ -1,48 +1,51 @@
 import React from 'react';
-import Image from 'next/image';
 import { LexisExpression } from '@/types/lexcode';
+import { LEXIS_POSES } from './lexisPoses';
 
 interface LexisMascotProps {
   expression?: LexisExpression;
   className?: string;
-  /** Cárgala de inmediato cuando aparece arriba de la página (landing, login). */
-  priority?: boolean;
+  /** Desactiva el movimiento (por ejemplo, en avatares muy pequeños). */
+  animated?: boolean;
 }
 
-/** Ilustraciones oficiales de Lexis (public/mascota, PNG 600×700 sin fondo). */
-const POSES: Record<LexisExpression, { file: string; label: string }> = {
-  happy: { file: 'satisfecha', label: 'satisfecha' },
-  neutral: { file: 'neutral', label: 'neutral' },
-  sad: { file: 'preocupada', label: 'preocupada' },
-  angry: { file: 'advertencia', label: 'en advertencia' },
-  book_bulb: { file: 'aprendiendo', label: 'aprendiendo con libro y foco' },
-  wave: { file: 'saludando', label: 'saludando' },
-  celebrate: { file: 'celebracion', label: 'celebrando' },
-  thinking: { file: 'pensativa', label: 'pensativa' },
-  explaining: { file: 'explicando', label: 'explicando' },
-  focused: { file: 'concentrada', label: 'concentrada' },
-  surprised: { file: 'sorprendida', label: 'sorprendida' },
-  doubtful: { file: 'dudosa', label: 'dudosa' },
-  graduate: { file: 'graduacion', label: 'graduándose con diploma' },
-  trophy: { file: 'trofeo', label: 'celebrando con trofeo' },
+const LABELS: Record<LexisExpression, string> = {
+  happy: 'satisfecha',
+  neutral: 'neutral',
+  sad: 'preocupada',
+  angry: 'en advertencia',
+  book_bulb: 'aprendiendo con libro y foco',
+  wave: 'saludando',
+  celebrate: 'celebrando',
+  thinking: 'pensativa',
+  explaining: 'explicando',
+  focused: 'concentrada',
+  surprised: 'sorprendida',
+  doubtful: 'dudosa',
+  graduate: 'graduándose con diploma',
+  trophy: 'celebrando con trofeo',
 };
 
+/**
+ * Lexis con las ilustraciones oficiales (SVG de Figma). Cabeza, ojos, brazos y
+ * antena se animan por separado según la expresión; las animaciones viven en
+ * globals.css (.lexis-mascot) y se apagan con prefers-reduced-motion.
+ */
 export const LexisMascot: React.FC<LexisMascotProps> = ({
   expression = 'happy',
   className = 'w-36 h-44',
-  priority = false,
+  animated = true,
 }) => {
-  const pose = POSES[expression] ?? POSES.happy;
+  const pose = LEXIS_POSES[expression] ? expression : 'happy';
 
   return (
-    <Image
-      src={`/mascota/lexis-${pose.file}.png`}
-      alt={`Lexis ${pose.label}`}
-      width={600}
-      height={700}
-      priority={priority}
-      draggable={false}
-      className={`${className} object-contain select-none`}
+    <svg
+      viewBox="0 0 600 700"
+      fill="none"
+      role="img"
+      aria-label={`Lexis ${LABELS[pose]}`}
+      className={`lexis-mascot ${animated ? `lx-anim lx-pose-${pose}` : ''} select-none ${className}`}
+      dangerouslySetInnerHTML={{ __html: LEXIS_POSES[pose] }}
     />
   );
 };

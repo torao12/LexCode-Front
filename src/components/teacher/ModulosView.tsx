@@ -26,7 +26,6 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
   onDeleteModule,
 }) => {
   const [selectedRowId, setSelectedRowId] = useState<string>('mod-3');
-  const [forceEmpty, setForceEmpty] = useState<boolean>(false);
   const [modal, setModal] = useState<ActiveModal>(null);
   const [configureTab, setConfigureTab] = useState<'datos' | 'contenido'>('contenido');
 
@@ -55,7 +54,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
   const [qDistractor1, setQDistractor1] = useState('HTTP 1.0');
   const [qDistractor2, setQDistractor2] = useState('FTP / Telnet');
 
-  const visibleModules = forceEmpty ? [] : modules;
+  const visibleModules = modules;
   const targetModule =
     modal && 'moduleId' in modal
       ? modules.find((m) => m.id === modal.moduleId) || null
@@ -79,14 +78,13 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
       order: nextOrder,
       name: modName.trim() || `Módulo ${nextOrder}`,
       standard: modStandard.trim() || 'Marco Normativo',
-      enrolledCount: 30,
+      enrolledCount: 0,
       interactionType: modInteraction,
       clozeItems: [],
       memoramaPairs: [],
       quizQuestions: [],
     };
     onAddModule(created);
-    setForceEmpty(false);
     setModal(null);
   };
 
@@ -151,15 +149,6 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
 
   return (
     <div className="max-w-6xl space-y-4">
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={() => setForceEmpty((prev) => !prev)}
-          className="text-[11px] text-[#757575] hover:text-[#00FFEF] transition cursor-pointer"
-        >
-          {forceEmpty ? 'Restaurar módulos' : 'Ver estado vacío (sin módulos)'}
-        </button>
-      </div>
 
       <div className="bg-[#0D0D0D] border border-[#1B1B1B] rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -167,7 +156,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             <h1 className="text-xl sm:text-2xl font-bold text-white">
               Configuración de Módulos
             </h1>
-            <p className="text-xs text-[#757575] mt-1">
+            <p className="text-xs text-[#8A8A8A] mt-1">
               Gestiona el orden, contenido y normativas evaluadas en cada módulo.
             </p>
           </div>
@@ -177,13 +166,13 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             onClick={() => setModal({ type: 'create' })}
             className="bg-[#00FFEF] text-black font-bold text-xs px-4 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
           >
-            + Nuevo Módulo
+            Nuevo módulo
           </button>
         </div>
 
         {visibleModules.length === 0 ? (
           <div className="pt-2">
-            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-[11px] font-semibold uppercase tracking-wider text-[#666666] pb-3 border-b border-[#181818]">
+            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] pb-3 border-b border-[#181818]">
               <span>ORDEN</span>
               <span>NOMBRE DEL MÓDULO</span>
               <span>NORMATIVA / ESTÁNDAR</span>
@@ -192,12 +181,12 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div></div>
 
             <div className="mt-5 sm:mt-10 mx-auto max-w-md bg-[#111111] border border-[#222222] rounded-2xl py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center text-center space-y-4">
-              <UserPlus className="w-8 h-8 text-[#757575]" />
+              <UserPlus className="w-8 h-8 text-[#8A8A8A]" />
               <div>
                 <h2 className="text-base font-bold text-white">
                   No hay módulos configurados
                 </h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   Comienza agregando el primer módulo académico.
                 </p>
               </div>
@@ -206,7 +195,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                 onClick={() => setModal({ type: 'create' })}
                 className="bg-[#00FFEF] text-black font-bold text-xs px-5 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
               >
-                + Nuevo Módulo
+                Nuevo módulo
               </button>
             </div>
           </div>
@@ -215,7 +204,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1A1A1A] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+                  <tr className="border-b border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#8A8A8A]">
                     <th className="py-3 pr-4">ORDEN</th>
                     <th className="py-3 px-4">NOMBRE DEL MÓDULO</th>
                     <th className="py-3 px-4">NORMATIVA / ESTÁNDAR</th>
@@ -244,7 +233,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                           {mod.order}
                         </td>
                         <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 font-bold text-white">{mod.name}</td>
-                        <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#757575]">{mod.standard}</td>
+                        <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#8A8A8A]">{mod.standard}</td>
                         <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#A3A3A3]">
                           {mod.enrolledCount} alumnos
                         </td>
@@ -272,7 +261,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
               </table>
             </div>
 
-            <div className="pt-2 text-xs text-[#757575]">
+            <div className="pt-2 text-xs text-[#8A8A8A]">
               Mostrando {visibleModules.length} de {visibleModules.length} módulos configurados
             </div>
           </>
@@ -291,8 +280,8 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-white">Paso 1: Crear Nuevo Módulo</h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <h2 className="text-xl font-bold text-white">Paso 1: crear módulo</h2>
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   Define el nombre base y el tipo de dinámica para habilitar el contenido.
                 </p>
               </div>
@@ -310,13 +299,13 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
               <span className="bg-[#00FFEF] text-black font-bold px-4 py-1.5 rounded-lg">
                 1. Datos y Dinámica
               </span>
-              <span className="text-[#757575] px-4 py-1.5 font-semibold">
+              <span className="text-[#8A8A8A] px-4 py-1.5 font-semibold">
                 2. Contenido
               </span>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 NOMBRE DEL MÓDULO
               </label>
               <input
@@ -328,7 +317,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 NORMATIVA / ESTÁNDAR EVALUADO
               </label>
               <input
@@ -340,7 +329,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 DINÁMICA PRINCIPAL DE INTERACCIÓN
               </label>
               <div className="relative">
@@ -361,7 +350,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                     Memorama (Conexiones Legales)
                   </option>
                 </select>
-                <ChevronDown className="w-4 h-4 text-[#757575] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                <ChevronDown className="w-4 h-4 text-[#8A8A8A] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
@@ -402,7 +391,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                         ? 'Configurar Módulo: Memorama'
                         : 'Configurar Módulo: Opción Múltiple'}
                 </h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   {configureTab === 'datos'
                     ? `Modifica los detalles normativos de ${targetModule.name}.`
                     : targetModule.id === 'mod-2'
@@ -478,7 +467,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             {configureTab === 'datos' ? (
               <form onSubmit={handleSaveModuleEdit} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                     NOMBRE DEL MÓDULO
                   </label>
                   <input
@@ -490,7 +479,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                     NORMATIVA / ESTÁNDAR EVALUADO
                   </label>
                   <input
@@ -540,7 +529,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                       key={item.id}
                       className="bg-[#0D0D0D] border border-[#222222] rounded-xl p-4"
                     >
-                      <div className="text-[10px] font-semibold uppercase tracking-wider text-[#757575] mb-1.5">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] mb-1.5">
                         {idx === 0
                           ? 'TEXTO CON BLANCOS (USA [ ] PARA LAS PALABRAS)'
                           : 'TEXTO CON BLANCOS'}
@@ -556,7 +545,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                       className="bg-[#0D0D0D] border border-[#222222] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4"
                     >
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#757575] mb-1">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] mb-1">
                           TARJETA 1 (CONCEPTO)
                         </div>
                         <div className="text-xs sm:text-sm font-bold text-white">
@@ -564,7 +553,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#757575] mb-1">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] mb-1">
                           TARJETA 2 (DEFINICIÓN / MATCH)
                         </div>
                         <div className="text-xs sm:text-sm font-semibold text-[#00FFEF]">
@@ -637,7 +626,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">Agregar Nuevo Enunciado</h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   Módulo 2: LFPDPPP — Espacios en Blanco
                 </p>
               </div>
@@ -651,7 +640,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 TEXTO CON BLANCOS (USA [ ] PARA LAS PALABRAS)
               </label>
               <textarea
@@ -660,7 +649,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
                 onChange={(e) => setClozeTemplate(e.target.value)}
                 className="w-full p-4 rounded-xl bg-[#0D0D0D] border border-[#00FFEF] text-sm text-white focus:outline-none"
               />
-              <p className="text-[11px] text-[#757575] mt-2">
+              <p className="text-xs text-[#8A8A8A] mt-2">
                 Nota: Lo que encierres entre corchetes se convertirá automáticamente en el espacio interactivo.
               </p>
             </div>
@@ -697,7 +686,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">Agregar Nueva Pareja</h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   Módulo 3: Dilemas Éticos — Tarjetas de Memoria
                 </p>
               </div>
@@ -711,7 +700,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 TARJETA 1 (CONCEPTO / TÉRMINO)
               </label>
               <input
@@ -723,7 +712,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 TARJETA 2 (DEFINICIÓN / MATCH)
               </label>
               <textarea
@@ -766,7 +755,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white">Agregar Nueva Pregunta</h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   {targetModule.name} — Banco de Preguntas
                 </p>
               </div>
@@ -780,7 +769,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 TEXTO DE LA PREGUNTA
               </label>
               <input
@@ -792,7 +781,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2">
                 OPCIÓN CORRECTA
               </label>
               <input
@@ -804,7 +793,7 @@ export const ModulosView: React.FC<ModulosViewProps> = ({
             </div>
 
             <div className="space-y-3">
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3]">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
                 OPCIONES DISTRACTORAS (INCORRECTAS)
               </label>
               <input

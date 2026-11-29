@@ -1,116 +1,109 @@
 'use client';
 
 import React from 'react';
-import { TeacherRoute } from '@/types/lexcode';
+import { TeacherRoute, TeacherStudent } from '@/types/lexcode';
 
 interface DashboardTeacherProps {
-  studentsCount: number;
+  students: TeacherStudent[];
   modulesCount: number;
   onNavigateTeacher: (route: TeacherRoute) => void;
 }
 
+const RECENT = [
+  { name: 'Diana Hernández', activity: 'Módulo 3: simulación de dilema', when: 'Hace 10 min' },
+  { name: 'Kevin Morales', activity: 'Cuestionario de normativa', when: 'Hace 25 min' },
+  { name: 'Sofía Ramírez', activity: 'Módulo 2: glosario técnico', when: 'Hace 1 h' },
+];
+
 export const DashboardTeacher: React.FC<DashboardTeacherProps> = ({
-  studentsCount,
+  students,
   modulesCount,
   onNavigateTeacher,
 }) => {
+  const average = students.length
+    ? students.reduce((sum, s) => sum + s.average, 0) / students.length
+    : 0;
+  const pending = students.filter((s) => s.status === 'Pendiente').length;
+  const ranked = [...students].sort((a, b) => b.average - a.average);
+
+  const kpiClass =
+    'bg-[#111111] border border-[#242424] rounded-2xl p-4 sm:p-6 text-left';
+
   return (
     <div className="max-w-6xl space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Tu grupo</h1>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <button
+          type="button"
           onClick={() => onNavigateTeacher('alumnos')}
-          className="bg-[#111111] border border-[#1E1E1E] hover:border-[#333333] rounded-2xl p-4 sm:p-6 cursor-pointer transition"
+          className={`${kpiClass} hover:border-[#00FFEF]/60 transition-colors cursor-pointer`}
         >
-          <div className="text-xs text-[#A3A3A3]">Estudiantes Registrados</div>
-          <div className="text-3xl font-bold text-white mt-3">{studentsCount}</div>
-          <div className="text-xs text-[#00FFEF] mt-3">Grupo activo</div>
-        </div>
+          <div className="text-sm text-[#A3A3A3]">Alumnos</div>
+          <div className="text-3xl font-bold text-white mt-2">{students.length}</div>
+        </button>
 
-        <div
+        <button
+          type="button"
           onClick={() => onNavigateTeacher('modulos')}
-          className="bg-[#111111] border border-[#1E1E1E] hover:border-[#333333] rounded-2xl p-4 sm:p-6 cursor-pointer transition"
+          className={`${kpiClass} hover:border-[#00FFEF]/60 transition-colors cursor-pointer`}
         >
-          <div className="text-xs text-[#A3A3A3]">Módulos Publicados</div>
-          <div className="text-3xl font-bold text-white mt-3">{modulesCount}</div>
-          <div className="text-xs text-[#757575] mt-3">Unidades de aprendizaje</div>
+          <div className="text-sm text-[#A3A3A3]">Módulos</div>
+          <div className="text-3xl font-bold text-white mt-2">{modulesCount}</div>
+        </button>
+
+        <div className={kpiClass}>
+          <div className="text-sm text-[#A3A3A3]">Promedio del grupo</div>
+          <div className="text-3xl font-bold text-[#00FFEF] mt-2">{average.toFixed(1)}</div>
         </div>
 
-        <div className="bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6">
-          <div className="text-xs text-[#A3A3A3]">Promedio del Grupo</div>
-          <div className="text-3xl font-bold text-[#00FFEF] mt-3">88.4</div>
-          <div className="text-xs text-[#00FFEF] mt-3">+4.2% respecto al parcial</div>
-        </div>
-
-        <div className="bg-[#111111] border-b-2 border-b-[#00FFEF] border-x border-t border-[#1E1E1E] rounded-2xl p-4 sm:p-6">
-          <div className="text-xs text-[#A3A3A3]">Simulaciones por Revisar</div>
-          <div className="text-3xl font-bold text-white mt-3">5</div>
-          <div className="text-xs text-[#757575] mt-3">Entregas recientes</div>
+        <div className={kpiClass}>
+          <div className="text-sm text-[#A3A3A3]">Pendientes de activar</div>
+          <div className="text-3xl font-bold text-white mt-2">{pending}</div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6">
-          <h2 className="text-base font-bold text-white mb-4">
-            Progreso General por Módulos y Prácticas
-          </h2>
+        <section className="lg:col-span-8 bg-[#111111] border border-[#242424] rounded-2xl p-4 sm:p-6">
+          <h2 className="text-base font-bold text-white">Promedio por alumno</h2>
+          <p className="text-sm text-[#A3A3A3] mt-1">Escala de 0 a 100. La línea marca el promedio del grupo.</p>
 
-          <div className="border border-dashed border-[#2C2C2C] rounded-xl h-52 sm:h-72 relative flex items-center justify-center p-3 sm:p-4">
-            <svg
-              viewBox="0 0 600 220"
-              className="w-full h-full"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M25 168C95 142 145 102 215 112C285 122 335 138 405 92C465 52 525 32 580 12"
-                stroke="#00FFEF"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-              <circle cx="465" cy="52" r="5" fill="#00FFEF" />
-            </svg>
-            <span className="text-xs text-[#757575] absolute">
-              Gráfica de avance y entregas de los estudiantes
-            </span>
+          <div className="mt-5 space-y-3" role="list">
+            {ranked.map((s) => (
+              <div key={s.id} role="listitem" className="grid grid-cols-[minmax(0,9rem)_1fr_3rem] items-center gap-3">
+                <span className="text-sm text-white truncate">{s.name}</span>
+                <div className="relative h-3 rounded-full bg-[#1E1E1E]">
+                  <div
+                    className={`h-full rounded-full ${s.average >= average ? 'bg-[#00FFEF]' : 'bg-[#5A5A5A]'}`}
+                    style={{ width: `${s.average}%` }}
+                  />
+                  <span
+                    className="absolute -top-1 -bottom-1 w-px bg-white/70"
+                    style={{ left: `${average}%` }}
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="text-sm font-semibold text-white text-right tabular-nums">{s.average.toFixed(1)}</span>
+              </div>
+            ))}
+            {ranked.length === 0 && <p className="text-sm text-[#A3A3A3]">Aún no hay alumnos en tu grupo.</p>}
           </div>
-        </div>
+        </section>
 
-        <div className="lg:col-span-4 bg-[#111111] border border-[#1E1E1E] rounded-2xl p-4 sm:p-6 space-y-5">
-          <h2 className="text-base font-bold text-white">Últimas Entregas</h2>
-
-          <div className="space-y-4 divide-y divide-[#1D1D1D]">
-            <div className="pt-1 flex items-start justify-between gap-3">
-              <div>
-                <div className="text-sm font-bold text-white">Diana Hernández</div>
-                <div className="text-xs text-[#757575] mt-0.5">
-                  Módulo 3: Simulación de Dilema
+        <section className="lg:col-span-4 bg-[#111111] border border-[#242424] rounded-2xl p-4 sm:p-6 space-y-4">
+          <h2 className="text-base font-bold text-white">Últimas entregas</h2>
+          <ul className="divide-y divide-[#1D1D1D]">
+            {RECENT.map((r) => (
+              <li key={r.name} className="py-3 first:pt-0 flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-sm font-semibold text-white">{r.name}</div>
+                  <div className="text-xs text-[#A3A3A3] mt-0.5">{r.activity}</div>
                 </div>
-              </div>
-              <span className="text-xs text-[#00FFEF] shrink-0">Hace 10m</span>
-            </div>
-
-            <div className="pt-4 flex items-start justify-between gap-3">
-              <div>
-                <div className="text-sm font-bold text-white">Kevin Morales</div>
-                <div className="text-xs text-[#757575] mt-0.5">
-                  Cuestionario de Normativa
-                </div>
-              </div>
-              <span className="text-xs text-[#00FFEF] shrink-0">Hace 25m</span>
-            </div>
-
-            <div className="pt-4 flex items-start justify-between gap-3">
-              <div>
-                <div className="text-sm font-bold text-white">Sofía Ramírez</div>
-                <div className="text-xs text-[#757575] mt-0.5">
-                  Módulo 2: Glosario Técnico
-                </div>
-              </div>
-              <span className="text-xs text-[#757575] shrink-0">Hace 1h</span>
-            </div>
-          </div>
-        </div>
+                <span className="text-xs text-[#A3A3A3] shrink-0">{r.when}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   );

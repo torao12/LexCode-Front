@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, UserPlus, X } from 'lucide-react';
+import { ChevronDown, UserPlus, X } from 'lucide-react';
 import { TeacherStudent } from '@/types/lexcode';
 import { apiRequest, getAccessToken } from '@/lib/apiClient';
 
@@ -44,8 +44,6 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
   onAddStudent,
 }) => {
   const [selectedGroup, setSelectedGroup] = useState<string>('Todos');
-  const [page, setPage] = useState<number>(1);
-  const [forceEmpty, setForceEmpty] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [statusFeedback, setStatusFeedback] = useState<string>('');
 
@@ -124,9 +122,8 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
     };
   }, []);
 
-  const visibleStudents = forceEmpty
-    ? []
-    : selectedGroup === 'Todos'
+  const visibleStudents =
+    selectedGroup === 'Todos'
       ? students
       : students.filter((s) => s.group === selectedGroup);
 
@@ -155,7 +152,6 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
       group: targetGroup,
     });
 
-    setForceEmpty(false);
     setIsModalOpen(false);
     setStatusFeedback(`Alumno "${cleanName}" (${cleanMatricula}) agregado a ${targetGroup}.`);
     setTimeout(() => setStatusFeedback(''), 3000);
@@ -183,13 +179,6 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
         <div className="text-xs text-[#00FFEF] font-medium min-h-[16px]">
           {statusFeedback}
         </div>
-        <button
-          type="button"
-          onClick={() => setForceEmpty((prev) => !prev)}
-          className="text-[11px] text-[#757575] hover:text-[#00FFEF] transition cursor-pointer"
-        >
-          {forceEmpty ? 'Restaurar lista de alumnos' : 'Ver estado vacío (sin alumnos)'}
-        </button>
       </div>
 
       <div className="bg-[#0D0D0D] border border-[#1B1B1B] rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -205,7 +194,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
               <option value="TIID-7A">Grupo: TIID-7A</option>
               <option value="TIID-7B">Grupo: TIID-7B</option>
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#757575] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#8A8A8A] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
           </div>
 
           <button
@@ -213,13 +202,13 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
             onClick={handleOpenModal}
             className="bg-[#00FFEF] text-black font-bold text-xs px-4 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
           >
-            + Registrar Alumno
+            Registrar alumno
           </button>
         </div>
 
         {visibleStudents.length === 0 ? (
           <div className="py-10 flex flex-col items-center">
-            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-[11px] font-semibold uppercase tracking-wider text-[#666666] pb-3 border-b border-[#181818]">
+            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-xs font-semibold uppercase tracking-wider text-[#8A8A8A] pb-3 border-b border-[#181818]">
               <span>NOMBRE DEL ALUMNO</span>
               <span>MATRÍCULA</span>
               <span>MÓDULO ACTUAL</span>
@@ -228,10 +217,10 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
             </div></div>
 
             <div className="mt-5 sm:mt-10 w-full max-w-md bg-[#111111] border border-[#222222] rounded-2xl py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center text-center space-y-4">
-              <UserPlus className="w-8 h-8 text-[#757575]" />
+              <UserPlus className="w-8 h-8 text-[#8A8A8A]" />
               <div>
                 <h2 className="text-base font-bold text-white">No hay alumnos registrados</h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   Comienza agregando un estudiante a este grupo.
                 </p>
               </div>
@@ -240,7 +229,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                 onClick={handleOpenModal}
                 className="bg-[#00FFEF] text-black font-bold text-xs px-5 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
               >
-                + Registrar Alumno
+                Registrar alumno
               </button>
             </div>
           </div>
@@ -249,7 +238,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1B1B1B] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+                  <tr className="border-b border-[#1B1B1B] text-xs font-semibold uppercase tracking-wider text-[#8A8A8A]">
                     <th className="py-3 pr-4">NOMBRE DEL ALUMNO</th>
                     <th className="py-3 px-4">MATRÍCULA</th>
                     <th className="py-3 px-4">MÓDULO ACTUAL</th>
@@ -263,7 +252,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                       <td className="py-2.5 sm:py-4 pr-3 sm:pr-4 font-semibold text-white">
                         {student.name}
                       </td>
-                      <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#757575]">{student.matricula}</td>
+                      <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#8A8A8A]">{student.matricula}</td>
                       <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-[#A3A3A3]">
                         {student.currentModule}
                       </td>
@@ -291,51 +280,11 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
               </table>
             </div>
 
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-xs text-[#757575]">
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-xs text-[#8A8A8A]">
               <span>
                 Mostrando {visibleStudents.length} de {students.length} estudiantes
               </span>
 
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  aria-label="Página anterior"
-                  className="w-7 h-7 rounded-md bg-[#141414] border border-[#242424] flex items-center justify-center text-[#A3A3A3] hover:text-white cursor-pointer"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPage(1)}
-                  className={`w-7 h-7 rounded-md text-xs font-bold cursor-pointer ${
-                    page === 1
-                      ? 'bg-[#00FFEF] text-black'
-                      : 'bg-[#141414] text-[#A3A3A3]'
-                  }`}
-                >
-                  1
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPage(2)}
-                  className={`w-7 h-7 rounded-md text-xs font-bold cursor-pointer ${
-                    page === 2
-                      ? 'bg-[#00FFEF] text-black'
-                      : 'bg-[#141414] text-[#A3A3A3]'
-                  }`}
-                >
-                  2
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPage((p) => Math.min(2, p + 1))}
-                  aria-label="Página siguiente"
-                  className="w-7 h-7 rounded-md bg-[#141414] border border-[#242424] flex items-center justify-center text-[#A3A3A3] hover:text-white cursor-pointer"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
             </div>
           </>
         )}
@@ -360,7 +309,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                 >
                   Registrar Nuevo Alumno
                 </h2>
-                <p className="text-xs text-[#757575] mt-1">
+                <p className="text-xs text-[#8A8A8A] mt-1">
                   Ingresa los datos académicos del estudiante.
                 </p>
               </div>
@@ -377,7 +326,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
             <div>
               <label
                 htmlFor="student-name"
-                className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
               >
                 NOMBRE DEL ALUMNO
               </label>
@@ -387,7 +336,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Ej. María Fernanda López"
-                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white placeholder-[#555555] focus:outline-none focus:border-[#00FFEF]"
+                className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]"
               />
             </div>
 
@@ -395,7 +344,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
               <div>
                 <label
                   htmlFor="student-matricula"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
                 >
                   MATRÍCULA
                 </label>
@@ -405,14 +354,14 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                   value={newMatricula}
                   onChange={(e) => setNewMatricula(e.target.value)}
                   placeholder="Ej. UP240350"
-                  className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white placeholder-[#555555] focus:outline-none focus:border-[#00FFEF]"
+                  className="w-full h-12 px-4 rounded-xl bg-[#0D0D0D] border border-[#262626] text-sm text-white placeholder-[#8A8A8A] focus:outline-none focus:border-[#00FFEF]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-group"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
                 >
                   GRUPO
                 </label>
@@ -426,14 +375,14 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                     <option value="TIID-7A">TIID-7A</option>
                     <option value="TIID-7B">TIID-7B</option>
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#757575] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  <ChevronDown className="w-4 h-4 text-[#8A8A8A] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
 
               <div>
                 <label
                   htmlFor="student-status"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-2"
                 >
                   ESTATUS INICIAL
                 </label>
@@ -449,7 +398,7 @@ export const AlumnosView: React.FC<AlumnosViewProps> = ({
                     <option value="Activo">Activo</option>
                     <option value="Pendiente">Pendiente</option>
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#757575] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  <ChevronDown className="w-4 h-4 text-[#8A8A8A] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
             </div>

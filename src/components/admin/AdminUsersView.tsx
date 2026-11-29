@@ -53,6 +53,7 @@ export const AdminUsersView: React.FC = () => {
   const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const [pendingAdmin, setPendingAdmin] = useState<AdminUser | null>(null);
 
   const path = `/admin/users${qs({ q: query, role, status, page, pageSize: 20 })}`;
   const { data, error, loading, reload, setData } = useApiData<Paged<AdminUser>>(path);
@@ -60,8 +61,13 @@ export const AdminUsersView: React.FC = () => {
   const updateRow = (id: string, patch: Partial<AdminUser>) =>
     setData((prev) => (prev ? { ...prev, items: prev.items.map((u) => (u.id === id ? { ...u, ...patch } : u)) } : prev));
 
-  const changeRole = async (user: AdminUser, next: ApiRole) => {
+  const changeRole = async (user: AdminUser, next: ApiRole, confirmed = false) => {
     if (next === user.role) return;
+    if (next === 'admin' && !confirmed) {
+      setPendingAdmin(user);
+      return;
+    }
+    setPendingAdmin(null);
     setBusyId(user.id);
     setNotice(null);
     try {
@@ -149,6 +155,23 @@ export const AdminUsersView: React.FC = () => {
 
       {notice && <Notice kind={notice.kind} text={notice.text} />}
 
+      {pendingAdmin && (
+        <Card className="p-4 flex flex-wrap items-center justify-between gap-3 border-[#FFB020]">
+          <p className="text-sm text-white">
+            <span aria-hidden="true">⚠ </span>¿Dar permisos de administrador a <strong>{pendingAdmin.full_name}</strong>? Podrá cambiar
+            roles, suspender cuentas y ver la bitácora.
+          </p>
+          <div className="flex gap-2">
+            <Button small variant="ghost" onClick={() => setPendingAdmin(null)}>
+              Cancelar
+            </Button>
+            <Button small onClick={() => void changeRole(pendingAdmin, 'admin', true)}>
+              Sí, hacerlo administrador
+            </Button>
+          </div>
+        </Card>
+      )}
+
       {loading && !data ? (
         <Loading />
       ) : error ? (
@@ -160,7 +183,7 @@ export const AdminUsersView: React.FC = () => {
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wider text-[#757575] border-b border-[#222222]">
+                <tr className="text-left text-xs uppercase tracking-wider text-[#8A8A8A] border-b border-[#222222]">
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Usuario</th>
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Rol</th>
                   <th className="px-2.5 py-2.5 sm:px-5 sm:py-3 font-semibold">Estado</th>
@@ -177,9 +200,9 @@ export const AdminUsersView: React.FC = () => {
                     <tr key={u.id} className="border-b border-[#1A1A1A] last:border-0">
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5">
                         <p className="font-semibold text-white">
-                          {u.full_name} {isMe && <span className="text-[11px] text-[#00FFEF]">(tú)</span>}
+                          {u.full_name} {isMe && <span className="text-xs text-[#00FFEF]">(tú)</span>}
                         </p>
-                        <p className="text-xs text-[#757575]">
+                        <p className="text-xs text-[#8A8A8A]">
                           @{u.username} · {u.email}
                         </p>
                       </td>
@@ -200,14 +223,14 @@ export const AdminUsersView: React.FC = () => {
                         <Badge tone={tone}>{statusLabel}</Badge>
                       </td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-[#D4D4D4]">
-                        {u.level} <span className="text-xs text-[#757575]">· {u.xp_total.toLocaleString('es-MX')} XP</span>
+                        {u.level} <span className="text-xs text-[#8A8A8A]">· {u.xp_total.toLocaleString('es-MX')} XP</span>
                       </td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-xs text-[#A3A3A3]">{formatDate(u.created_at)}</td>
                       <td className="px-2.5 py-2.5 sm:px-5 sm:py-3.5 text-right">
                         {!isMe && u.status !== 'deleted' && (
                           <Button
                             small
-                            variant={u.status === 'suspended' ? 'outline' : 'danger'}
+                            variant={u.status === 'suspended' ? 'outline' : 'ghost'}
                             disabled={busyId === u.id}
                             onClick={() => void toggleSuspend(u)}
                           >

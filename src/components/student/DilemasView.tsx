@@ -1,307 +1,267 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { Check, ArrowRight, Lock } from 'lucide-react';
-import { INITIAL_DILEMAS } from '@/data/mockLexCode';
-import { DilemaCase, DilemaOption } from '@/types/lexcode';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Check, Lock } from 'lucide-react';
+import { errorMessage } from '@/lib/api';
+import { useSession } from '@/lib/session';
 import { LexisMascot } from '@/components/brand/LexisMascot';
+import {
+  elapsedMs,
+  finishAttempt,
+  sendAnswer,
+  startAttempt,
+  type DilemmaAnswer,
+  type DilemmaDetail,
+  type DilemmaSummary,
+  type FinishResult,
+} from '@/lib/learning';
+import { EmptyState, ErrorState, Loading, Notice, useApiData } from '@/components/ui';
 
-interface DilemasViewProps {
-  xp: number;
-  completedDilemaIds?: string[];
-  onUpdateXp: (delta: number) => void;
-  onCompleteDilema?: (dilemaId: string, isCorrect: boolean) => void;
-}
+/** Etiqueta legible a partir de la categoría que guarda la base ("DILEMA ACTIVO - LEGISLACIÓN"). */
+const categoryLabel = (c: string | null) => {
+  if (!c) return '';
+  const last = c.split(/ - | · /).pop() ?? c;
+  return last.charAt(0) + last.slice(1).toLowerCase();
+};
 
-function buildDilemasFromCompleted(completedIds: string[]): DilemaCase[] {
-  return INITIAL_DILEMAS.map((item, idx) => {
-    if (completedIds.includes(item.id)) {
-      return { ...item, status: 'completed' };
+const Play: React.FC<{ id: string; onBack: () => void; onDone: () => void }> = ({ id, onBack, onDone }) => {
+  const { reloadProfile } = useSession();
+  const { data: d, error, loading, reload } = useApiData<DilemmaDetail>(`/dilemmas/${id}`);
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<DilemmaAnswer | null>(null);
+  const [result, setResult] = useState<FinishResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const shownAt = useRef(0);
+
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, [id]);
+
+  if (loading && !d) return <Loading />;
+  if (error || !d) return <ErrorState message={error ?? 'No se encontró el dilema'} onRetry={reload} />;
+
+  const choose = async (optionId: string) => {
+    setPickedId(optionId);
+    setBusy(true);
+    setNotice('');
+    try {
+      const { attempt } = await startAttempt('dilemma', d.id);
+      const a = await sendAnswer<DilemmaAnswer>(attempt.id, {
+        optionId,
+        timeMs: elapsedMs(shownAt.current),
+      });
+      setAnswer(a);
+      const r = await finishAttempt(attempt.id);
+      setResult(r);
+      void reloadProfile();
+      onDone();
+    } catch (err) {
+      setPickedId(null);
+      setNotice(errorMessage(err));
+    } finally {
+      setBusy(false);
     }
-    if (idx === 0) {
-      return { ...item, status: 'active' };
-    }
-    const prevItem = INITIAL_DILEMAS[idx - 1];
-    if (prevItem && completedIds.includes(prevItem.id)) {
-      return { ...item, status: 'active' };
-    }
-    return item;
-  });
-}
-
-export const DilemasView: React.FC<DilemasViewProps> = ({
-  completedDilemaIds = [],
-  onUpdateXp,
-  onCompleteDilema,
-}) => {
-  const [activeDilemaId, setActiveDilemaId] = useState<string | null>(null);
-  const [selectedOption, setSelectedOption] = useState<DilemaOption | null>(null);
-  const [localCompletedIds, setLocalCompletedIds] = useState<string[]>([]);
-
-  const mergedIds = useMemo(
-    () => Array.from(new Set([...completedDilemaIds, ...localCompletedIds])),
-    [completedDilemaIds, localCompletedIds]
-  );
-  const completedKey = mergedIds.join('|');
-
-  const dilemas = useMemo(
-    () => buildDilemasFromCompleted(completedKey ? completedKey.split('|') : []),
-    [completedKey]
-  );
-
-  const activeDilema = dilemas.find((d) => d.id === activeDilemaId) || null;
-  const completedCount = dilemas.filter((d) => d.status === 'completed').length;
-
-  const handleSelectOption = (opt: DilemaOption) => {
-    if (selectedOption || !activeDilema) return;
-    setSelectedOption(opt);
-    onUpdateXp(opt.xpDelta);
-    if (opt.isCorrect) {
-      setLocalCompletedIds((prev) =>
-        prev.includes(activeDilema.id) ? prev : [...prev, activeDilema.id]
-      );
-    }
-    onCompleteDilema?.(activeDilema.id, opt.isCorrect);
   };
 
-  if (activeDilema) {
-    const isWrongChoice = selectedOption && !selectedOption.isCorrect;
-    const maxXp = Math.max(0, ...activeDilema.options.map((o) => o.xpDelta));
-
-    return (
-      <div className="max-w-5xl space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs text-ink-muted">
-            Dilemas / {activeDilema.title}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveDilemaId(null);
-              setSelectedOption(null);
-            }}
-            className="text-xs text-ink-muted hover:text-white cursor-pointer"
-          >
-            ← Volver a Dilemas
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-          <div className="lg:col-span-7 bg-surface-sunken border border-line rounded-2xl p-4 sm:p-6 space-y-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-ink-muted">
-                {activeDilema.category.replace(/ · /g, ', ')}
-              </span>
-              <span className="text-xs font-semibold text-accent">
-                +{maxXp} XP
-              </span>
-            </div>
-
-            <h1 className="text-xl sm:text-2xl font-bold text-white">
-              {activeDilema.title}
-            </h1>
-
-            <p className="text-sm text-ink-soft leading-relaxed">
-              {activeDilema.description}
-            </p>
-
-            {activeDilema.lawQuote && (
-              <blockquote className="border-l-2 border-accent pl-4 font-legal italic text-base text-ink-soft leading-relaxed">
-                {activeDilema.lawQuote}
-              </blockquote>
-            )}
-
-            <div className="space-y-3 pt-2">
-              {activeDilema.options.map((opt) => {
-                const isPicked = selectedOption?.id === opt.id;
-                let borderStyle =
-                  'border-line bg-surface hover:border-line-strong';
-
-                if (selectedOption) {
-                  if (isPicked && opt.isCorrect) {
-                    borderStyle = 'border-success bg-success/10';
-                  } else if (isPicked && !opt.isCorrect) {
-                    borderStyle = 'border-danger bg-danger/10';
-                  } else if (opt.isCorrect) {
-                    borderStyle = 'border-success/50 bg-surface';
-                  } else {
-                    borderStyle = 'border-line bg-surface-sunken opacity-60';
-                  }
-                }
-
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    disabled={Boolean(selectedOption)}
-                    onClick={() => handleSelectOption(opt)}
-                    className={`w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 cursor-pointer disabled:cursor-default ${borderStyle}`}
-                  >
-                    <span className="w-7 h-7 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
-                      {opt.id}
-                    </span>
-                    <span className="text-sm text-white leading-snug">
-                      {opt.text}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 bg-surface-sunken border border-line rounded-2xl p-4 sm:p-6 space-y-4">
-            <div className="flex items-center gap-4">
-              <LexisMascot
-                expression={
-                  !selectedOption
-                    ? 'thinking'
-                    : selectedOption.isCorrect
-                      ? 'celebrate'
-                      : 'sad'
-                }
-                className="w-20 h-24 shrink-0"
-              />
-              <div>
-                <div className="text-xs font-semibold text-accent">
-                  Análisis de Lexis
-                </div>
-                <h2 className="text-base font-bold text-white mt-0.5">
-                  {!selectedOption
-                    ? 'Evalúa el impacto legal y ético'
-                    : selectedOption.feedbackTitle}
-                </h2>
-              </div>
-            </div>
-
-            {selectedOption ? (
-              <div className="space-y-4">
-                <p className="text-sm text-ink-soft leading-relaxed">
-                  {selectedOption.feedbackText}
-                </p>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-line">
-                  <span
-                    className={`text-sm font-bold ${
-                      selectedOption.isCorrect ? 'text-success' : 'text-danger'
-                    }`}
-                  >
-                    {selectedOption.isCorrect ? '✔ ' : '✖ '}
-                    {selectedOption.xpDelta >= 0
-                      ? `+${selectedOption.xpDelta} XP`
-                      : `${selectedOption.xpDelta} XP`}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (isWrongChoice) {
-                        setSelectedOption(null);
-                      } else {
-                        setActiveDilemaId(null);
-                        setSelectedOption(null);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent text-black text-xs font-bold hover:brightness-105 transition cursor-pointer"
-                  >
-                    {isWrongChoice ? 'Intentar de nuevo' : 'Continuar'}
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <p className="text-xs text-ink-muted leading-relaxed">
-                Selecciona una de las opciones para analizar las consecuencias bajo privacidad de datos, derechos de autor o responsabilidad profesional.
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const expected = answer ? d.options.find((o) => o.label === answer.expectedLabel) : null;
 
   return (
-    <div className="max-w-6xl space-y-4 sm:space-y-7">
+    <div className="max-w-6xl space-y-5">
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-white cursor-pointer"
+      >
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Volver a dilemas
+      </button>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+        <article className="lg:col-span-7 bg-surface border border-line rounded-2xl p-5 sm:p-7 space-y-5">
+          <p className="text-sm text-ink-muted">
+            Caso {d.number} · {categoryLabel(d.category)}
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">{d.title}</h1>
+          {d.subtitle && <p className="text-sm text-ink-muted -mt-3">{d.subtitle}</p>}
+          <p className="text-base text-ink-soft leading-relaxed">{d.scenario}</p>
+          {d.law_quote && (
+            <blockquote className="border-l-2 border-accent pl-4 font-legal italic text-base text-ink-soft leading-relaxed">
+              {d.law_quote}
+            </blockquote>
+          )}
+
+          <div className="space-y-3 pt-1" role="group" aria-label="¿Qué harías?">
+            {d.options.map((opt) => {
+              const isPicked = opt.id === pickedId;
+              const isExpected = answer && opt.label === answer.expectedLabel;
+              const tone = !answer
+                ? isPicked
+                  ? 'border-accent bg-accent/10'
+                  : 'border-line hover:border-line-strong'
+                : isExpected
+                  ? 'border-success bg-success/10'
+                  : isPicked
+                    ? 'border-danger bg-danger/10'
+                    : 'border-line opacity-60';
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  disabled={busy || Boolean(answer)}
+                  aria-pressed={isPicked}
+                  onClick={() => void choose(opt.id)}
+                  className={`w-full text-left p-4 rounded-xl border bg-surface-sunken flex items-start gap-3.5 transition-colors duration-150 cursor-pointer disabled:cursor-default ${tone}`}
+                >
+                  <span className="w-7 h-7 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-xs font-bold text-white shrink-0">
+                    {opt.label}
+                  </span>
+                  <span className="text-sm text-white leading-relaxed pt-0.5">{opt.body}</span>
+                </button>
+              );
+            })}
+          </div>
+          {notice && <Notice kind="error" text={notice} />}
+        </article>
+
+        <aside className="lg:col-span-5 bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-4" aria-live="polite">
+          <div className="flex items-center gap-4">
+            <LexisMascot
+              expression={!answer ? (busy ? 'focused' : 'thinking') : answer.isCorrect ? 'celebrate' : 'sad'}
+              className="w-20 h-24 shrink-0"
+            />
+            <div>
+              <p className="text-sm font-semibold text-accent">Análisis de Lexis</p>
+              <h2 className="text-lg font-bold text-white mt-0.5">
+                {answer ? answer.feedbackTitle : 'Evalúa el impacto legal y ético'}
+              </h2>
+            </div>
+          </div>
+
+          {!answer ? (
+            <p className="text-sm text-ink-muted leading-relaxed">
+              Elige la opción que tomarías. Lexis te dirá qué dice la ley y qué consecuencias tiene.
+            </p>
+          ) : (
+            <div className="lx-notice space-y-4">
+              <p className={`text-sm font-bold ${answer.isCorrect ? 'text-success' : 'text-danger'}`}>
+                {answer.isCorrect ? '✔ Decisión correcta' : '✖ No era la mejor decisión'} ·{' '}
+                {answer.xpDelta >= 0 ? `+${answer.xpDelta}` : answer.xpDelta} XP
+              </p>
+              <p className="text-sm text-ink-soft leading-relaxed">{answer.feedbackText}</p>
+              {answer.sanction && (
+                <p className="text-sm text-warning">
+                  <span aria-hidden="true">⚠ </span>
+                  {answer.sanction}
+                </p>
+              )}
+              {!answer.isCorrect && expected && (
+                <p className="text-sm text-ink-muted">
+                  La opción esperada era <strong className="text-white">{expected.label}</strong>: {expected.body}
+                </p>
+              )}
+              {d.legal_reference && (
+                <div className="border-t border-line pt-4 text-sm">
+                  <p className="text-ink-muted">Fundamento</p>
+                  <p className="text-white font-semibold">
+                    {d.legal_reference.law}
+                    {d.legal_reference.article ? `, ${d.legal_reference.article}` : ''}
+                  </p>
+                  {d.legal_reference.summary && <p className="text-ink-muted mt-1">{d.legal_reference.summary}</p>}
+                </div>
+              )}
+              {result && result.newBadges.length > 0 && (
+                <p className="text-sm text-success">✔ Nueva insignia: {result.newBadges.map((b) => b.title).join(', ')}</p>
+              )}
+              <button
+                type="button"
+                onClick={onBack}
+                className="px-5 py-2.5 rounded-lg bg-accent text-black text-sm font-semibold hover:brightness-105 cursor-pointer"
+              >
+                Continuar
+              </button>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+};
+
+export const DilemasView: React.FC = () => {
+  const { data, error, loading, reload } = useApiData<DilemmaSummary[]>('/dilemmas');
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  if (activeId) return <Play id={activeId} onBack={() => setActiveId(null)} onDone={reload} />;
+  if (loading && !data) return <Loading />;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
+
+  const items = data ?? [];
+  const done = items.filter((d) => d.status === 'completed').length;
+
+  return (
+    <div className="max-w-6xl space-y-5 sm:space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Dilemas éticos y legales
-          </h1>
-          <p className="text-sm text-ink-muted mt-1">
-            Resuelve casos prácticos y acumula XP
-          </p>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Dilemas éticos y legales</h1>
+          <p className="text-sm text-ink-muted mt-1">Resuelve casos de la industria y descubre qué dice la ley.</p>
         </div>
-        <span className="text-xs font-semibold text-accent">
-          {completedCount} de {dilemas.length} completados
+        <span className="text-sm font-semibold text-accent">
+          {done} de {items.length} completados
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
-        {dilemas.map((dilema, index) => {
-          const isCompleted = dilema.status === 'completed';
-          const isLocked = dilema.status === 'locked';
-          const maxXp = Math.max(0, ...dilema.options.map((o) => o.xpDelta));
-
-          return (
-            <div
-              key={dilema.id}
-              className={`rounded-2xl border p-4 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-5 transition ${
-                isLocked
-                  ? 'bg-surface-sunken border-line'
-                  : 'bg-surface-sunken border-line hover:border-accent/50'
-              }`}
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-ink-muted">
-                    Caso {index + 1}: {dilema.category.replace(/ · /g, ', ')}
-                  </span>
-                  <span className={`text-xs font-semibold ${isLocked ? 'text-ink-subtle' : 'text-accent'}`}>
-                    +{maxXp} XP
-                  </span>
+      {!items.length ? (
+        <EmptyState message="Todavía no hay dilemas publicados." />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {items.map((d, index) => {
+            const locked = d.status === 'locked';
+            const completed = d.status === 'completed';
+            return (
+              <div
+                key={d.id}
+                className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 ${
+                  locked ? 'bg-surface-sunken border-line' : 'bg-surface border-line hover:border-accent/50 transition-colors'
+                }`}
+              >
+                <div className="space-y-3">
+                  <p className="text-sm text-ink-muted">
+                    Caso {d.number} · {categoryLabel(d.category)}
+                  </p>
+                  <h2 className={`text-lg font-bold ${locked ? 'text-ink-muted' : 'text-white'}`}>{d.title}</h2>
+                  <p className={`text-sm line-clamp-3 leading-relaxed ${locked ? 'text-ink-subtle' : 'text-ink-muted'}`}>
+                    {d.scenario}
+                  </p>
                 </div>
 
-                <h2 className={`text-lg font-bold ${isLocked ? 'text-ink-muted' : 'text-white'}`}>{dilema.title}</h2>
-                <p className={`text-sm line-clamp-3 leading-relaxed ${isLocked ? 'text-ink-subtle' : 'text-ink-muted'}`}>
-                  {dilema.description}
-                </p>
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-line">
+                  {completed ? (
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-success">
+                      <Check className="w-4 h-4" aria-hidden="true" /> Completado
+                    </span>
+                  ) : locked ? (
+                    <span className="inline-flex items-center gap-1.5 text-sm text-ink-muted">
+                      <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                      Completa el caso {items[index - 1]?.number ?? index} para desbloquear
+                    </span>
+                  ) : (
+                    <span className="text-sm text-ink-soft">Disponible</span>
+                  )}
+                  {!locked && !completed && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveId(d.id)}
+                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-accent text-black hover:brightness-105 cursor-pointer"
+                    >
+                      Resolver caso
+                    </button>
+                  )}
+                </div>
               </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-line">
-                {isCompleted ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success">
-                    <Check className="w-4 h-4" aria-hidden="true" />
-                    Completado
-                  </span>
-                ) : isLocked ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                    Completa el caso {index} para desbloquear
-                  </span>
-                ) : (
-                  <span className="text-xs font-medium text-ink-soft">
-                    Disponible
-                  </span>
-                )}
-
-                {!isLocked && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedOption(null);
-                    setActiveDilemaId(dilema.id);
-                  }}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    isCompleted ? 'border border-line-strong text-white hover:border-accent' : 'bg-accent text-black hover:brightness-105'
-                  }`}
-                >
-                  {isCompleted ? 'Repasar' : 'Resolver caso'}
-                </button>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

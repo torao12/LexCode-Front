@@ -3,7 +3,6 @@
 import React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from '@/lib/session';
-import { useStudentProgress } from '@/lib/student-progress';
 import { STUDENT_PATHS } from '@/lib/routes';
 import { DashboardStudent } from '@/components/student/DashboardStudent';
 import { DilemasView } from '@/components/student/DilemasView';
@@ -21,43 +20,18 @@ const lexisHref = (q: string) => `${STUDENT_PATHS.chatbot}?pregunta=${encodeURIC
 
 export function StudentInicio() {
   const { profile } = useSession();
-  const p = useStudentProgress();
   const router = useRouter();
   if (!profile) return null;
   const firstName = profile.full_name.split(' ')[0] || profile.username;
-  return (
-    <DashboardStudent
-      userName={firstName}
-      xp={p.xp}
-      completedDilemaIds={p.completedDilemaIds}
-      completedActivities={p.completedActivities}
-      onNavigate={(r) => router.push(STUDENT_PATHS[r])}
-    />
-  );
+  return <DashboardStudent userName={firstName} onNavigate={(r) => router.push(STUDENT_PATHS[r])} />;
 }
 
 export function StudentDilemas() {
-  const p = useStudentProgress();
-  return (
-    <DilemasView
-      xp={p.xp}
-      completedDilemaIds={p.completedDilemaIds}
-      onUpdateXp={p.updateXp}
-      onCompleteDilema={p.completeDilema}
-    />
-  );
+  return <DilemasView />;
 }
 
 export function StudentActividades() {
-  const p = useStudentProgress();
-  return (
-    <ActividadesView
-      xp={p.xp}
-      completedActivities={p.completedActivities}
-      onUpdateXp={p.updateXp}
-      onCompleteActivity={p.completeActivity}
-    />
-  );
+  return <ActividadesView />;
 }
 
 export function StudentGlosario() {
@@ -72,10 +46,7 @@ export function StudentGlosario() {
 }
 
 export function StudentInsignias() {
-  const p = useStudentProgress();
-  return (
-    <InsigniasView xp={p.xp} completedDilemaIds={p.completedDilemaIds} completedActivities={p.completedActivities} />
-  );
+  return <InsigniasView />;
 }
 
 export function StudentLexis() {
@@ -94,8 +65,7 @@ export function StudentLexis() {
 }
 
 export function StudentPerfil() {
-  const p = useStudentProgress();
-  return <PerfilView xp={p.xp} />;
+  return <PerfilView />;
 }
 
 export function StudentBusqueda() {

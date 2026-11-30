@@ -1,197 +1,226 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import {
-  Flame,
-  ArrowRight,
-  Shield,
-  Landmark,
-  Lock,
-  ClipboardCheck,
-  GitBranch,
-  BookOpen,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Flame } from 'lucide-react';
+import { api, errorMessage } from '@/lib/api';
 import { LexisMascot } from '@/components/brand/LexisMascot';
 import { BadgeHex } from '@/components/brand/BadgeHex';
-import { BADGES_LIST, INITIAL_DILEMAS } from '@/data/mockLexCode';
 import { StudentRoute } from '@/types/lexcode';
-import { levelInfo, type FullProfile } from '@/lib/types';
-import { api } from '@/lib/api';
+import {
+  ACTIVITY_LABELS,
+  AREA_LABELS,
+  timeAgo,
+  type Group,
+  type StudentDashboard,
+  type TeacherComment,
+} from '@/lib/learning';
+import { ErrorState, Loading, Notice, useApiData, type Paged } from '@/components/ui';
 
 interface DashboardStudentProps {
   userName: string;
-  xp: number;
-  completedDilemaIds?: string[];
-  completedActivities?: string[];
   onNavigate: (route: StudentRoute) => void;
 }
 
-export const DashboardStudent: React.FC<DashboardStudentProps> = ({
-  userName,
-  xp,
-  completedDilemaIds = [],
-  completedActivities = [],
-  onNavigate,
-}) => {
-  const firstName = userName.split(' ')[0] || '';
-  const lvl = levelInfo(xp);
-  const [streakDays, setStreakDays] = useState<number | null>(null);
+const card = 'bg-surface border border-line rounded-2xl p-5 sm:p-6';
 
-  useEffect(() => {
-    api<FullProfile>('/profile')
-      .then((p) => setStreakDays(p.current_streak ?? 0))
-      .catch(() => setStreakDays(null));
-  }, []);
-  const activityGroups = ['memorama', 'cloze', 'quiz'];
-  const activitiesDone = activityGroups.filter((g) =>
-    g === 'quiz' ? completedActivities.some((id) => id.startsWith('quiz-')) : completedActivities.includes(g),
-  ).length;
-  const completedMissions = completedDilemaIds.length + activitiesDone;
-  const totalMissions = INITIAL_DILEMAS.length + activityGroups.length;
-  const missionsPct = Math.round((completedMissions / totalMissions) * 100);
+/** Unirse a un grupo con el código de 8 caracteres que da el docente. */
+const JoinGroup: React.FC<{ onJoined: () => void }> = ({ onJoined }) => {
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
-  const earnedPreview = BADGES_LIST.filter((b) => b.earned).slice(0, 2);
+  const join = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setNotice(null);
+    try {
+      await api('/groups/join', { method: 'POST', body: { inviteCode: code.trim().toUpperCase() } });
+      setNotice({ kind: 'ok', text: 'Ya estás en el grupo.' });
+      setCode('');
+      onJoined();
+    } catch (err) {
+      setNotice({ kind: 'error', text: errorMessage(err) });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 max-w-7xl items-start">
+    <form onSubmit={join} className="space-y-3">
+      <label htmlFor="invite-code" className="block text-sm text-ink-muted">
+        Escribe el código que te dio tu docente.
+      </label>
+      <div className="flex gap-2">
+        <input
+          id="invite-code"
+          value={code}
+          onChange={(e) => setCode(e.target.value.toUpperCase())}
+          maxLength={8}
+          placeholder="TIID7A26"
+          autoComplete="off"
+          className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-sunken border text-sm text-white tracking-widest uppercase placeholder-ink-subtle"
+        />
+        <button
+          type="submit"
+          disabled={busy || code.trim().length !== 8}
+          className="h-10 px-4 rounded-lg bg-accent text-black text-sm font-semibold disabled:opacity-50 cursor-pointer"
+        >
+          Unirme
+        </button>
+      </div>
+      {notice && <Notice kind={notice.kind} text={notice.text} />}
+    </form>
+  );
+};
+
+export const DashboardStudent: React.FC<DashboardStudentProps> = ({ userName, onNavigate }) => {
+  const { data: d, error, loading, reload } = useApiData<StudentDashboard>('/dashboard/student');
+  const groups = useApiData<Group[]>('/groups');
+  const comments = useApiData<Paged<TeacherComment>>('/comments?pageSize=3');
+
+  if (loading && !d) return <Loading />;
+  if (error || !d) return <ErrorState message={error ?? 'No se pudo cargar tu inicio'} onRetry={reload} />;
+
+  const { xp, streak, missions } = d;
+  const pct = xp.nextLevelXp === null ? 100 : Math.round(((xp.total - xp.levelMinXp) / (xp.nextLevelXp - xp.levelMinXp)) * 100);
+  const missionsPct = missions.total ? Math.round((missions.completed / missions.total) * 100) : 0;
+
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 max-w-7xl items-start">
       <div className="xl:col-span-8 space-y-6">
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
+        {/* Saludo, nivel y racha */}
+        <div className={`${card} flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5`}>
           <div className="flex items-center gap-4 min-w-0">
             <div className="w-16 h-16 rounded-full bg-accent-soft border-2 border-accent flex items-center justify-center shrink-0">
               <LexisMascot expression="happy" animated={false} className="w-12 h-14" />
             </div>
-
             <div className="min-w-0 flex-1">
-              <h1 className="text-xl sm:text-2xl font-bold text-white">¡Hola de nuevo, {firstName}!</h1>
+              <h1 className="text-xl sm:text-2xl font-bold text-white">¡Hola de nuevo, {userName}!</h1>
               <p className="text-sm text-ink-muted mt-0.5">
-                Nivel {lvl.level}: {lvl.title}
+                Nivel {xp.level}: {xp.levelTitle}
               </p>
-
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <div
-                  className="w-full max-w-56 h-2 rounded-full bg-line-strong overflow-hidden"
+                  className="w-full max-w-56 h-2 rounded-full bg-surface-raised overflow-hidden"
                   role="progressbar"
-                  aria-label={`Avance al nivel ${lvl.level + 1}`}
-                  aria-valuenow={lvl.pct}
+                  aria-label="Avance al siguiente nivel"
+                  aria-valuenow={pct}
                   aria-valuemin={0}
                   aria-valuemax={100}
                 >
-                  <div className="h-full bg-accent rounded-full" style={{ width: `${Math.max(2, lvl.pct)}%` }} />
+                  <div className="h-full bg-accent rounded-full" style={{ width: `${Math.max(2, pct)}%` }} />
                 </div>
                 <span className="text-xs font-semibold text-accent whitespace-nowrap">
-                  {lvl.next === null
-                    ? `${xp.toLocaleString('es-MX')} XP · nivel máximo`
-                    : `${lvl.remaining.toLocaleString('es-MX')} XP para el nivel ${lvl.level + 1}`}
+                  {xp.nextLevelXp === null
+                    ? `${xp.total.toLocaleString('es-MX')} XP · nivel máximo`
+                    : `${(xp.nextLevelXp - xp.total).toLocaleString('es-MX')} XP para el nivel ${xp.level + 1}`}
                 </span>
               </div>
             </div>
           </div>
-
-          {streakDays !== null && (
           <div className="bg-surface-sunken border border-line rounded-xl px-4 py-2.5 flex items-center gap-2.5 self-start sm:self-center">
             <Flame className="w-5 h-5 text-warning" aria-hidden="true" />
             <div>
-              {streakDays > 0 ? (
-                <>
-                  <div className="text-sm font-bold text-white">
-                    {streakDays} {streakDays === 1 ? 'día' : 'días'}
-                  </div>
-                  <div className="text-xs text-ink-subtle">de racha</div>
-                </>
-              ) : (
-                <>
-                  <div className="text-sm font-bold text-white">Sin racha</div>
-                  <div className="text-xs text-ink-subtle">Resuelve algo hoy</div>
-                </>
-              )}
+              <div className="text-sm font-bold text-white">
+                {streak.current > 0 ? `${streak.current} ${streak.current === 1 ? 'día' : 'días'}` : 'Sin racha'}
+              </div>
+              <div className="text-xs text-ink-subtle">
+                {streak.current > 0 ? `Récord: ${streak.longest}` : 'Resuelve algo hoy'}
+              </div>
             </div>
           </div>
-          )}
         </div>
 
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 space-y-5">
+        {/* Lo siguiente: dilema recomendado + misiones */}
+        <div className={`${card} space-y-5`}>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-ink-muted">Tu módulo actual</p>
+              <p className="text-sm text-ink-muted">Siguiente paso</p>
               <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                Ética Profesional y Protección de Datos
+                {d.recommendedDilemma ? d.recommendedDilemma.title : 'Practica con un quiz'}
               </h2>
+              {d.recommendedDilemma?.subtitle && <p className="text-sm text-ink-muted mt-1">{d.recommendedDilemma.subtitle}</p>}
             </div>
-
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-accent-soft text-accent shrink-0">
-              {completedMissions === totalMissions ? 'Completado' : completedMissions > 0 ? 'En progreso' : 'Por empezar'}
-            </span>
           </div>
-
-          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-            Aprende a aplicar la LFPDPPP, el aviso de privacidad y los principios de ética en el desarrollo de software mediante casos reales y simulaciones.
-          </p>
-
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-ink-muted">
-                {completedMissions} de {totalMissions} misiones completadas (4 dilemas y 3 actividades)
+                {missions.completed} de {missions.total} módulos completados
               </span>
               <span className="font-bold text-accent">{missionsPct}%</span>
             </div>
-            <div className="w-full h-2 rounded-full bg-line-strong overflow-hidden">
-              <div
-                className="h-full bg-accent rounded-full"
-                style={{ width: `${missionsPct}%` }}
-              />
+            <div className="w-full h-2 rounded-full bg-surface-raised overflow-hidden">
+              <div className="h-full bg-accent rounded-full" style={{ width: `${missionsPct}%` }} />
             </div>
           </div>
-
-          <div className="pt-1 flex justify-end">
+          <div className="flex justify-end">
             <button
               type="button"
-              onClick={() => onNavigate('dilemas')}
-              className="inline-flex items-center gap-2 bg-accent text-black font-bold text-xs px-5 py-3 rounded-xl hover:brightness-105 transition cursor-pointer"
+              onClick={() => onNavigate(d.recommendedDilemma ? 'dilemas' : 'actividades')}
+              className="inline-flex items-center gap-2 bg-accent text-black font-semibold text-sm px-5 py-3 rounded-lg hover:brightness-105 cursor-pointer"
             >
-              <span>Continuar aprendiendo</span>
-              <ArrowRight className="w-4 h-4" />
+              {d.recommendedDilemma ? 'Resolver el dilema' : 'Ir a actividades'}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
+        {/* Avance por ruta */}
+        <section className={card} aria-labelledby="paths-title">
+          <h2 id="paths-title" className="text-base font-bold text-white">
+            Tus rutas
+          </h2>
+          <ul className="mt-4 space-y-4">
+            {d.paths.map((p) => {
+              const pp = p.total ? Math.round((p.completed / p.total) * 100) : 0;
+              return (
+                <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 items-center">
+                  <span className="text-sm text-white">
+                    {p.title} <span className="text-ink-subtle">· {AREA_LABELS[p.area]}</span>
+                  </span>
+                  <span className="text-sm text-ink-muted tabular-nums">
+                    {p.completed}/{p.total}
+                  </span>
+                  <div className="col-span-2 h-1.5 rounded-full bg-surface-raised overflow-hidden">
+                    <div className="h-full bg-accent rounded-full" style={{ width: `${pp}%` }} />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-5">
+          <div className={`${card} flex flex-col justify-between gap-5`}>
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-white">Actividades</h3>
-              <p className="text-xs text-ink-muted leading-relaxed">
-                Pon a prueba tus conocimientos con memorama, completar frases y quizzes contra reloj.
-              </p>
+              <p className="text-sm text-ink-muted leading-relaxed">Quizzes, memorama y completa la frase.</p>
             </div>
-
             <button
               type="button"
               onClick={() => onNavigate('actividades')}
-              className="w-full h-11 rounded-xl bg-surface-raised border border-line text-xs font-bold text-white hover:border-accent hover:text-accent transition cursor-pointer"
+              className="w-full h-11 rounded-lg bg-surface-raised border border-line text-sm font-semibold text-white hover:border-accent cursor-pointer"
             >
               Ir a actividades
             </button>
           </div>
-
-          <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-5">
+          <div className={`${card} flex flex-col justify-between gap-5`}>
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-white">Glosario y Lexis</h3>
-              <p className="text-xs text-ink-muted leading-relaxed">
-                Busca conceptos legales o pregúntale a Lexis tus dudas de ética y ciberseguridad.
-              </p>
+              <p className="text-sm text-ink-muted leading-relaxed">Busca conceptos o pregúntale a Lexis.</p>
             </div>
-
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('glosario')}
-                className="h-11 rounded-xl bg-surface-raised border border-line text-xs font-bold text-white hover:border-accent transition cursor-pointer"
+                className="h-11 rounded-lg bg-surface-raised border border-line text-sm font-semibold text-white hover:border-accent cursor-pointer"
               >
                 Glosario
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('chatbot')}
-                className="h-11 rounded-xl bg-surface-raised border border-line text-xs font-bold text-accent hover:bg-accent-soft/50 transition cursor-pointer"
+                className="h-11 rounded-lg bg-surface-raised border border-line text-sm font-semibold text-accent hover:border-accent cursor-pointer"
               >
                 Preguntar a Lexis
               </button>
@@ -201,85 +230,86 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
       </div>
 
       <div className="xl:col-span-4 space-y-6">
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* Grupo y avisos del docente */}
+        <section className={`${card} space-y-4`} aria-labelledby="group-title">
+          <h2 id="group-title" className="text-base font-bold text-white">
+            Tu grupo
+          </h2>
+          {groups.data?.length ? (
+            <>
+              <p className="text-sm text-ink-soft">
+                {groups.data.map((g) => g.name).join(', ')}
+                {groups.data[0]?.subject && <span className="text-ink-muted"> · {groups.data[0].subject}</span>}
+              </p>
+              {comments.data?.items.length ? (
+                <ul className="space-y-3">
+                  {comments.data.items.map((c) => (
+                    <li key={c.id} className="border-l-2 border-accent pl-3">
+                      <p className="text-sm text-white leading-relaxed">{c.body}</p>
+                      <p className="text-xs text-ink-subtle mt-1">{timeAgo(c.created_at)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-ink-muted">Tu docente aún no te ha dejado comentarios.</p>
+              )}
+            </>
+          ) : (
+            <JoinGroup
+              onJoined={() => {
+                groups.reload();
+                comments.reload();
+              }}
+            />
+          )}
+        </section>
+
+        <section className={`${card} space-y-4`}>
+          <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-bold text-white">Insignias recientes</h2>
             <button
               type="button"
               onClick={() => onNavigate('insignias')}
-              className="text-xs font-semibold text-accent hover:underline inline-flex items-center gap-1 cursor-pointer px-2 py-2 -mr-2"
+              className="text-sm font-semibold text-accent hover:underline px-2 py-2 -mr-2 cursor-pointer"
             >
-              <span>Ver todas</span>
+              Ver todas
             </button>
           </div>
+          {d.recentBadges.length ? (
+            <div className="grid grid-cols-2 gap-4">
+              {d.recentBadges.map((b) => (
+                <div key={b.code} className="bg-surface-sunken border border-line rounded-xl p-4 flex flex-col items-center">
+                  <BadgeHex badge={{ id: b.code, title: b.title, earned: true, theme: 'yellow' }} size="sm" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-ink-muted">Termina tu primer quiz para ganar tu primera insignia.</p>
+          )}
+        </section>
 
-          <div className="grid grid-cols-2 gap-4 pt-1">
-            {earnedPreview.map((badge) => (
-              <div
-                key={badge.id}
-                className="bg-surface-sunken border border-line rounded-xl p-4 flex flex-col items-center text-center"
-              >
-                <BadgeHex badge={badge} size="sm" />
-              </div>
-            ))}
-          </div>
-
-        </div>
-
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-white">Ruta de dilemas</h2>
-            <span className="text-xs font-bold text-accent">
-              {completedDilemaIds.length} / {INITIAL_DILEMAS.length}
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {INITIAL_DILEMAS.map((d, idx) => {
-              const isDone = completedDilemaIds.includes(d.id);
-              const isUnlocked =
-                idx === 0 || completedDilemaIds.includes(INITIAL_DILEMAS[idx - 1].id);
-              const Icon =
-                idx === 0
-                  ? Shield
-                  : idx === 1
-                    ? Landmark
-                    : idx === 2
-                      ? ClipboardCheck
-                      : idx === 3
-                        ? GitBranch
-                        : idx === 4
-                          ? BookOpen
-                          : Lock;
-
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  disabled={!isUnlocked}
-                  onClick={() => onNavigate('dilemas')}
-                  className={`w-full rounded-xl px-4 py-3 border text-left flex items-center justify-between gap-3 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
-                    isDone
-                      ? 'bg-accent-soft/35 border-accent/50 text-white'
-                      : 'bg-surface-sunken border-line text-ink-soft hover:border-line-strong'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Icon className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-semibold truncate">{d.title}</span>
+        <section className={`${card} space-y-4`}>
+          <h2 className="text-base font-bold text-white">Actividad reciente</h2>
+          {d.recentActivity.length ? (
+            <ul className="divide-y divide-line">
+              {d.recentActivity.map((a, i) => (
+                <li key={`${a.finishedAt}-${i}`} className="py-3 first:pt-0 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm text-white truncate">{a.title}</p>
+                    <p className="text-xs text-ink-subtle">
+                      {ACTIVITY_LABELS[a.activity]} · {timeAgo(a.finishedAt)}
+                    </p>
                   </div>
-                  <span
-                    className={`text-xs font-semibold shrink-0 inline-flex items-center gap-1 ${
-                      isDone ? 'text-success' : isUnlocked ? 'text-accent' : 'text-ink-subtle'
-                    }`}
-                  >
-                    {isDone ? '✔ Completado' : isUnlocked ? 'Disponible' : (<><Lock className="w-3 h-3" aria-hidden="true" /> Bloqueado</>)}
+                  <span className={`text-sm font-semibold shrink-0 ${a.xp >= 0 ? 'text-success' : 'text-danger'}`}>
+                    {a.xp >= 0 ? `+${a.xp}` : a.xp} XP
                   </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-ink-muted">Aquí verás tus últimos quizzes y dilemas.</p>
+          )}
+        </section>
       </div>
     </div>
   );

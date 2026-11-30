@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Flame } from 'lucide-react';
 import { api, errorMessage } from '@/lib/api';
 import { LexisMascot } from '@/components/brand/LexisMascot';
+import { RoleRequestBanner } from '@/components/student/RoleRequestBanner';
 import { BadgeHex } from '@/components/brand/BadgeHex';
 import { StudentRoute } from '@/types/lexcode';
 import {
@@ -287,6 +288,8 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({ userName, on
             <p className="text-sm text-ink-muted">Termina tu primer quiz para ganar tu primera insignia.</p>
           )}
         </section>
+
+        <RoleRequestBanner />
 
         <section className={`${card} space-y-4`}>
           <h2 className="text-base font-bold text-white">Actividad reciente</h2>

@@ -36,6 +36,7 @@ export type AdminRoute =
   | 'bitacora'
   | 'trampas'
   | 'constancias'
+  | 'solicitudes'
   | 'perfil';
 
 export type TeacherRoute = 'dashboard' | 'alumnos' | 'modulos' | 'configuracion';

@@ -18,6 +18,7 @@ import {
   ScrollText,
   TimerOff,
   BadgeCheck,
+  UserCheck,
 } from 'lucide-react';
 import Link from 'next/link';
 import { AdminRoute, StudentRoute, TeacherRoute, UserRole } from '@/types/lexcode';
@@ -69,6 +70,7 @@ const adminNav: NavItem<AdminRoute>[] = [
   { id: 'documentos', label: 'Documentos legales', icon: <FileText className="w-4 h-4" /> },
   { id: 'trampas', label: 'Intentos sospechosos', icon: <TimerOff className="w-4 h-4" /> },
   { id: 'constancias', label: 'Constancias', icon: <BadgeCheck className="w-4 h-4" /> },
+  { id: 'solicitudes', label: 'Solicitudes docentes', icon: <UserCheck className="w-4 h-4" /> },
   { id: 'bitacora', label: 'Bitácora', icon: <ScrollText className="w-4 h-4" /> },
   { id: 'perfil', label: 'Mi perfil', icon: <User className="w-4 h-4" /> },
 ];

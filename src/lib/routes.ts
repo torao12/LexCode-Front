@@ -29,6 +29,7 @@ export const ADMIN_PATHS: Record<AdminRoute, string> = {
   bitacora: '/admin/bitacora',
   trampas: '/admin/trampas',
   constancias: '/admin/constancias',
+  solicitudes: '/admin/solicitudes',
   perfil: '/admin/perfil',
 };
 
@@ -72,6 +73,7 @@ export const TITLES: Record<UserRole, Record<string, string>> = {
     bitacora: 'Bitácora',
     trampas: 'Intentos sospechosos',
     constancias: 'Constancias',
+    solicitudes: 'Solicitudes docentes',
     perfil: 'Mi perfil',
   },
 };

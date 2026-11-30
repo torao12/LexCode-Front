@@ -1,429 +1,291 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, UserPlus, X } from 'lucide-react';
-import { TeacherStudent } from '@/types/lexcode';
-import { apiRequest, getAccessToken } from '@/lib/apiClient';
+import React, { useState } from 'react';
+import { Copy, MessageSquare, UserMinus } from 'lucide-react';
+import { api, errorMessage } from '@/lib/api';
+import { timeAgo, type Group, type GroupStudent } from '@/lib/learning';
+import { Button, Card, EmptyState, ErrorState, Field, inputClass, Loading, Notice, useApiData } from '@/components/ui';
 
-interface AlumnosViewProps {
-  students: TeacherStudent[];
-  onSyncStudents?: (list: TeacherStudent[]) => void;
-  onAddStudent: (student: Omit<TeacherStudent, 'id'>) => void;
-}
+type Msg = { kind: 'ok' | 'error'; text: string } | null;
 
-interface RawAdminUser {
-  id?: string;
-  fullName?: string;
-  full_name?: string;
-  name?: string;
-  email?: string;
-  student_number?: string | null;
-  matricula?: string;
-  major?: string | null;
-  semester?: number | null;
-  xp_total?: number;
-  level?: number;
-  status?: string;
-  role?: string;
-}
+const CreateGroup: React.FC<{ onCreated: (g: Group) => void; onCancel: () => void }> = ({ onCreated, onCancel }) => {
+  const [name, setName] = useState('');
+  const [subject, setSubject] = useState('');
+  const [term, setTerm] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<Msg>(null);
 
-interface AdminUsersApiResponse {
-  items?: RawAdminUser[];
-  users?: RawAdminUser[];
-  data?:
-    | RawAdminUser[]
-    | {
-        items?: RawAdminUser[];
-        users?: RawAdminUser[];
-      };
-}
-
-export const AlumnosView: React.FC<AlumnosViewProps> = ({
-  students,
-  onSyncStudents,
-  onAddStudent,
-}) => {
-  const [selectedGroup, setSelectedGroup] = useState<string>('Todos');
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [statusFeedback, setStatusFeedback] = useState<string>('');
-
-  const [newName, setNewName] = useState<string>('');
-  const [newMatricula, setNewMatricula] = useState<string>('');
-  const [newGroup, setNewGroup] = useState<string>('TIID-7A');
-  const [newStatus, setNewStatus] = useState<'Activo' | 'Pendiente'>('Activo');
-
-  const hasSyncedOnce = useRef(false);
-  const syncCallbackRef = useRef(onSyncStudents);
-  syncCallbackRef.current = onSyncStudents;
-
-  useEffect(() => {
-    if (hasSyncedOnce.current) return;
-    hasSyncedOnce.current = true;
-
-    const token = getAccessToken();
-    if (!token || !syncCallbackRef.current) return;
-
-    let active = true;
-    apiRequest<AdminUsersApiResponse>('/admin/users')
-      .then((res) => {
-        if (!active || !syncCallbackRef.current) return;
-        const list = Array.isArray(res)
-          ? res
-          : Array.isArray(res?.data)
-            ? res.data
-            : res?.data?.items ||
-              res?.data?.users ||
-              res?.items ||
-              res?.users ||
-              [];
-
-        if (list.length > 0) {
-          const mapped: TeacherStudent[] = list.map((u, idx) => {
-            const avgFromXp =
-              typeof u.xp_total === 'number' && u.xp_total > 0
-                ? Math.min(100, Number((75 + (u.xp_total / 1000) * 2.5).toFixed(1)))
-                : 90.0;
-
-            return {
-              id: u.id || `api-u-${idx}`,
-              name:
-                u.full_name ||
-                u.fullName ||
-                u.name ||
-                u.email ||
-                `Usuario ${idx + 1}`,
-              matricula: u.student_number || u.matricula || `UP240${100 + idx}`,
-              currentModule:
-                u.role === 'admin'
-                  ? 'Panel Administración'
-                  : u.role === 'teacher'
-                    ? 'Gestión Docente'
-                    : u.semester
-                      ? `Módulo 3 · Semestre ${u.semester}`
-                      : 'Módulo 3: Dilemas Éticos',
-              average: avgFromXp,
-              status:
-                (u.status || '').toLowerCase() === 'pending' ||
-                (u.status || '').toLowerCase() === 'pendiente'
-                  ? 'Pendiente'
-                  : 'Activo',
-              group: idx % 2 === 0 ? 'TIID-7A' : 'TIID-7B',
-            };
-          });
-          syncCallbackRef.current(mapped);
-        }
-      })
-      .catch(() => {
-        // Sin sesión válida o endpoint restringido: conserva lista local
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const visibleStudents =
-    selectedGroup === 'Todos'
-      ? students
-      : students.filter((s) => s.group === selectedGroup);
-
-  const handleOpenModal = () => {
-    setNewName('');
-    setNewMatricula('');
-    setNewGroup(selectedGroup === 'Todos' ? 'TIID-7A' : selectedGroup);
-    setNewStatus('Activo');
-    setIsModalOpen(true);
-  };
-
-  const handleSaveStudent = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newName.trim() || !newMatricula.trim()) return;
-
-    const cleanName = newName.trim();
-    const cleanMatricula = newMatricula.trim();
-    const targetGroup = newGroup || 'TIID-7A';
-
-    onAddStudent({
-      name: cleanName,
-      matricula: cleanMatricula,
-      currentModule: 'Módulo 1: Introducción',
-      average: 85.0,
-      status: newStatus,
-      group: targetGroup,
-    });
-
-    setIsModalOpen(false);
-    setStatusFeedback(`Alumno "${cleanName}" (${cleanMatricula}) agregado a ${targetGroup}.`);
-    setTimeout(() => setStatusFeedback(''), 3000);
-
-    const token = getAccessToken();
-    if (token) {
-      try {
-        await apiRequest('/admin/users', {
-          method: 'POST',
-          body: JSON.stringify({
-            full_name: cleanName,
-            student_number: cleanMatricula,
-            status: newStatus === 'Activo' ? 'active' : 'pending',
-          }),
-        });
-      } catch {
-        // Si el backend rechaza el POST (405), queda guardado localmente
-      }
+    setBusy(true);
+    setMsg(null);
+    try {
+      const g = await api<Group>('/groups', {
+        method: 'POST',
+        body: { name: name.trim(), subject: subject.trim() || null, term: term.trim() || null },
+      });
+      onCreated(g);
+    } catch (err) {
+      setMsg({ kind: 'error', text: errorMessage(err) });
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <div className="max-w-6xl space-y-4">
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Alumnos</h1>
-        <p className="text-sm text-ink-muted mt-1">Tu grupo, su módulo actual y su promedio.</p>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
-        <div className="text-xs text-accent font-medium min-h-[16px]">
-          {statusFeedback}
+    <Card className="p-5 sm:p-6">
+      <form onSubmit={submit} className="space-y-4">
+        <h2 className="text-lg font-bold text-white">Nuevo grupo</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Field label="Nombre" htmlFor="g-name">
+            <input id="g-name" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="TIID-7A" required minLength={3} />
+          </Field>
+          <Field label="Materia (opcional)" htmlFor="g-subject">
+            <input id="g-subject" value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass} placeholder="Ética y Legislación Informática" />
+          </Field>
+          <Field label="Periodo (opcional)" htmlFor="g-term">
+            <input id="g-term" value={term} onChange={(e) => setTerm(e.target.value)} className={inputClass} placeholder="2026-3" />
+          </Field>
         </div>
-      </div>
-
-      <div className="bg-surface-sunken border border-line rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="relative">
-            <select
-              aria-label="Filtrar por grupo"
-              value={selectedGroup}
-              onChange={(e) => setSelectedGroup(e.target.value)}
-              className="appearance-none bg-surface border border-line text-xs font-medium text-ink-muted rounded-lg pl-3.5 pr-9 py-2.5 focus:outline-none focus:border-accent cursor-pointer"
-            >
-              <option value="Todos">Grupo: Todos</option>
-              <option value="TIID-7A">Grupo: TIID-7A</option>
-              <option value="TIID-7B">Grupo: TIID-7B</option>
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-ink-subtle pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
-          </div>
-
-          <button
-            type="button"
-            onClick={handleOpenModal}
-            className="bg-accent text-black font-bold text-xs px-4 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
-          >
-            Registrar alumno
-          </button>
+        {msg && <Notice kind={msg.kind} text={msg.text} />}
+        <div className="flex justify-end gap-2">
+          <Button variant="ghost" onClick={onCancel}>
+            Cancelar
+          </Button>
+          <Button type="submit" disabled={busy}>
+            {busy ? 'Creando…' : 'Crear grupo'}
+          </Button>
         </div>
+      </form>
+    </Card>
+  );
+};
 
-        {visibleStudents.length === 0 ? (
-          <div className="py-10 flex flex-col items-center">
-            <div className="w-full overflow-x-auto"><div className="min-w-[640px] grid grid-cols-5 text-xs font-semibold uppercase tracking-wider text-ink-subtle pb-3 border-b border-line">
-              <span>NOMBRE DEL ALUMNO</span>
-              <span>MATRÍCULA</span>
-              <span>MÓDULO ACTUAL</span>
-              <span>PROMEDIO</span>
-              <span>ESTATUS</span>
-            </div></div>
+const StudentRow: React.FC<{ s: GroupStudent; groupId: string; onRemoved: () => void }> = ({ s, groupId, onRemoved }) => {
+  const [mode, setMode] = useState<'idle' | 'comment' | 'remove'>('idle');
+  const [body, setBody] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<Msg>(null);
 
-            <div className="mt-5 sm:mt-10 w-full max-w-md bg-surface border border-line rounded-2xl py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center text-center space-y-4">
-              <UserPlus className="w-8 h-8 text-ink-subtle" />
-              <div>
-                <h2 className="text-base font-bold text-white">No hay alumnos registrados</h2>
-                <p className="text-xs text-ink-subtle mt-1">
-                  Comienza agregando un estudiante a este grupo.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleOpenModal}
-                className="bg-accent text-black font-bold text-xs px-5 py-2.5 rounded-lg hover:brightness-105 transition cursor-pointer"
-              >
-                Registrar alumno
-              </button>
-            </div>
+  const comment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await api(`/groups/${groupId}/comments`, { method: 'POST', body: { studentId: s.student_id, body: body.trim() } });
+      setMsg({ kind: 'ok', text: 'Comentario enviado.' });
+      setBody('');
+      setMode('idle');
+    } catch (err) {
+      setMsg({ kind: 'error', text: errorMessage(err) });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = async () => {
+    setBusy(true);
+    try {
+      await api(`/groups/${groupId}/members/${s.student_id}`, { method: 'DELETE' });
+      onRemoved();
+    } catch (err) {
+      setMsg({ kind: 'error', text: errorMessage(err) });
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <tr className="border-b border-line last:border-0 align-top">
+        <td className="px-4 py-3.5">
+          <p className="font-semibold text-white">{s.full_name}</p>
+          <p className="text-xs text-ink-muted">{s.student_number ?? 'Sin matrícula'}</p>
+        </td>
+        <td className="px-4 py-3.5 text-sm text-ink-soft">
+          {s.level} <span className="text-xs text-ink-muted">· {s.xp_total.toLocaleString('es-MX')} XP</span>
+        </td>
+        <td className="px-4 py-3.5 text-sm font-semibold text-white tabular-nums">
+          {s.average_score === null ? <span className="text-ink-muted font-normal">—</span> : Number(s.average_score).toFixed(1)}
+        </td>
+        <td className="px-4 py-3.5 text-sm text-ink-soft">
+          {s.modules_completed}
+          {s.current_module && <span className="block text-xs text-ink-muted">{s.current_module}</span>}
+        </td>
+        <td className="px-4 py-3.5 text-xs text-ink-muted">{s.last_activity_at ? timeAgo(s.last_activity_at) : 'Sin actividad'}</td>
+        <td className="px-4 py-3.5">
+          <div className="flex justify-end gap-2">
+            <Button small variant="outline" aria-label={`Comentar a ${s.full_name}`} onClick={() => setMode(mode === 'comment' ? 'idle' : 'comment')}>
+              <MessageSquare className="w-3.5 h-3.5" />
+            </Button>
+            {mode === 'remove' ? (
+              <>
+                <Button small variant="ghost" onClick={() => setMode('idle')}>
+                  No
+                </Button>
+                <Button small variant="danger" disabled={busy} onClick={() => void remove()}>
+                  Sí, quitar
+                </Button>
+              </>
+            ) : (
+              <Button small variant="ghost" aria-label={`Quitar a ${s.full_name} del grupo`} onClick={() => setMode('remove')}>
+                <UserMinus className="w-3.5 h-3.5" />
+              </Button>
+            )}
           </div>
-        ) : (
-          <>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-line text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                    <th className="py-3 pr-4">NOMBRE DEL ALUMNO</th>
-                    <th className="py-3 px-4">MATRÍCULA</th>
-                    <th className="py-3 px-4">MÓDULO ACTUAL</th>
-                    <th className="py-3 px-4">PROMEDIO</th>
-                    <th className="py-3 pl-4">ESTATUS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line text-xs sm:text-sm">
-                  {visibleStudents.map((student) => (
-                    <tr key={student.id} className="hover:bg-surface transition">
-                      <td className="py-2.5 sm:py-4 pr-3 sm:pr-4 font-semibold text-white">
-                        {student.name}
-                      </td>
-                      <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-ink-subtle">{student.matricula}</td>
-                      <td className="py-2.5 sm:py-4 px-2.5 sm:px-4 text-ink-muted">
-                        {student.currentModule}
-                      </td>
-                      <td
-                        className={`py-2.5 sm:py-4 px-2.5 sm:px-4 font-bold ${
-                          student.average >= 80 ? 'text-accent' : 'text-ink-muted'
-                        }`}
-                      >
-                        {student.average.toFixed(1)}
-                      </td>
-                      <td className="py-2.5 sm:py-4 pl-3 sm:pl-4">
-                        {student.status === 'Activo' ? (
-                          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-success/10 text-success">
-                            Activo
-                          </span>
-                        ) : (
-                          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-warning/10 text-warning">
-                            Pendiente
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-xs text-ink-subtle">
-              <span>
-                Mostrando {visibleStudents.length} de {students.length} estudiantes
-              </span>
-
-            </div>
-          </>
-        )}
-      </div>
-
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-registrar-alumno-title"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4"
-        >
-          <form
-            onSubmit={handleSaveStudent}
-            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface border border-line rounded-2xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 shadow-2xl"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2
-                  id="modal-registrar-alumno-title"
-                  className="text-xl font-bold text-white"
-                >
-                  Registrar Nuevo Alumno
-                </h2>
-                <p className="text-xs text-ink-subtle mt-1">
-                  Ingresa los datos académicos del estudiante.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                aria-label="Cerrar modal"
-                className="w-9 h-9 rounded-lg bg-surface-raised border border-line flex items-center justify-center text-ink-muted hover:text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div>
-              <label
-                htmlFor="student-name"
-                className="block text-xs font-semibold text-ink-muted mb-2"
-              >
-                NOMBRE DEL ALUMNO
-              </label>
-              <input
-                id="student-name"
-                type="text"
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                placeholder="Ej. María Fernanda López"
-                className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div>
-                <label
-                  htmlFor="student-matricula"
-                  className="block text-xs font-semibold text-ink-muted mb-2"
-                >
-                  MATRÍCULA
+        </td>
+      </tr>
+      {(mode === 'comment' || msg) && (
+        <tr className="border-b border-line">
+          <td colSpan={6} className="px-4 pb-4">
+            {mode === 'comment' && (
+              <form onSubmit={comment} className="flex gap-2">
+                <label htmlFor={`c-${s.student_id}`} className="sr-only">
+                  Comentario para {s.full_name}
                 </label>
                 <input
-                  id="student-matricula"
-                  type="text"
-                  value={newMatricula}
-                  onChange={(e) => setNewMatricula(e.target.value)}
-                  placeholder="Ej. UP240350"
-                  className="w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent"
+                  id={`c-${s.student_id}`}
+                  value={body}
+                  onChange={(e) => setBody(e.target.value)}
+                  placeholder={`Comentario para ${s.full_name.split(' ')[0]}`}
+                  className={inputClass}
+                  required
+                  maxLength={2000}
                 />
-              </div>
+                <Button type="submit" disabled={busy || !body.trim()}>
+                  Enviar
+                </Button>
+              </form>
+            )}
+            {msg && <Notice kind={msg.kind} text={msg.text} />}
+          </td>
+        </tr>
+      )}
+    </>
+  );
+};
 
-              <div>
-                <label
-                  htmlFor="student-group"
-                  className="block text-xs font-semibold text-ink-muted mb-2"
-                >
-                  GRUPO
-                </label>
-                <div className="relative">
-                  <select
-                    id="student-group"
-                    value={newGroup}
-                    onChange={(e) => setNewGroup(e.target.value)}
-                    className="appearance-none w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white focus:outline-none focus:border-accent cursor-pointer"
-                  >
-                    <option value="TIID-7A">TIID-7A</option>
-                    <option value="TIID-7B">TIID-7B</option>
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-ink-subtle pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                </div>
-              </div>
+const GroupDetail: React.FC<{ id: string }> = ({ id }) => {
+  const { data, error, loading, reload } = useApiData<Group & { students: GroupStudent[] }>(`/groups/${id}`);
+  const [copied, setCopied] = useState(false);
 
-              <div>
-                <label
-                  htmlFor="student-status"
-                  className="block text-xs font-semibold text-ink-muted mb-2"
-                >
-                  ESTATUS INICIAL
-                </label>
-                <div className="relative">
-                  <select
-                    id="student-status"
-                    value={newStatus}
-                    onChange={(e) =>
-                      setNewStatus(e.target.value as 'Activo' | 'Pendiente')
-                    }
-                    className="appearance-none w-full h-12 px-4 rounded-xl bg-surface-sunken border border-line text-sm font-medium text-success focus:outline-none focus:border-accent cursor-pointer"
-                  >
-                    <option value="Activo">Activo</option>
-                    <option value="Pendiente">Pendiente</option>
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-ink-subtle pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                </div>
-              </div>
-            </div>
+  if (loading && !data) return <Loading />;
+  if (error || !data) return <ErrorState message={error ?? 'No se encontró el grupo'} onRetry={reload} />;
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="h-12 rounded-xl bg-surface-raised border border-line text-sm font-semibold text-white hover:bg-line-strong transition cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="submit"
-                className="h-12 rounded-xl bg-accent text-black text-sm font-bold hover:brightness-105 transition cursor-pointer"
-              >
-                Guardar Alumno
-              </button>
-            </div>
-          </form>
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(data.invite_code ?? '');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Sin portapapeles: el código queda visible para copiarlo a mano.
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <Card className="p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-lg font-bold text-white">{data.name}</p>
+          <p className="text-sm text-ink-muted">
+            {[data.subject, data.term].filter(Boolean).join(' · ') || 'Sin materia'} · {data.students.length}{' '}
+            {data.students.length === 1 ? 'alumno' : 'alumnos'}
+          </p>
         </div>
+        {data.invite_code && (
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <p className="text-xs text-ink-muted">Código para unirse</p>
+              <p className="font-mono text-xl font-bold tracking-widest text-accent">{data.invite_code}</p>
+            </div>
+            <Button small variant="outline" onClick={() => void copy()} aria-label="Copiar código">
+              {copied ? '✔' : <Copy className="w-3.5 h-3.5" />}
+            </Button>
+          </div>
+        )}
+      </Card>
+
+      {!data.students.length ? (
+        <EmptyState message="Aún no hay alumnos. Comparte el código para que se unan desde su inicio." />
+      ) : (
+        <Card className="overflow-x-auto">
+          <table className="w-full text-sm min-w-[720px]">
+            <thead>
+              <tr className="text-left text-xs uppercase tracking-wider text-ink-subtle border-b border-line">
+                <th className="px-4 py-3 font-semibold">Alumno</th>
+                <th className="px-4 py-3 font-semibold">Nivel</th>
+                <th className="px-4 py-3 font-semibold">Promedio</th>
+                <th className="px-4 py-3 font-semibold">Módulos</th>
+                <th className="px-4 py-3 font-semibold">Última actividad</th>
+                <th className="px-4 py-3 font-semibold text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.students.map((s) => (
+                <StudentRow key={s.student_id} s={s} groupId={data.id} onRemoved={reload} />
+              ))}
+            </tbody>
+          </table>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+export const AlumnosView: React.FC = () => {
+  const { data, error, loading, reload } = useApiData<Group[]>('/groups');
+  const [selected, setSelected] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+
+  if (loading && !data) return <Loading />;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
+
+  const groups = (data ?? []).filter((g) => g.is_active);
+  const current = selected ?? groups[0]?.id ?? null;
+
+  return (
+    <div className="max-w-6xl space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Alumnos</h1>
+          <p className="text-sm text-ink-muted mt-1">Tus grupos, su avance y comentarios para cada alumno.</p>
+        </div>
+        {!creating && <Button onClick={() => setCreating(true)}>Nuevo grupo</Button>}
+      </div>
+
+      {creating && (
+        <CreateGroup
+          onCancel={() => setCreating(false)}
+          onCreated={(g) => {
+            setCreating(false);
+            setSelected(g.id);
+            reload();
+          }}
+        />
+      )}
+
+      {groups.length > 1 && (
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Grupos">
+          {groups.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              role="tab"
+              aria-selected={g.id === current}
+              onClick={() => setSelected(g.id)}
+              className={`px-4 py-2 rounded-lg border text-sm font-semibold cursor-pointer ${
+                g.id === current ? 'border-accent bg-accent-soft text-white' : 'border-line text-ink-muted hover:text-white'
+              }`}
+            >
+              {g.name}
+              {typeof g.student_count === 'number' && <span className="text-ink-muted font-normal"> · {g.student_count}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {current ? (
+        <GroupDetail key={current} id={current} />
+      ) : (
+        !creating && <EmptyState message="Todavía no tienes grupos. Crea uno para obtener su código de invitación." />
       )}
     </div>
   );

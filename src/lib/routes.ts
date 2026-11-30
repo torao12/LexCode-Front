@@ -59,7 +59,7 @@ export const TITLES: Record<UserRole, Record<string, string>> = {
     perfil: 'Perfil',
     busqueda: 'Búsqueda',
   },
-  teacher: { dashboard: 'Inicio', alumnos: 'Alumnos', modulos: 'Módulos', configuracion: 'Configuración' },
+  teacher: { dashboard: 'Inicio', alumnos: 'Alumnos', modulos: 'Contenido', configuracion: 'Configuración' },
   admin: {
     usuarios: 'Usuarios',
     arco: 'Solicitudes ARCO',

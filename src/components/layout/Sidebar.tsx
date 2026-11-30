@@ -54,7 +54,7 @@ const studentNav: NavItem<StudentRoute>[] = [
 const teacherNav: NavItem<TeacherRoute>[] = [
   { id: 'dashboard', label: 'Inicio', icon: <LayoutGrid className="w-4 h-4" /> },
   { id: 'alumnos', label: 'Alumnos', icon: <Users className="w-4 h-4" /> },
-  { id: 'modulos', label: 'Módulos', icon: <ClipboardCheck className="w-4 h-4" /> },
+  { id: 'modulos', label: 'Contenido', icon: <ClipboardCheck className="w-4 h-4" /> },
   { id: 'configuracion', label: 'Configuración', icon: <Settings className="w-4 h-4" /> },
 ];
 

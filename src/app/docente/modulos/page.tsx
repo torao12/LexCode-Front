@@ -5,7 +5,7 @@ import { TeacherModulos } from '../views';
 // esta sección por adelantado: se excluye de la validación de navegación instantánea.
 export const instant = false;
 
-export const metadata: Metadata = { title: 'Módulos' };
+export const metadata: Metadata = { title: 'Contenido' };
 
 export default function Page() {
   return <TeacherModulos />;

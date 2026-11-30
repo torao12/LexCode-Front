@@ -216,3 +216,46 @@ html[data-font='dyslexia'] {
 html[data-font='dyslexia'] .font-legal {
   font-style: normal;
 }
+
+/* ── Tema claro ─────────────────────────────────────────────────────────── */
+/* Se activa con [data-theme="light"] en <html> (seteado por ReadingPreferences) */
+[data-theme="light"] {
+  --color-canvas: #f5f5f5;
+  --color-surface-sunken: #e8e8e8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f0f0f0;
+  --color-line: #d4d4d4;
+  --color-line-strong: #a3a3a3;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #262626;
+  --color-ink-muted: #525252;
+  --color-ink-subtle: #737373;
+  --color-accent: #008880;
+  --color-accent-soft: #d4f5f2;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+}
+
+[data-theme="light"] body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* ── Escala de texto (WCAG 1.4.4 — Resize Text AA) ─────────────────────── */
+/* ReadingPreferences escribe --text-scale en :root (valor entre 0.875 y 1.25) */
+/* Tailwind usa rem, así que escalamos font-size de <html> */
+:root {
+  font-size: calc(16px * var(--text-scale, 1));
+}
+
+/* ── Fuente dislexia ─────────────────────────────────────────────────────── */
+/* Ya estaba; se mantiene */
+[data-font="dyslexia"] body,
+[data-font="dyslexia"] input,
+[data-font="dyslexia"] textarea,
+[data-font="dyslexia"] button {
+  font-family: var(--font-dyslexic), sans-serif !important;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+}

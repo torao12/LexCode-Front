@@ -45,7 +45,16 @@ const dyslexic = localFont({
 });
 
 // Aplica las preferencias guardadas antes de pintar, para que no parpadee.
-const PREFS_SCRIPT = `try{var p=JSON.parse(localStorage.getItem('lexcode.prefs')||'{}');var d=document.documentElement;if(p.font==='dyslexia')d.dataset.font='dyslexia';if(p.scale)d.style.setProperty('--text-scale',String(p.scale));}catch(e){}`;
+const PREFS_SCRIPT = `try{
+  var p=JSON.parse(localStorage.getItem('lexcode.prefs')||'{}');
+  var d=document.documentElement;
+  if(p.font==='dyslexia')d.dataset.font='dyslexia';
+  if(p.scale)d.style.setProperty('--text-scale',String(p.scale));
+  var t=p.theme||'dark';
+  if(t==='system')t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  d.dataset.theme=t;
+  if(p.lang)d.lang=p.lang;
+}catch(e){}`;
 
 export const metadata: Metadata = {
   title: {

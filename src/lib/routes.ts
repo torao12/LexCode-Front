@@ -27,6 +27,8 @@ export const ADMIN_PATHS: Record<AdminRoute, string> = {
   lexis: '/admin/lexis',
   documentos: '/admin/documentos',
   bitacora: '/admin/bitacora',
+  trampas: '/admin/trampas',
+  constancias: '/admin/constancias',
   perfil: '/admin/perfil',
 };
 
@@ -68,6 +70,8 @@ export const TITLES: Record<UserRole, Record<string, string>> = {
     lexis: 'Lexis',
     documentos: 'Documentos legales',
     bitacora: 'Bitácora',
+    trampas: 'Intentos sospechosos',
+    constancias: 'Constancias',
     perfil: 'Mi perfil',
   },
 };

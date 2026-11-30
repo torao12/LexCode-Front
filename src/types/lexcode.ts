@@ -34,6 +34,8 @@ export type AdminRoute =
   | 'lexis'
   | 'documentos'
   | 'bitacora'
+  | 'trampas'
+  | 'constancias'
   | 'perfil';
 
 export type TeacherRoute = 'dashboard' | 'alumnos' | 'modulos' | 'configuracion';

@@ -16,7 +16,7 @@ interface AuthViewProps {
 }
 
 const inputClass =
-  'w-full h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent';
+  'w-full min-w-0 max-w-full box-border h-11 px-4 rounded-xl bg-surface-sunken border border-line text-sm text-white placeholder-ink-subtle focus:outline-none focus:border-accent';
 
 /** Edad cumplida a partir de AAAA-MM-DD. */
 function ageFrom(birthDate: string): number | null {
@@ -223,7 +223,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     value={birthDate}
                     onChange={(e) => setBirthDate(e.target.value)}
                     autoComplete="bday"
-                    className={`${inputClass} [color-scheme:dark]`}
+                    className={`${inputClass} appearance-none block [color-scheme:dark]`}
                   />
                   <FieldError message={fieldErrors.birthDate} />
                 </div>

@@ -227,30 +227,30 @@ export const ChatbotLexisView: React.FC<ChatbotLexisViewProps> = ({
         {/* Mensajes */}
         <div className="flex-1 p-3.5 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto max-h-[55dvh] sm:max-h-[560px]" aria-live="polite">
           {messages.map((msg) => {
-            if (msg.sender === 'user') {
-              return (
-                <div key={msg.id} className="flex justify-end">
-                  <div className="bg-accent text-black font-bold text-sm px-6 py-4 rounded-2xl max-w-md">
-                    {msg.text}
+              if (msg.sender === 'user') {
+                return (
+                  <div key={msg.id} className="flex justify-end">
+                    <div className="bg-accent text-black font-semibold text-xs sm:text-sm leading-relaxed px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl w-[78%] sm:w-auto sm:max-w-md break-words">
+                      {msg.text}
+                    </div>
                   </div>
-                </div>
-              );
-            }
+                );
+              }
 
-            return (
-              <div key={msg.id} className="flex items-start gap-3.5">
-                <BotAvatar small />
+              return (
+                <div key={msg.id} className="flex items-start gap-2.5 sm:gap-3.5">
+                  <BotAvatar small />
 
-                <div className="bg-surface border border-line rounded-2xl px-5 py-4 max-w-md space-y-2.5">
-                  <p
-                    className={`text-xs sm:text-sm whitespace-pre-line leading-relaxed ${
-                      msg.isError ? 'text-danger' : 'text-ink-soft'
-                    }`}
-                  >
-                    {msg.text}
-                  </p>
+                  <div className="bg-surface border border-line rounded-2xl px-4 py-3 sm:px-5 sm:py-4 min-w-0 w-[78%] sm:w-auto sm:max-w-md break-words space-y-2.5">
+                    <p
+                      className={`text-xs sm:text-sm whitespace-pre-line leading-relaxed ${
+                        msg.isError ? 'text-danger' : 'text-ink-soft'
+                      }`}
+                    >
+                      {msg.text}
+                    </p>
 
-                  {msg.legalReference && (
+                    {msg.legalReference && (
                     <p className="text-xs text-ink-subtle">
                       Fundamento:{' '}
                       {msg.legalReference.url ? (

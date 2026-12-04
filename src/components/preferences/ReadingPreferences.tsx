@@ -71,12 +71,10 @@ function applyPrefs(p: Prefs) {
 
 /** Panel completo de preferencias: tema, texto, fuente e idioma. */
 export const ReadingPreferences: React.FC = () => {
-  const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
+  const [prefs, setPrefs] = useState<Prefs>(() => (typeof window === 'undefined' ? DEFAULTS : readPrefs()));
 
   useEffect(() => {
-    const p = readPrefs();
-    setPrefs(p);
-    applyPrefs(p);
+    applyPrefs(prefs);
 
     // Reaccionar al cambio del sistema si el usuario eligió "sistema"
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -86,7 +84,7 @@ export const ReadingPreferences: React.FC = () => {
     };
     mq.addEventListener('change', onMqChange);
     return () => mq.removeEventListener('change', onMqChange);
-  }, []);
+  }, [prefs]);
 
   const update = (patch: Partial<Prefs>) => {
     const next = { ...prefs, ...patch };

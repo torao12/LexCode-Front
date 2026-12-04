@@ -17,7 +17,9 @@ import {
   FileText,
   ScrollText,
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { AdminRoute, StudentRoute, TeacherRoute, UserRole } from '@/types/lexcode';
+import { PATHS_BY_ROLE } from '@/lib/routes';
 import { X } from 'lucide-react';
 import { LexCodeLogo } from '@/components/brand/LexCodeLogo';
 
@@ -29,14 +31,9 @@ interface NavItem<T extends string> {
 
 interface SidebarProps {
   role: UserRole;
-  studentRoute: StudentRoute;
-  teacherRoute: TeacherRoute;
-  adminRoute: AdminRoute;
-  onSelectStudentRoute: (route: StudentRoute) => void;
-  onSelectTeacherRoute: (route: TeacherRoute) => void;
-  onSelectAdminRoute: (route: AdminRoute) => void;
+  active: string;
   userName: string;
-  onLogout: () => void;
+  onLogout: () => void | Promise<void>;
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
 }
@@ -113,17 +110,17 @@ function NavList<T extends string>({
 
 export const Sidebar: React.FC<SidebarProps> = ({
   role,
-  studentRoute,
-  teacherRoute,
-  adminRoute,
-  onSelectStudentRoute,
-  onSelectTeacherRoute,
-  onSelectAdminRoute,
+  active,
   userName,
   onLogout,
   mobileOpen = false,
   onCloseMobile,
 }) => {
+  const router = useRouter();
+  const navigateSection = (id: string) => {
+    const target = PATHS_BY_ROLE[role]?.[id];
+    if (target) router.push(target);
+  };
   const initials =
     userName
       .split(' ')
@@ -162,9 +159,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
         <nav className="space-y-1.5" aria-label="Navegación principal">
-          {role === 'student' && <NavList items={studentNav} active={studentRoute} onSelect={onSelectStudentRoute} onAfterSelect={onCloseMobile} />}
-          {role === 'teacher' && <NavList items={teacherNav} active={teacherRoute} onSelect={onSelectTeacherRoute} onAfterSelect={onCloseMobile} />}
-          {role === 'admin' && <NavList items={adminNav} active={adminRoute} onSelect={onSelectAdminRoute} onAfterSelect={onCloseMobile} />}
+          {role === 'student' && <NavList items={studentNav} active={active} onSelect={navigateSection} onAfterSelect={onCloseMobile} />}
+          {role === 'teacher' && <NavList items={teacherNav} active={active} onSelect={navigateSection} onAfterSelect={onCloseMobile} />}
+          {role === 'admin' && <NavList items={adminNav} active={active} onSelect={navigateSection} onAfterSelect={onCloseMobile} />}
         </nav>
       </div>
 
